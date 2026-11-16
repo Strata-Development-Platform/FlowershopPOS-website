@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2736c7">
-  <meta name="description" content="Flower Shop POS helps independent florists take orders, coordinate deliveries, and manage house accounts. Your shop owns its data and controls its backups.">
+  <meta name="description" content="Flower Shop POS helps independent florists take orders, plan deliveries, and manage house accounts. Choose managed cloud hosting or run it on your own server.">
   <title>Flower Shop POS | Point of Sale for Independent Florists</title>
   <link rel="icon" href="assets/flower.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
@@ -28,7 +28,7 @@
     <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4 3 7 8 9 5-2 8-5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
     <symbol id="repeat" viewBox="0 0 24 24"><path d="M4 9a4 4 0 0 1 4-4h12l-3-3m3 3-3 3M20 15a4 4 0 0 1-4 4H4l3 3m-3-3 3-3"/></symbol>
-    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 1 1 1.1-7.85 5.5 5.5 0 0 1 10.8 1.49A3.25 3.25 0 0 1 18 18Z"/></symbol>
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   </svg>
@@ -39,7 +39,7 @@
       <a class="brand" href="#top"><svg class="brand-flower" aria-hidden="true"><use href="#flower"/></svg><span>Flower Shop POS</span></a>
       <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden><svg class="icon" aria-hidden="true"><use href="#menu"/></svg><span>Menu</span></button>
       <nav id="site-nav" aria-label="Main navigation">
-        <a href="#features">Features</a><a href="#ownership">Data ownership</a><a href="#setup">Setup</a>
+        <a href="#features">Features</a><a href="#ownership">Data ownership</a><a href="#setup">Hosting</a>
         <a class="button button-blue nav-demo" href="#demo">See the demo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </nav>
     </div>
@@ -99,7 +99,7 @@
         <div class="ownership-copy">
           <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg> Our commitment</p>
           <h2 id="ownership-heading">Your shop.<br>Your data.</h2>
-          <p>Your orders, customer records, and shop history belong to you. Run Flower Shop POS on a server you control and keep your own copies of your business data.</p>
+          <p>Your orders, customer records, and shop history belong to you, whether we host Flower Shop POS for you or you run it on your own server.</p>
         </div>
         <div class="promises">
           <article><svg class="icon" aria-hidden="true"><use href="#download"/></svg><div><h3>Choose what to back up and restore</h3><p>Download a backup ZIP with the POS data and customizations you select. Administrators can preview a backup and choose which categories to restore.</p></div></article>
@@ -170,14 +170,13 @@
 
     <section class="wrap setup-section" id="setup" aria-labelledby="setup-heading">
       <div class="section-intro">
-        <p class="eyebrow">Setup</p>
-        <h2 id="setup-heading">Practice before you go live.</h2>
-        <p>Install Flower Shop POS on a Linux server and use it in a web browser. Start with a private practice installation or an empty shop.</p>
-        <a class="button button-blue" href="mailto:hello@stratadevplatform.com?subject=Flower%20Shop%20POS%20installation">Ask about installation <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        <h2 id="setup-heading">Choose your hosting.</h2>
+        <p>Your team uses Flower Shop POS in a web browser with either option.</p>
+        <a class="button button-blue" href="mailto:hello@stratadevplatform.com?subject=Flower%20Shop%20POS%20hosting">Ask about hosting <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
       </div>
       <div class="setup-options">
-        <article><span class="feature-icon blue"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg></span><div><h3>Practice installation</h3><p>Use fictional records to train staff on orders, deliveries, and payments before entering live customer data.</p></div></article>
-        <article><span class="feature-icon green"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3>Live shop</h3><p>Start with an empty database and configure your locations, registers, and staff access. Add terminal printing when your equipment is ready.</p></div></article>
+        <article><span class="feature-icon blue"><svg class="icon" aria-hidden="true"><use href="#cloud"/></svg></span><div><h3>Managed cloud hosting</h3><p>We host the POS and manage the server hardware for you. Open it in your browser and get to work without buying or maintaining a server for your shop.</p></div></article>
+        <article><span class="feature-icon green"><svg class="icon" aria-hidden="true"><use href="#gear"/></svg></span><div><h3>Self-hosted</h3><p>Install the POS on a Linux server you control and manage it yourself. Start with fictional records for staff practice or set up a clean installation for your live shop.</p></div></article>
       </div>
     </section>
   </main>
@@ -185,7 +184,7 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <div><a class="brand" href="#top"><svg class="brand-flower" aria-hidden="true"><use href="#flower"/></svg><span>Flower Shop POS</span></a><p>Built by <a href="https://stratadevplatform.com/">Strata Development Platform</a>.</p></div>
-      <nav aria-label="Footer navigation"><a href="#features">Features</a><a href="#ownership">Data ownership</a><a href="#demo">Demo</a><a href="#setup">Setup</a></nav>
+      <nav aria-label="Footer navigation"><a href="#features">Features</a><a href="#ownership">Data ownership</a><a href="#demo">Demo</a><a href="#setup">Hosting</a></nav>
     </div>
   </footer>
 </body>
