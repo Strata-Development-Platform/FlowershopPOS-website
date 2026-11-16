@@ -87,7 +87,7 @@ def page(title, description, active, content):
     <div class="wrap footer-inner">
       <div>
         {brand()}
-        <p>Built by <a href="https://stratadevplatform.com/">Strata Development Platform</a> in conjunction with <a href="https://www.thegardengateflowershop.com/">The Garden Gate Flower Shop</a>.</p>
+        <p>Built by <a href="https://stratadevplatform.com/">Strata Development Platform</a> in conjunction with <strong>The Garden Gate Florist</strong> (<a href="https://www.thegardengateflowershop.com/">www.thegardengateflowershop.com</a>).</p>
       </div>
       <nav aria-label="Footer navigation"><a href="features.html">Features</a><a href="hosting.html">Hosting &amp; data</a><a href="demo.html">Demo guide</a><a href="{CONTACT}">Contact</a></nav>
     </div>
