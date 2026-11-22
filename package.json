@@ -1,0 +1,1 @@
+{"name":"flowershop-pos-website","private":true,"scripts":{"dev":"python3 scripts/preview.py","build":"python3 -B site/build.py","check":"python3 -B scripts/check_site.py"}}
