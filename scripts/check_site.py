@@ -1,0 +1,52 @@
+"""Validate generated pages, local assets and cross-page fragment references."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+import sys
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT/'dist'
+sys.path.insert(0, str(ROOT/'site'))
+from features import FEATURES
+from manual import MANUAL
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__(convert_charrefs=True)
+        self.path=path; self.ids=set(); self.refs=[]; self.errors=[]; self.h1=0; self.title=0
+    def handle_starttag(self, tag, attrs):
+        a=dict(attrs)
+        if 'id' in a:
+            if a['id'] in self.ids: self.errors.append(f'duplicate id {a["id"]}')
+            self.ids.add(a['id'])
+        if tag=='h1': self.h1+=1
+        if tag=='title': self.title+=1
+        if tag=='img' and 'alt' not in a: self.errors.append('image missing alt')
+        if tag=='html' and a.get('lang')!='en': self.errors.append('missing language')
+        for attr in ('href','src'):
+            if a.get(attr): self.refs.append(a[attr])
+pages={}
+for path in sorted(DIST.glob('*.html')):
+    parsed=Page(path); parsed.feed(path.read_text()); pages[path.resolve()]=parsed
+errors=[]
+for path,p in pages.items():
+    errors.extend(f'{path.name}: {e}' for e in p.errors)
+    if p.h1!=1 or p.title!=1: errors.append(f'{path.name}: expected one h1 and title')
+    for ref in p.refs:
+        u=urlsplit(ref)
+        if u.scheme or u.netloc: continue
+        target=(path.parent/unquote(u.path)).resolve() if u.path else path
+        if not target.is_relative_to(DIST.resolve()): errors.append(f'{path.name}: escaping path {ref}'); continue
+        if not target.is_file(): errors.append(f'{path.name}: missing local reference {ref}')
+        elif u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids: errors.append(f'{path.name}: missing anchor {ref}')
+expected={'index.html','features.html','manual.html','demo.html'}|{f['slug']+'.html' for f in FEATURES}
+if expected!={p.name for p in pages}: errors.append('generated page set differs from source')
+manual_ids=[a['id'] for _,_,_,articles in MANUAL for a in articles]
+if len(manual_ids)!=len(set(manual_ids)): errors.append('duplicate manual article ids')
+for image in (DIST/'assets/demo').glob('*.jpg'):
+    if not image.read_bytes().startswith(b'\xff\xd8\xff'): errors.append(f'{image.name}: not a JPEG')
+for path,p in pages.items():
+    text=path.read_text()
+    for needed in ('The Garden Gate Florist','https://www.thegardengateflowershop.com/','manual.html'):
+        if needed not in text: errors.append(f'{path.name}: missing required attribution/navigation {needed}')
+if errors:
+    print('\n'.join(errors)); sys.exit(1)
+print(f'PASS: {len(pages)} pages, {len(manual_ids)} task anchors, all local links/images/fragments and required attribution.')

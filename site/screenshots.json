@@ -1,0 +1,74 @@
+{
+  "customers": [
+    1348,
+    926
+  ],
+  "printing": [
+    1348,
+    926
+  ],
+  "register": [
+    1363,
+    936
+  ],
+  "accounting": [
+    1348,
+    926
+  ],
+  "delivery-report": [
+    1363,
+    936
+  ],
+  "orders": [
+    1348,
+    926
+  ],
+  "accounts": [
+    1348,
+    926
+  ],
+  "catalog": [
+    1363,
+    936
+  ],
+  "wire-services": [
+    1348,
+    926
+  ],
+  "timesheet-grid": [
+    1348,
+    926
+  ],
+  "ticket": [
+    1348,
+    926
+  ],
+  "deliveries": [
+    1348,
+    926
+  ],
+  "delivery-proof": [
+    1363,
+    936
+  ],
+  "events": [
+    1348,
+    926
+  ],
+  "settings": [
+    1348,
+    926
+  ],
+  "delivery-log": [
+    1363,
+    936
+  ],
+  "staff": [
+    1348,
+    926
+  ],
+  "today": [
+    1363,
+    936
+  ]
+}
