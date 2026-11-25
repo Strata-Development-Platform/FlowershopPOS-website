@@ -16,6 +16,8 @@ Open http://localhost:8080. Deploy the contents of `dist/` to the static host’
 
 ## Editing
 
+The visual direction is **Florist’s Workbench**: cream paper, evergreen, warm workshop imagery and shop-day tours. See [design, image provenance and validation](docs/florist-workbench.md). The workshop hero is illustrative; product screenshots remain actual demo captures.
+
 - `site/build.py`: page layouts, homepage, demo guide and shared navigation/footer.
 - `site/features.py`: feature tour content and configuration requirements.
 - `site/manual.py`: manual chapters and task guides with stable individual IDs. Each task has its menu path, access guidance, steps, relevant limitations and optional screenshot.

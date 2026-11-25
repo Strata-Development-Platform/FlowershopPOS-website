@@ -2,7 +2,7 @@
 (() => {
   const menu = document.querySelector('.menu-toggle');
   const nav = document.getElementById('site-nav');
-  const narrow = window.matchMedia('(max-width: 800px)');
+  const narrow = window.matchMedia('(max-width: 1000px)');
   if (menu && nav) {
     const setMenu = open => { menu.setAttribute('aria-expanded', String(open)); nav.dataset.collapsed = String(narrow.matches && !open); };
     menu.hidden = false;
