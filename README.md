@@ -7,11 +7,12 @@ The product site and searchable Product Manual for Flower Shop POS, maintained b
 ```sh
 python3 -B site/build.py
 python3 -B scripts/check_site.py
+python3 -B scripts/check_seo.py
 node --check dist/assets/site.js
 python3 -m http.server 8080 --directory dist
 ```
 
-Open http://localhost:8080. Deploy the contents of `dist/` to the static host’s document root. Relative page, asset and task links also work under a path prefix. Existing feature-page URLs are preserved. The optional `npm run dev` command starts a development-only Python server and accepts `--host`, `--port` and `--strictPort` for managed previews.
+Open http://localhost:8080. Deploy the contents of `dist/` to the static host’s document root. The canonical public origin is **https://flowershop-pos.com/**, selected by the owner. Existing feature-page URLs are preserved. See [SEO and domain deployment](docs/seo-and-deployment.md) for alias redirects, TLS, sitemap submission and verification. The optional `npm run dev` command starts a development-only Python server and accepts `--host`, `--port` and `--strictPort` for managed previews.
 
 ## Editing
 
@@ -19,8 +20,12 @@ Open http://localhost:8080. Deploy the contents of `dist/` to the static host’
 - `site/features.py`: feature tour content and configuration requirements.
 - `site/manual.py`: manual chapters and task guides with stable individual IDs. Each task has its menu path, access guidance, steps, relevant limitations and optional screenshot.
 - `site/screenshots.json`: intrinsic JPEG dimensions; update when replacing a capture.
+- `site/seo.py`: canonical origin, page titles, structured metadata and crawler files.
+- `site/questions.py`: visible FAQ answers shared with the homepage.
 - `dist/assets/site.css` and `site.js`: responsive presentation, feature filtering, manual search, deep links, expansion and print behavior.
 - `dist/assets/demo/pos-demo-*.jpg`: original screenshots from the actual demo POS. Open an image link from a page for its full resolution.
+- `site/optimized-screenshots.json`: the captures with published responsive alternatives; other images use the existing originals.
+- `scripts/optimize_screenshots.py`: regenerate checked-in WebP variants from the original JPEGs (Pillow required only for this optional asset step, not site builds).
 
 Run the build after editing Python sources and commit generated HTML alongside the sources. The GitHub workflow checks deterministic generation, all local page/asset/fragment links, required attribution and JavaScript syntax. Search is entirely client-side and works without a service or search account. Without JavaScript, readers can still browse all chapters and open native task disclosures. Printing includes the complete manual, even when search is active, then restores the reader’s previous state.
 

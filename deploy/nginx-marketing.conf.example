@@ -1,0 +1,40 @@
+# Example ONLY: adapt the document root and existing TLS configuration before use.
+# The certificate below must cover EVERY HTTPS server_name listed here.
+# Do not add Garden Gate production or demo-shop to these marketing redirects.
+server {
+    listen 80;
+    server_name flowershop-pos.com www.flowershop-pos.com flowershoppos.com www.flowershoppos.com flower-shop-pos.stratadevplatform.com;
+    location = /index.html { return 301 https://flowershop-pos.com/$is_args$args; }
+    location / { return 301 https://flowershop-pos.com$request_uri; }
+}
+
+server {
+    listen 443 ssl;
+    server_name www.flowershop-pos.com flowershoppos.com www.flowershoppos.com flower-shop-pos.stratadevplatform.com;
+    ssl_certificate /etc/letsencrypt/live/flowershop-pos.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/flowershop-pos.com/privkey.pem;
+    location = /index.html { return 301 https://flowershop-pos.com/$is_args$args; }
+    location / { return 301 https://flowershop-pos.com$request_uri; }
+}
+
+server {
+    listen 443 ssl;
+    server_name flowershop-pos.com;
+    ssl_certificate /etc/letsencrypt/live/flowershop-pos.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/flowershop-pos.com/privkey.pem;
+    root /var/www/flowershop-pos/dist;
+    index index.html;
+    # Only redirect a client request, not nginx's internal index resolution for /.
+    location = /index.html {
+        if ($request_uri ~ "^/index\.html(?:\?|$)") {
+            return 301 /$is_args$args;
+        }
+    }
+    location / { try_files $uri $uri/ =404; }
+    error_page 404 /404.html;
+    location = /404.html { internal; }
+    location ~* \.(?:css|js|webp|jpg|svg)$ {
+        try_files $uri =404;
+        expires 1d;
+    }
+}

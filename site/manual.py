@@ -100,7 +100,7 @@ MANUAL = [
  article('customers', 'Review a customer account and order history', 'Customers → account', 'Authorized staff', [
  'Search the customer list by name or contact information. Check contact fields, invoices and known house-account due before opening the account.',
  'Open the account’s order history and select a referenced invoice to inspect the actual ticket. Review saved recipients and account activity where available.',
- 'Update contact information with the appropriate access. Link an unassigned order only after checking its buyer. An administrator can link verified duplicate profiles.',
+ 'Choose Edit profile to correct contact information, including home/cell numbers and saved addresses. Link an unassigned order only after checking its buyer. Administrators review and merge verified duplicate profiles while retaining order and payment history.',
  'For money owed, open the account’s statement or collection workflow. Resolve unverified historical balances before using them for billing.'
  ], 'A customer and a recipient can be different people. Avoid creating a duplicate buyer just to enter a new delivery destination.', 'customers'),
  article('maintain-catalog', 'Maintain products, categories and SKUs', 'Catalog', 'Catalog access', [
@@ -121,7 +121,7 @@ MANUAL = [
  ], 'The local gift-card register is not a payment network. Campaign/reference records do not imply campaign sending or a public online storefront.'),
 ]),
 ('accounts', 'House accounts & customer documents', 'Collect accurately and explain the balance.', [
- article('house-accounts', 'Collect a full or partial house payment', 'Accounting → House accounts due / Collect account payment', 'Collection access', [
+ article('house-accounts', 'Collect a full or partial house payment', 'House accounts due → Apply payment', 'Collection access', [
  'Browse all matching open accounts. Sort by name or amount due, or search for the customer. Use Apply payment on the correct account.',
  'Confirm collecting location/register. Expand the open invoices to review recipient, items and balance. Select the amount to apply before fees; account payments allocate oldest eligible invoices first.',
  'Choose the actual tender. For Credit, review the full card total with any fee and fee tax, after handling the card externally. For Check, enter the reference number exactly.',
@@ -130,7 +130,7 @@ MANUAL = [
  article('store-credit', 'Handle an overpayment and use store credit', 'Checkout / account or proposal payment', 'Payment access', [
  'If the entered payment exceeds the known balance, read the overpayment warning and exact excess.',
  'Correct the amount, or explicitly confirm retaining the excess as store credit for the registered customer. Review the receipt and customer activity.',
- 'For a later purchase using that credit, charge the order to the customer’s house account, then select Store credit in Collect account payment.',
+ 'For a later purchase using that credit, charge the order to the customer’s house account, then select Store credit in House accounts due → Apply payment.',
  'Check the remaining credit and invoice balance. A refund funded by store credit restores credit according to the recorded allocation.'
  ], 'The overpayment confirmation is required before credit is retained. Redeeming credit must not be counted as new money received.'),
  article('statements', 'Print or email statements and unpaid invoices', 'Accounting → House accounts due', 'Statement access', [
@@ -164,6 +164,12 @@ MANUAL = [
  'For a payment-type correction, use the dedicated ticket action and review the financial effect. A House Account correction must identify the buyer and verify the unpaid invoice on that account.',
  'Check the resulting ticket, account and collection report. Use the protected order-removal action only when the record is eligible and the intended effect is understood.'
  ], 'A cancellation, credit memo or follow-up note does not itself return money. Recorded payments remain in the accounting history; unpaid administrative deletion has separate restrictions.'),
+ article('delete-order', 'Remove an order with the correct payment reversal', 'Order → Delete order…', 'Administrator approval', [
+ 'Open the exact ticket and review the server-calculated payment and balance preview. Confirm the reason with the required administrator approval.',
+ 'Record each completed original-tender return or restored store credit. Card money is returned on the external processor first; recording it here does not charge or refund a card automatically.',
+ 'Review the current balance and choose Reverse charge and delete order only after the required returns are complete. An unpaid House Account charge is reversed without a cash refund.',
+ 'If work is interrupted, resume Removal pending. Already recorded returns remain recorded and must not be repeated. Posted history stays available in Accounting.'
+ ], 'Imported or provider-paid evidence, unsupported cross-branch activity and unresolved charges may require Accounting review. A canceled status does not itself return money.'),
  article('vendor-invoices', 'Track vendor invoices and spending', 'Accounting → Vendor invoices', 'Administrators', [
  'Create or choose a vendor. Enter invoice number, invoice date, optional due date, full total including tax/shipping, paid amount, location and notes.',
  'Save and review Unpaid, Part paid or Paid status. Use a documented correction or void when needed; duplicate active numbers for the same vendor are rejected.',
@@ -199,10 +205,10 @@ MANUAL = [
  'Keep the saved ticket price and original designer reference in view. Investigate a changed product or amount notice rather than treating refreshed website prices as agreed order prices.'
  ], 'Refreshing enriches the reference only; it does not change ticket totals, payments, account balances, local delivery status or decisions. Photos already loaded are included with business-record backups. No extra delivery-confirmation details are sent.', keywords='fsn web picture flower recipe arrangement enrichment'),
  article('wire-out', 'Send an outgoing arrangement through FSN', 'Take Order → Fulfillment method: Wire Out', 'Authorized selling / FSN access', [
- 'Enter complete recipient name, structured address, ten-digit phone and a delivery date of today or later. Add products, message and routing information.',
- 'Choose automatic provider routing or Choose a florist. Search with city, state, postal area and the current relay amount; review unblocked delivery-area matches.',
+ 'Enter complete recipient name, structured address, ten-digit phone and a delivery date of today or later. Add and price the products before choosing routing.',
+ 'Open Wire-Out routing after Order items. It becomes available when current totals show positive merchandise after discounts. Choose automatic provider routing or Choose a florist; review eligible delivery-area matches for the current amount.',
  'Review product after discounts plus delivery plus tax as the FSN relay amount. Local wire-service fees, tips and card fees remain separate customer charges.',
- 'Record the actual payment using the normal checkout process. Eligible fully paid provider-linked orders queue for automatic dispatch when live sending is enabled. Check the resulting provider status.',
+ 'Record the actual payment, or choose House Account and accept the popup confirming the named account, charge and send. Confirmed House Account Wire-Outs queue automatically while the account remains due; no second send button is needed on the saved order. Eligible fully paid orders also queue when live sending is enabled.',
  'If the result says Verify send, verify with the provider before attempting another send. Amount or address changes require fresh florist eligibility.'
  ], 'Directory matches are not guaranteed street/date availability. Uncertain sends are not automatically resent. Provider cancellation does not create a customer refund. Existing delivery synchronization remains unchanged.'),
 ]),
