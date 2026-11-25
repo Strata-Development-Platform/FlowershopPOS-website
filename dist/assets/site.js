@@ -13,6 +13,38 @@
     nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
   }
   document.querySelectorAll('[data-enhance]').forEach(el => { el.hidden = false; });
+  const showcase = document.querySelector('[data-workflow-showcase]');
+  if (showcase) {
+    const tabs = [...showcase.querySelectorAll('[data-workflow-tab]')];
+    const panels = [...showcase.querySelectorAll('[data-workflow-panel]')];
+    showcase.querySelector('nav').setAttribute('role', 'tablist');
+    const select = (index, focus = false) => {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+        panels[i].hidden = i !== index;
+      });
+      if (focus) tabs[index].focus();
+    };
+    tabs.forEach((tab, index) => {
+      tab.id = 'tab-' + tab.dataset.workflowTab;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', panels[index].id);
+      panels[index].setAttribute('role', 'tabpanel');
+      panels[index].setAttribute('aria-labelledby', tab.id);
+      tab.addEventListener('click', event => {event.preventDefault(); select(index);});
+      tab.addEventListener('keydown', event => {
+        let next;
+        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = tabs.length - 1;
+        if (next !== undefined) {event.preventDefault(); select(next, true);}
+      });
+    });
+    const fromHash = tabs.findIndex(tab => '#' + tab.dataset.workflowTab === location.hash);
+    select(fromHash < 0 ? 0 : fromHash);
+  }
   const normalize = text => text.toLocaleLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
   const matches = (text, query) => query.trim().split(/\s+/).filter(Boolean).every(term => normalize(text).includes(normalize(term)));
   const featureSearch = document.getElementById('feature-search');

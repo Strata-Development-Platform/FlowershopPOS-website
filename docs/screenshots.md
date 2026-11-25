@@ -1,6 +1,6 @@
 # Screenshot provenance
 
-Captured November 22, 2026 from **https://demo-shop.stratadevplatform.com/** using its signed-in sample owner account. The Settings screen visibly identified build **2e2d0deaa7ec2953fba8c8feecb90a2087492d62**. All image files are original browser JPEG captures; no product UI has been composited, relabeled or generated. The website scales the images and links to the original full-resolution capture.
+Captured November 22, 2026 from **https://demo-shop.stratadevplatform.com/** using its signed-in sample owner account. The Settings screen visibly identified build **2e2d0deaa7ec2953fba8c8feecb90a2087492d62**. Original screenshots are retained as browser JPEG captures; responsive WebP derivatives are generated only for display size and compression; no product UI has been composited, relabeled or generated. The website scales the images and links to the original full-resolution capture.
 
 The user explicitly authorized enriching the fictional, hourly-reset demo. We created a seasonal House Account order (sample order 1069), added a design note and marked it Ready for Delivery, and created a fictional paper-ticket delivery (DEMO-PAPER-104). The register screenshot contains an unsaved arrangement/card/plant cart; it does not represent a real completed payment. No production integration credentials, live card charges, outgoing wire orders or customer emails were created for these images. Existing sample data supplies the other screens.
 
@@ -28,3 +28,7 @@ The user explicitly authorized enriching the fictional, hourly-reset demo. We cr
 Some captures deliberately show missing evidence or verification requirements. Do not describe those examples as verified balances, captured GPS or collected signatures. The latest FSN photo/recipe reference functionality is grounded in the product source guide; an inbox screenshot does not claim all optional provider metadata was supplied in the demo. The earlier `*.webp` assets on main may remain for compatibility; refreshed pages reference the new JPEG set.
 
 When refreshing: use the sample environment, check the Running build, collect sufficiently detailed fictional records through the UI, capture original browser bytes, update intrinsic dimensions in `site/screenshots.json`, review the complete image for private information, and rebuild/check the site. Never use a real shop screenshot or add private API credentials to the public sample shop.
+
+## Responsive variants — November 25, 2026
+
+The refresh retains every original JPEG and generates 640px/1280px WebP versions for the thirteen captures listed in `site/optimized-screenshots.json` using `scripts/optimize_screenshots.py`. These are resized/encoded copies of the same capture, not new screenshots or redesigned interfaces. Image links still open the original JPEG. The original capture date and fictional-record provenance above remain unchanged.

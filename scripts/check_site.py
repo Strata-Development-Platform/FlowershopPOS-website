@@ -23,6 +23,8 @@ class Page(HTMLParser):
         if tag=='html' and a.get('lang')!='en': self.errors.append('missing language')
         for attr in ('href','src'):
             if a.get(attr): self.refs.append(a[attr])
+        if a.get('srcset'):
+            self.refs.extend(part.strip().split()[0] for part in a['srcset'].split(','))
 pages={}
 for path in sorted(DIST.glob('*.html')):
     parsed=Page(path); parsed.feed(path.read_text()); pages[path.resolve()]=parsed
@@ -33,17 +35,19 @@ for path,p in pages.items():
     for ref in p.refs:
         u=urlsplit(ref)
         if u.scheme or u.netloc: continue
-        target=(path.parent/unquote(u.path)).resolve() if u.path else path
+        target=((DIST/unquote(u.path).lstrip('/')) if u.path.startswith('/') else path.parent/unquote(u.path)).resolve() if u.path else path
+        if target.is_dir(): target = target/'index.html'
         if not target.is_relative_to(DIST.resolve()): errors.append(f'{path.name}: escaping path {ref}'); continue
         if not target.is_file(): errors.append(f'{path.name}: missing local reference {ref}')
         elif u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids: errors.append(f'{path.name}: missing anchor {ref}')
-expected={'index.html','features.html','manual.html','demo.html'}|{f['slug']+'.html' for f in FEATURES}
+expected={'index.html','features.html','manual.html','demo.html','faq.html','migration.html','404.html'}|{f['slug']+'.html' for f in FEATURES}
 if expected!={p.name for p in pages}: errors.append('generated page set differs from source')
 manual_ids=[a['id'] for _,_,_,articles in MANUAL for a in articles]
 if len(manual_ids)!=len(set(manual_ids)): errors.append('duplicate manual article ids')
 for image in (DIST/'assets/demo').glob('*.jpg'):
     if not image.read_bytes().startswith(b'\xff\xd8\xff'): errors.append(f'{image.name}: not a JPEG')
 for path,p in pages.items():
+    if path.name == '404.html': continue
     text=path.read_text()
     for needed in ('The Garden Gate Florist','https://www.thegardengateflowershop.com/','manual.html'):
         if needed not in text: errors.append(f'{path.name}: missing required attribution/navigation {needed}')

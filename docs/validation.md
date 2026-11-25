@@ -35,3 +35,7 @@ These show the marketing site, rather than product mockups. The screens inside t
 ![Refreshed desktop homepage](previews/home.jpg)
 
 ![Browsable product manual](previews/manual.jpg)
+
+## November 25 marketing and SEO refresh
+
+See [SEO and deployment validation](seo-and-deployment.md) for the canonical domain, new crawl metadata, asset-size comparison, browser checks and verification limits. The current guidance is reviewed against the maintained product documentation; the screenshot capture date remains November 22.

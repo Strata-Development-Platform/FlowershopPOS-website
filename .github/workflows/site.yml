@@ -18,3 +18,5 @@ jobs:
         run: python3 -B scripts/check_site.py
       - name: Check browser JavaScript syntax
         run: node --check dist/assets/site.js
+      - name: Check canonical, sharing and crawl metadata
+        run: python3 -B scripts/check_seo.py
