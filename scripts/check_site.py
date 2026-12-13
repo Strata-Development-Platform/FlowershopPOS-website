@@ -12,6 +12,7 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__(convert_charrefs=True)
         self.path=path; self.ids=set(); self.refs=[]; self.errors=[]; self.h1=0; self.title=0
+        self.links=[]; self.stores=[]; self.tasks=set()
     def handle_starttag(self, tag, attrs):
         a=dict(attrs)
         if 'id' in a:
@@ -21,7 +22,20 @@ class Page(HTMLParser):
         if tag=='title': self.title+=1
         if tag=='img' and 'alt' not in a: self.errors.append('image missing alt')
         if tag=='html' and a.get('lang')!='en': self.errors.append('missing language')
-        for attr in ('href','src'):
+        classes = a.get('class', '').split()
+        if tag == 'details' and 'task' in classes:
+            self.tasks.add(a.get('id'))
+        if tag == 'a' and a.get('href'):
+            self.links.append(a['href'])
+            if 'store' in classes:
+                self.stores.append(a['href'])
+        if a.get('data-image'):
+            self.refs.append('assets/demo/pos-demo-' + a['data-image'] + '.jpg')
+        if a.get('data-product'):
+            self.refs.append('assets/' + a['data-product'] + '.webp')
+        if a.get('data-lazy') and ('width' not in a or 'height' not in a or a.get('loading') != 'lazy'):
+            self.errors.append('deferred image must reserve space and use lazy loading')
+        for attr in ('href','src','data-full','data-lazy','action'):
             if a.get(attr): self.refs.append(a[attr])
         if a.get('srcset'):
             self.refs.extend(part.strip().split()[0] for part in a['srcset'].split(','))
@@ -44,6 +58,29 @@ expected={'index.html','features.html','manual.html','demo.html','faq.html','mig
 if expected!={p.name for p in pages}: errors.append('generated page set differs from source')
 manual_ids=[a['id'] for _,_,_,articles in MANUAL for a in articles]
 if len(manual_ids)!=len(set(manual_ids)): errors.append('duplicate manual article ids')
+guide = pages[(DIST/'manual.html').resolve()]
+if set(manual_ids) != guide.tasks:
+    errors.append('guide must publish a task disclosure for every source article')
+for chapter, _, _, _ in MANUAL:
+    if chapter not in guide.ids:
+        errors.append(f'missing manual chapter anchor {chapter}')
+storefronts = {'https://king-william.stratadevplatform.com/', 'https://www.audreysflorist.com/'}
+client_hosts = {urlsplit(u).hostname for u in storefronts}
+home = pages[(DIST / 'index.html').resolve()]
+if len(home.stores) != len(storefronts) or set(home.stores) != storefronts:
+    errors.append('showcase must link only to the two public storefronts')
+for path, p in pages.items():
+    # Only the designated sample shop can link to a POS. Client links stay on public roots.
+    for ref in p.links:
+        url = urlsplit(ref)
+        if 'pos' in url.path.lower().split('/') or (url.hostname in client_hosts and ref not in storefronts):
+            errors.append(f'{path.name}: unexpected staff or client link {ref}')
+    for route in ('register', 'login'):
+        target = f'https://portal.stratadevplatform.com/{route}'
+        if p.links.count(target) < 2:
+            errors.append(f'{path.name}: missing header or footer portal {route} link')
+    if 'https://demo-shop.stratadevplatform.com/' not in p.links:
+        errors.append(f'{path.name}: missing public demo link')
 for image in (DIST/'assets/demo').glob('*.jpg'):
     if not image.read_bytes().startswith(b'\xff\xd8\xff'): errors.append(f'{image.name}: not a JPEG')
 for path,p in pages.items():
@@ -53,4 +90,4 @@ for path,p in pages.items():
         if needed not in text: errors.append(f'{path.name}: missing required attribution/navigation {needed}')
 if errors:
     print('\n'.join(errors)); sys.exit(1)
-print(f'PASS: {len(pages)} pages, {len(manual_ids)} task anchors, all local links/images/fragments and required attribution.')
+print(f'PASS: {len(pages)} pages, {len(manual_ids)} task anchors, all local references, portal, public demo, storefronts and attribution.')

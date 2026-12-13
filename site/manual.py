@@ -1,298 +1,457 @@
-"""Task-based product manual. Update with the product docs, not marketing guesses."""
-def article(id, title, where, role, steps, note='', image=None, keywords=''):
-    return dict(id=id, title=title, where=where, role=role, steps=steps, note=note, image=image, keywords=keywords)
+"""Florist tasks by chapter. Keep published task IDs stable for bookmarks."""
+def article(id, title, where, role, lead, steps, note, image, keywords=""):
+    return dict(id=id, title=title, where=where, role=role, lead=lead, steps=steps,
+                note=note, image=image, keywords=keywords)
 
 MANUAL = [
-('start', 'Start here', 'Get oriented and complete a first-day walkthrough.', [
- article('getting-started', 'Find your way around the POS', 'Sign in → Today', 'All staff', [
- 'Sign in with your own staff account. Choose the active location and register before recording sales or collections. Available menu items follow your access.',
- 'Open Today for orders due, delivery and pickup counts, and details needing attention. Select a count or order number to open the relevant work.',
- 'Use the header search to find a customer or order by name, reference, phone, address or item text. Open the matching record; the result respects your location and role.',
- 'Use Take Order for detailed phone/delivery work or Retail register for counter sales. Production, Deliveries and Accounting continue those workflows.'
- ], 'In the public demo, use the sample accounts shown on the sign-in page. Fictional records reset every hour. Keep real customer details and external credentials out of the demo.', 'today'),
- article('first-day', 'Practice a complete first order', 'Sample shop → Take Order', 'Selling staff', [
- 'In the demo, select an existing sample buyer. Choose In-Store Pickup and enter a fulfillment date and pickup time.',
- 'Add a catalog item or custom arrangement, then enter an occasion, card message and designer. Check the total and payment type.',
- 'Save the sample order using the intended demo workflow. Open it in Orders and inspect the current ticket, payment summary and saved message.',
- 'Find the order in Today or Production for its fulfillment date. Practice the appropriate readiness and pickup status changes.'
- ], 'A production shop records only tender actually received. Credit in this POS records a payment handled on an external terminal; clicking save does not charge a card.'),
-]),
-('counter', 'Counter register', 'Quick sales, barcode entry and touch controls.', [
- article('counter-sales', 'Build and complete a counter sale', 'Daily work → Retail register', 'Selling staff', [
- 'Open Retail register. Use Full screen when supported. The dedicated screen keeps sale entry and receipt together; on a narrow phone, switch between Sale entry and Receipt and payment.',
- 'Enter Item name, Quantity, Unit price and a dollar Discount, then Add item. Edit or remove lines directly in the receipt. Discount limits still follow your role.',
- 'For a known customer, search by name, email or phone. Select the buyer; add a recipient where needed. Use Details to review the full contact fields.',
- 'Choose Pickup or Delivery and review the fulfillment date/time. Delivery requires complete contacts and the configured delivery checks. Pickup omits the delivery fee.',
- 'Review tax, delivery, total and the separate red Credit card total. Choose the tender. Record a check number for Check; verify externally completed payment for Credit. Complete sale, then use the saved receipt or ticket.'
- ], 'Cash received above the exact sale total displays change. House Account requires a selected registered customer and creates a receivable. It does not count as cash received.', 'register', 'pos touchscreen cash checkout receipt barcode'),
- article('barcode-catalog', 'Scan a SKU or browse products', 'Retail register → Products / SKU field', 'Selling staff', [
- 'Focus Scan barcode or enter SKU. Scan the code and send Enter, or type it and choose Add SKU. Exact matching preserves leading zeroes.',
- 'If a SKU is unknown or ambiguous, resolve the catalog record or enter the item manually. An unsuccessful lookup does not add a guessed item.',
- 'Use Products or Browse products to open the scrollable catalog. Search, select products, then Close to return to the cart. A product without a saved price needs an explicit price.',
- 'Review quantities, prices and discounts in the receipt before checkout.'
- ], 'A scanner normally behaves like a keyboard. Configure its Enter suffix when appropriate for your scanner.', 'catalog'),
- article('touch-keyboard', 'Use and dismiss the touch keyboard', 'Retail register → editable fields', 'Selling staff', [
- 'Tap an editable text or numeric field. The built-in keyboard opens with letters or a number pad for that field.',
- 'Use Hide keyboard, Done or Escape to dismiss it. The header Keyboard control opens it again.',
- 'Use the same controls in catalog search, customer/recipient details, account payment and the embedded Wire Out workflow. Long content scrolls inside the screen.'
- ], 'Physical keyboards and barcode scanners continue to work. Unsaved carts do not survive a reload. If a save result is unknown, use Retry same sale or check Orders before creating another sale.'),
- article('register-handoffs', 'Collect an account payment or start a wire-out', 'Retail register → Account payment / Wire out', 'Collection / selling access', [
- 'Choose Account payment for the searchable list of customers with positive open balances. Sort by name or amount, refresh if needed and select the correct account.',
- 'Review open invoices and record the collection using the ordinary fee, reference and payment-allocation rules. Returning preserves the unsaved retail cart.',
- 'Choose Wire out to transfer the current cart and contacts into Take Order. Complete Order, Customer, Recipient, Items and Message. On narrow screens, switch between Order details and Payment.',
- 'Review the normal provider and checkout requirements. The transferred cart clears only after the wire-out is saved successfully.'
- ], 'Wire out is an order relay workflow, not a bank wire transfer. Provider sending requires enabled integration settings.'),
-]),
-('orders', 'Orders & production', 'Take detailed orders and keep the bench informed.', [
- article('take-order', 'Take a delivery, pickup or taken order', 'Header → Take Order', 'Selling staff', [
- 'Choose Order source and Fulfillment method. Enter the required Fulfillment date; pickup also requires a time. Confirm Order taken by and the intended location.',
- 'Use Find buyer account to select an existing customer. Sender details belong to the buyer; Recipient details describe the destination. Resolve possible matches before deliberately creating a new buyer.',
- 'For delivery, choose a previous recipient, find a recipient customer, use a saved venue or enter the address fields. Check street, city, state, postal code, phone and any unit. Pickup/taken orders omit the recipient contact requirements.',
- 'Add custom arrangement or Open catalog. Enter item descriptions, quantities, prices and permitted discounts. Choose the occasion and designer; add instructions and the exact card message.',
- 'Review delivery or wire charges, tax, tips and any card fee. Resolve the missing-fields checklist and routing requirements. Choose the payment or supported unpaid workflow, then complete the order.'
- ], 'Maps suggestions are optional configuration. A partial address match must be reviewed; it is not proof that a route or destination is correct. Delivery overrides require appropriate permission.', 'ticket'),
- article('repeat-order', 'Reuse a recipient or a card message', 'Take Order → selected buyer', 'Selling staff', [
- 'Select the buyer account first. Previous recipients lists that buyer’s earlier eligible delivery destinations, most recent first.',
- 'Choose the correct recipient and address. Check the copied contact details; they remain editable. Address changes trigger new routing or florist-eligibility checks.',
- 'Under Card message and instructions, choose Previous card messages or a shop shortcut. Selecting a previous message explicitly replaces the current text and retains line breaks and spacing.',
- 'Review the occasion and message aloud or against the customer’s request before saving.'
- ], 'Changing the selected customer does not silently overwrite an existing card message. Different delivery addresses remain separate recipient choices.'),
- article('order-corrections', 'Find an order and correct its details', 'Orders → open ticket', 'Authorized staff / managers', [
- 'Open Orders. Use Find orders and filters, sorting and Choose columns to find the ticket. Order numbers and supported history references open the actual record.',
- 'Use the ticket’s dedicated editors for sender, recipient, occasion, instructions or card message. Save fulfillment-date or pickup-schedule corrections with the relevant control.',
- 'Managers and administrators can use Edit items and pricing. Review the preview and record the reason. Financial changes on paid non-house tickets are protected; permitted descriptive corrections remain available.',
- 'House Account pricing edits update the invoice and current account balance while preserving existing collections. Review any resulting account credit and reprint the changed ticket.'
- ], 'Imported unknown balances require Accounting verification. Changed ticket text/items reset its print indicator. Archived original files remain separate from the current ticket.'),
- article('production', 'Move work through the design bench', 'Today / Production → order', 'Production staff', [
- 'Review fulfillment dates, assigned designer and the order’s instructions. Open the ticket for buyer/recipient context and card text.',
- 'Record Design notes with materials or assembly instructions and save. For linked FSN orders, inspect the available photo and recipe as a reference.',
- 'Update the eligible status as work progresses, such as In Progress and Ready for Delivery. Check the correct fulfillment location before transferring work or handing it to dispatch.',
- 'Print the current ticket when required and confirm it physically printed. Keep design notes separate from the customer card message.'
- ], 'Changing a local production status does not prove that a provider has accepted, sent or settled a wire order.'),
-]),
-('delivery', 'Delivery & reports', 'Dispatch, mobile completion and a useful history.', [
- article('dispatch', 'Assign stops and prepare a route', 'Deliveries → Delivery board', 'Dispatch staff', [
- 'Choose the delivery date. Review Preparing, Ready for driver and Out for delivery on the day board, or switch to Calendar.',
- 'Select a stop. Check the address, instructions and current status. Use Directions to open a map or Open order to inspect the ticket.',
- 'Choose an eligible driver and Assign stop. Save any instruction changes. Transfer fulfillment only when authorized and supported for the order.',
- 'Use Route sheets or Print route sheet to prepare the run. Review estimated miles separately from actual miles reported later.'
- ], 'Mileage pricing and delivery cutoffs depend on configured routing services. A direction link alone does not validate a partial address.', 'deliveries'),
- article('mobile-delivery', 'Record delivery from a driver’s phone', 'Shared Delivery Log / delivery web app', 'Assigned driver', [
- 'Open the delivery web app over HTTPS using the driver access supplied by the shop. Review your assignments and open the correct stop.',
- 'Choose Enable location sharing and allow location access on the device. A current position and active connection are required before submitting mobile delivery/proof.',
- 'Record the received-by name, notes and actual miles as appropriate. Add a photo and signature when collected. Review the stop before submitting the delivery or attempt.',
- 'Return to the schedule for the next stop. Stop sharing when appropriate. The saved delivery retains the device-position snapshot from submission.'
- ], 'Browser permission, connectivity and an active session are required for live sharing. Coordinates represent the device’s reported position, with accuracy and timestamp where captured; they are not independent proof of address.'),
- article('delivery-reports', 'Browse and print delivery reports', 'Deliveries → Delivery Log', 'All signed-in POS users', [
- 'Open Delivery Log for the combined history across drivers and shop locations. Choose Delivered on; use day arrows to move backward or forward, or search for a record.',
- 'Open Delivery report. Review driver, destination, recorded/delivered times, received-by, notes, reported miles and any captured device location.',
- 'Inspect the collected photo and signature where present. Open the actual linked ticket. Users without sales access receive a fulfillment view without protected sales/account details.',
- 'Use previous/next report links to browse history. Print or save as PDF for the compact one-page layout with shop logo and contact information.'
- ], 'Missing proof is labeled rather than invented. Historical and office-entered deliveries may have no location snapshot. Navigation/admin controls do not print.', 'delivery-proof'),
- article('paper-deliveries', 'Log a paper ticket and link it later', 'Delivery Log → Log paper-ticket delivery', 'Authorized staff / administrators', [
- 'Choose the driver, fulfillment location and delivery date. Enter the recipient/destination and the paper ticket reference.',
- 'Record available address, received-by, notes, actual miles and optional proof, then Save delivery. The report is marked unlinked until a POS order is matched.',
- 'Once the order exists, an administrator uses Link order from Delivery Log and verifies the intended ticket. The original delivery evidence stays with the linked record.',
- 'Administrators can edit authorized details or Delete report after confirmation. Review the report identifier before confirming.'
- ], 'Deleting a report hides it and its proof from report/history views while retaining original evidence for audit. It does not delete the order, completed delivery or financial records.', 'delivery-log'),
-]),
-('customers-catalog', 'Customers, catalog & recurring work', 'Maintain reusable shop records.', [
- article('customers', 'Review a customer account and order history', 'Customers → account', 'Authorized staff', [
- 'Search the customer list by name or contact information. Check contact fields, invoices and known house-account due before opening the account.',
- 'Open the account’s order history and select a referenced invoice to inspect the actual ticket. Review saved recipients and account activity where available.',
- 'Choose Edit profile to correct contact information, including home/cell numbers and saved addresses. Link an unassigned order only after checking its buyer. Administrators review and merge verified duplicate profiles while retaining order and payment history.',
- 'For money owed, open the account’s statement or collection workflow. Resolve unverified historical balances before using them for billing.'
- ], 'A customer and a recipient can be different people. Avoid creating a duplicate buyer just to enter a new delivery destination.', 'customers'),
- article('maintain-catalog', 'Maintain products, categories and SKUs', 'Catalog', 'Catalog access', [
- 'Search by name or SKU and browse categories. Open a product to review its name, code, category, selling price and cost.',
- 'Add or update the permitted fields and save. Use distinct SKUs so scanner lookup has one exact match. Preserve leading zeroes.',
- 'Check the product in order entry or the register. Existing order lines retain their saved order pricing.',
- 'Use permitted deletion or bulk selection carefully, after verifying the intended products and your role.'
- ], 'Catalog pricing is a starting point for new orders. It does not rewrite historical ticket prices.'),
- article('standing-orders', 'Generate a recurring order draft', 'Standing orders', 'Authorized staff', [
- 'Create or open a schedule with the customer, arrangement details, frequency, next date, price and notes.',
- 'Review due schedules and generate the next draft. The schedule advances once for that generation.',
- 'Open the draft to confirm customer, recipient, fulfillment date, items, message and charges. Publish and collect payment using the usual order workflow.'
- ], 'A recurring schedule is not an automatic card charge or an automatically completed delivery.'),
- article('gift-cards-reference', 'Use gift-card and reference records', 'Accounting → Gift cards / shop reference workspaces', 'Authorized staff', [
- 'For a local gift card, inspect its code and current balance before issuing or recording redemption. Record the separate sale tender according to shop procedure.',
- 'Manage saved venues, addresses and message shortcuts in the relevant Settings reference panels. Check imported addresses before using them for delivery.',
- 'Use available galleries, CMS pages and feedback screens for local content and reference records. Review visibility and image ordering before presenting an event gallery.'
- ], 'The local gift-card register is not a payment network. Campaign/reference records do not imply campaign sending or a public online storefront.'),
-]),
-('accounts', 'House accounts & customer documents', 'Collect accurately and explain the balance.', [
- article('house-accounts', 'Collect a full or partial house payment', 'House accounts due → Apply payment', 'Collection access', [
- 'Browse all matching open accounts. Sort by name or amount due, or search for the customer. Use Apply payment on the correct account.',
- 'Confirm collecting location/register. Expand the open invoices to review recipient, items and balance. Select the amount to apply before fees; account payments allocate oldest eligible invoices first.',
- 'Choose the actual tender. For Credit, review the full card total with any fee and fee tax, after handling the card externally. For Check, enter the reference number exactly.',
- 'Confirm the preview and record the payment. Review the receipt and updated account balance. Open invoice references to inspect the affected tickets.'
- ], 'Unverified invoices cannot be collected until reviewed. A receivable charge is different from a payment received. Store-credit redemption is not new cash.', 'accounts', 'ar receivables net 30 partial payment balances'),
- article('store-credit', 'Handle an overpayment and use store credit', 'Checkout / account or proposal payment', 'Payment access', [
- 'If the entered payment exceeds the known balance, read the overpayment warning and exact excess.',
- 'Correct the amount, or explicitly confirm retaining the excess as store credit for the registered customer. Review the receipt and customer activity.',
- 'For a later purchase using that credit, charge the order to the customer’s house account, then select Store credit in House accounts due → Apply payment.',
- 'Check the remaining credit and invoice balance. A refund funded by store credit restores credit according to the recorded allocation.'
- ], 'The overpayment confirmation is required before credit is retained. Redeeming credit must not be counted as new money received.'),
- article('statements', 'Print or email statements and unpaid invoices', 'Accounting → House accounts due', 'Statement access', [
- 'Review the current verified account balance and eligible email address. Print a statement or save its PDF for a single account.',
- 'After SMTP is configured, choose one, selected or all eligible accounts for email. Review recipient addresses, totals and attachment counts in the preview.',
- 'Select Include unpaid invoices when customers need PDF copies of verified unpaid/partially paid invoices alongside the statement.',
- 'Confirm the reviewed send. Resolve called-out addresses or balances before retrying. A document-rendering failure prevents that customer’s email being sent.'
- ], 'The formatted email and PDF use the same branded document as print. Selecting all still requires review; a report’s printed page is not necessarily a complete data export.'),
- article('ledgers-paid-invoices', 'Provide a ledger or a paid invoice', 'Customer account / invoice document actions', 'Document access', [
- 'Open the customer account and choose its account-ledger document. Review charges, payments, current invoice balances and the current verified account balance in the header.',
- 'Use Save ledger PDF, print or the reviewed email action. Confirm the recipient and desired history before sending.',
- 'For a past paid invoice, open the ticket and its paid-invoice document. Review the recorded paid-on date, then save, print or email the matching copy.'
- ], 'The ledger’s last column is the current balance for that invoice, not a running account balance. Paid-on dates appear when known.'),
- article('late-fees', 'Configure, review or remove late fees', 'Accounting → Late fees', 'Administrators', [
- 'Review the rule before enabling it: fixed or percentage fee, days after due date, optional recurrence and taxation. A zero repeat interval means once per invoice.',
- 'Saving an enabled rule assesses eligible verified balances; the service checks daily afterwards. Review separate Late-Fee records and their original invoice references.',
- 'Remove one, selected or all outstanding eligible fees with a reason and reviewed count/amount. Only unpaid fee balances are removed; payments remain recorded.',
- 'Preview Send notice for the intended account(s). Check the email addresses and updated statement before sending the notice.'
- ], 'Rules start disabled. Fees do not compound on fees; unverified invoices are skipped. Removing a fee prevents its return in the same cycle. Disable the rule to stop future recurring assessments.'),
-]),
-('finance', 'Accounting & corrections', 'Keep sales, cash movement and expenses distinct.', [
- article('daily-close', 'Review a day and compare payment types', 'Accounting → Daily review / Reports', 'Reporting access', [
- 'Choose the Business date in Daily review. Compare recorded money received, returned money, separate store-credit use and any reconciliation exceptions.',
- 'Open Reports for POS sales summary, Payment types, Sales tax, products/categories, employees and receivables. Apply Today, Yesterday, This week, This month, This year or custom dates as needed.',
- 'Drill into supported invoice references. Use register/location collection reporting to reconcile the actual counter and external terminal.',
- 'Download the available CSV for the report scope. Check the selected dates, location and page shown on a printed report.'
- ], 'Sales and invoice tax use invoice dates; collections and refunds use the date money moved. Provider-paid wire orders and imported payment headers are not ordinary POS cash receipts. Aging uses current balances against the chosen cutoff, not a reconstructed historical balance.', 'accounting'),
- article('refunds', 'Record a refund or correct payment classification', 'Order → More actions / payment actions', 'Administrator approval', [
- 'Open the exact ticket and review its recorded payment/collection. Choose Issue refund and select the applicable tender record.',
- 'Review the amount, fees and tax; handle the actual return through the original tender. Record the reason and refund. Staff receive an owner/administrator sign-in approval prompt without changing their own session.',
- 'For a payment-type correction, use the dedicated ticket action and review the financial effect. A House Account correction must identify the buyer and verify the unpaid invoice on that account.',
- 'Check the resulting ticket, account and collection report. Use the protected order-removal action only when the record is eligible and the intended effect is understood.'
- ], 'A cancellation, credit memo or follow-up note does not itself return money. Recorded payments remain in the accounting history; unpaid administrative deletion has separate restrictions.'),
- article('delete-order', 'Remove an order with the correct payment reversal', 'Order → Delete order…', 'Administrator approval', [
- 'Open the exact ticket and review the server-calculated payment and balance preview. Confirm the reason with the required administrator approval.',
- 'Record each completed original-tender return or restored store credit. Card money is returned on the external processor first; recording it here does not charge or refund a card automatically.',
- 'Review the current balance and choose Reverse charge and delete order only after the required returns are complete. An unpaid House Account charge is reversed without a cash refund.',
- 'If work is interrupted, resume Removal pending. Already recorded returns remain recorded and must not be repeated. Posted history stays available in Accounting.'
- ], 'Imported or provider-paid evidence, unsupported cross-branch activity and unresolved charges may require Accounting review. A canceled status does not itself return money.'),
- article('vendor-invoices', 'Track vendor invoices and spending', 'Accounting → Vendor invoices', 'Administrators', [
- 'Create or choose a vendor. Enter invoice number, invoice date, optional due date, full total including tax/shipping, paid amount, location and notes.',
- 'Save and review Unpaid, Part paid or Paid status. Use a documented correction or void when needed; duplicate active numbers for the same vendor are rejected.',
- 'Choose Daily, Monthly, Quarterly or Yearly and a date in the intended period. Compare invoiced, paid and outstanding values for each vendor.',
- 'Download the CSV for all matching invoices. Include voided records only when reviewing history; they are excluded from spending totals.'
- ], 'Spending periods use invoice date. Paid/outstanding values describe those invoices; this is not a payment-date cash-out report. Imported service-billing records remain separate.'),
-]),
-('events', 'Events & proposals', 'Plan, present and prepare larger jobs.', [
- article('event-proposals', 'Build and present an event proposal', 'Events → Pipeline / Proposals → New proposal', 'Event access', [
- 'Select or create the buyer, choose the proposal type/layout and enter event date, venue, description and scope.',
- 'Add ordered sections, item descriptions, quantities and pricing. Review tax, markups and the complete estimate.',
- 'Attach reference images and captions. Choose which are client-visible. Review the configured contract wording and templates.',
- 'Print the appropriate client contract or itemized detail. Move the status through consultation, estimate, confirmed and completion stages as the event progresses.'
- ], 'Check the selected print variant before sharing: internal worksheets and shopping lists may expose different information from the client contract.', 'events'),
- article('proposal-payments', 'Record deposits and prepare the event', 'Events → open proposal', 'Event payment access', [
- 'Review whether the deposit or retainer is applied to the proposal balance or is a reference-only entry, according to the agreed terms.',
- 'Handle the actual tender externally, then record the deposit or subsequent payment with the correct amount, method and reference.',
- 'Verify the remaining balance after every payment or adjustment. An overpayment requires explicit store-credit review for the registered customer.',
- 'Print the internal worksheet or shopping list for production. Use the event calendar and pipeline to review upcoming commitments.'
- ], 'Recording a proposal payment does not itself charge a payment card or execute the event contract.'),
-]),
-('wire', 'FSN & wire-outs', 'Review incoming work and relay outgoing arrangements.', [
- article('fsn-inbox', 'Review incoming FSN orders and alerts', 'Wire Services → Flower Shop Network → Inbox', 'FSN access', [
- 'Review the persistent new-order banner and sound. Acknowledge the alert when it has the shop’s attention; acknowledgement alone does not accept an order.',
- 'Open the inbox entry. Check sender, recipient, delivery date, products, message, fill value and available provider notes.',
- 'Accept at the intended location or refuse with the required identity/reason, only after the shop has decided. Open the resulting POS ticket for accepted work.',
- 'Use Order history and the separate Wire Service ledger to review provider references and amounts.'
- ], 'An administrator must configure the correct FSN environment and token. Development/test orders are labeled. No production credentials or live sending are needed for public-demo browsing.', 'wire-services'),
- article('fsn-recipe', 'View an arrangement photo and floral recipe', 'Linked order → FSN reference → Refresh FSN details', 'Authorized order access', [
- 'Open an order with a known FSN reference. Review the arrangement image, product ID, description and recipe where the provider supplied them.',
- 'Use Refresh FSN details for a supported existing reference. An exact product ID can fill missing metadata; custom/unsupported products may have none.',
- 'Review provider status/completion, alternate consumer phone, filling-florist details, split and provider amounts as reference information.',
- 'Keep the saved ticket price and original designer reference in view. Investigate a changed product or amount notice rather than treating refreshed website prices as agreed order prices.'
- ], 'Refreshing enriches the reference only; it does not change ticket totals, payments, account balances, local delivery status or decisions. Photos already loaded are included with business-record backups. No extra delivery-confirmation details are sent.', keywords='fsn web picture flower recipe arrangement enrichment'),
- article('wire-out', 'Send an outgoing arrangement through FSN', 'Take Order → Fulfillment method: Wire Out', 'Authorized selling / FSN access', [
- 'Enter complete recipient name, structured address, ten-digit phone and a delivery date of today or later. Add and price the products before choosing routing.',
- 'Open Wire-Out routing after Order items. It becomes available when current totals show positive merchandise after discounts. Choose automatic provider routing or Choose a florist; review eligible delivery-area matches for the current amount.',
- 'Review product after discounts plus delivery plus tax as the FSN relay amount. Local wire-service fees, tips and card fees remain separate customer charges.',
- 'Record the actual payment, or choose House Account and accept the popup confirming the named account, charge and send. Confirmed House Account Wire-Outs queue automatically while the account remains due; no second send button is needed on the saved order. Eligible fully paid orders also queue when live sending is enabled.',
- 'If the result says Verify send, verify with the provider before attempting another send. Amount or address changes require fresh florist eligibility.'
- ], 'Directory matches are not guaranteed street/date availability. Uncertain sends are not automatically resent. Provider cancellation does not create a customer refund. Existing delivery synchronization remains unchanged.'),
-]),
-('print', 'Printing & documents', 'Set up the station and check the finished paper.', [
- article('printing', 'Print a ticket, invoice, work order or receipt', 'Order → Print ticket / Print options', 'Document access', [
- 'Open the current order and choose the document you need. Review current saved details instead of assuming an archived print matches later corrections.',
- 'For tickets, use the intended Legal landscape stock and 100% scale. Card messages preserve entered line breaks; fit depends on the configured font and content.',
- 'Print with the station’s configured method. For browser printing, confirm the physical output with Mark printed. A connector confirmation reflects acceptance by the Windows queue.',
- 'If output is uncertain, inspect the actual printer and queue before sending another copy. Reprint updated orders after correcting ticket details.'
- ], 'Skip future confirmations on this browser also records a print when a print dialog closes after cancellation. Turn print confirmation back on from a current ticket preview to restore the prompt.'),
- article('printer-setup', 'Assign terminal printers and align ticket stock', 'Administration → Settings → Printing', 'Administrators', [
- 'Use standard browser printing or download and pair the optional Windows connector on the intended computer. Select/add its terminal profile.',
- 'Assign the appropriate printer for each document type. Staff using this POS browser share the station assignments. Review available overrides before testing.',
- 'Adjust ticket horizontal/vertical shift, fonts, card-message size/weight and driver-slip size. Save, then print the alignment test on plain Legal paper before ticket stock.',
- 'For supported thermal printing, set 58 mm or 80 mm, the network/CUPS connection and optional cutter/drawer pin for the actual model. Save before a test receipt.'
- ], 'The Windows connector requires HTTPS, WebView2 and an installed driver. Copies and test receipts do not open the drawer. Keep normal printing available if the connector is unavailable.', 'printing'),
-]),
-('time', 'Timeclock & payroll', 'Review a real week, correct punches and prepare exports.', [
- article('my-timeclock', 'Clock in, take a break and review your week', 'Timeclock / My Timeclock', 'Worker', [
- 'Use Timeclock to record your actual clock-in, break and clock-out actions using the configured access. Choose the correct location.',
- 'Open My Timeclock and choose Week or Pay period. Use Previous, Next, Current or Jump to date to review historical records.',
- 'Read the Monday–Sunday grid for clock-in/out times, paid/unpaid breaks, overnight continuations and open punches. Compare daily, weekly and dated pay-period totals.',
- 'Request a correction for a problem and review History. Use Flag for payroll review for a closed card that needs attention, and Print week for the displayed comparison.'
- ], 'Employees see their own records. An open shift runs through the last refresh; its displayed time is not a final closed timecard.'),
- article('weekly-timesheets', 'Compare weekly timecards as an administrator', 'Administration → Timeclock Dashboard → Weekly timesheets', 'Time reviewers', [
- 'Use Previous week, Next week, Current week or Week containing to select a Monday–Sunday week.',
- 'Choose worker, authorized location, worker type or pay schedule, then Review week. Compare the visual grid’s clock-in/out times and paid/unpaid breaks.',
- 'Read Week and pay-period totals in hours/minutes and decimal hours. Full-period totals include time outside the visible week; a boundary-crossing week lists both full periods.',
- 'Review corrections, approvals and History below the grid. Needs review has its own filters. Use Print week to print the same comparison.'
- ], 'The grid adds no punch rounding. It respects time zones and continued overnight shifts. Payroll workday/workweek/overtime boundaries retain their separate configured rules.', 'timesheet-grid'),
- article('payroll', 'Prepare and export a payroll period', 'Administration → Payroll', 'Explicit payroll access', [
- 'Choose the schedule and period. Review hours worked, paid time, estimated employee gross wages and contractor fees.',
- 'Open Review & process and resolve requests or missing inputs. Add documented PTO, bonus, confirmed-zero-hours or contractor-job entries as applicable.',
- 'Prepare the latest revision and obtain approval. Use Hours-only handoff with a reason when the provider must calculate an unresolved amount.',
- 'Download employee CSV and the separate contractor export. Submit them through the provider, then record its reference and confirmed outcome. Review revision History for changes.'
- ], 'The payroll provider performs final payroll calculations, payments, pay statements and tax filings. Set payroll permissions explicitly and verify employer/workweek settings with your payroll process. Closed timecards remain locked.'),
-]),
-('admin', 'Administration, hosting & migration', 'Configure the business and protect the data.', [
- article('shop-setup', 'Configure a new shop', 'Administration → Settings / Staff & locations', 'Owner / administrators', [
- 'Complete installation and change the initial account credential through the secure first-login process. Enter shop name, logo and contact details.',
- 'Set locations, registers, staff identities and role/location permissions. Assign separate collection, discount, payroll and administrator access as appropriate.',
- 'Review Checkout tax/card-fee settings, Payment types, designers, reference shortcuts, proposal templates and printer settings. Configure each location’s overrides deliberately.',
- 'Use Login screen for the warm workshop appearance, seasonal/holiday rotation or a chosen theme. Review the available preview before saving.',
- 'Rehearse a complete sale, house payment, ticket print, delivery and closeout in an isolated sample installation before the first live day.'
- ], 'Menus depend on staff access. A demo is for fictional practice and resets hourly; use the shop’s private installation for real records.', 'settings'),
- article('delivery-settings', 'Set delivery charges and mileage rules', 'Settings → Delivery / Location settings', 'Administrators', [
- 'Set the standard delivery charge and any ZIP rules. When using driving-distance pricing, configure the included miles, per-started-mile amount and outbound cutoff.',
- 'Choose One way (outbound) or Round trip (outbound and return) for mileage to charge for. Locations can override the shop default.',
- 'Configure routing service access. Test complete representative addresses and review partial matches or unavailable routes.',
- 'Confirm tax-on-delivery and the permitted override workflow, then check a sample quoted total before relying on the rule.'
- ], 'Delivery eligibility uses outbound distance even when the charge uses round-trip miles. Google service access and correct addresses are prerequisites for driving-distance quotes.'),
- article('email-notifications', 'Set up email, phone access and integrations', 'Settings → Network & email / Wire Service settings', 'Administrators', [
- 'Configure the shop’s SMTP relay privately. Preview a test customer document and verify delivery before sending batches of statements.',
- 'Serve phone workflows over HTTPS. Add the POS to the Home Screen where supported; iPhone notification permission requires the installed Home Screen app.',
- 'Enable notifications on the intended device and test them. Device permissions, active authorization and external browser push connectivity still apply.',
- 'Configure optional FSN access separately in Wire Service settings, selecting Development or Production deliberately. Test connection and alert sound before enabling live operations.'
- ], 'Do not paste live credentials into a public demo. Notifications and location permissions are per device. FSN recipe/photo coverage depends on the provider’s optional metadata.'),
- article('backup-restore', 'Back up, restore or move an installation', 'Settings → Backup & restore', 'Administrators / installation operator', [
- 'Choose the supported categories required for the move and download a backup. Protect it as private shop data and keep a verified recovery copy.',
- 'Rehearse restoration into a separate installation. Verify customer/order counts, documents, catalog, account balances and the selected settings before changing the live shop.',
- 'Configure receiving staff access, integration credentials and terminal pairing as required. Test sign-in, sales, collections, delivery, printing and closeout.',
- 'Pause live writers for the final backup/cutover and reconcile anything recorded afterwards before switching traffic or rolling back.'
- ], 'A full database backup can contain private keys and endpoints. Historical restore cannot prove what was sent to a provider after the backup; unsent relays are held for verification. Device subscriptions and access may need setup again.'),
- article('migration', 'Migrate history with exact account balances', 'Migration planning → isolated import and reconciliation', 'Migration operator / shop owner', [
- 'Agree the source scope and cutoff: buyers, recipients, orders, invoices, payment details, credits, fees, product data, original documents and source-only information the shop wants to retain.',
- 'Preserve the source evidence and mapping. Import into an isolated copy using the supported tools; retain source identifiers so records can be matched and retries do not create duplicates.',
- 'Reconcile every open account to the source in exact cents at the agreed cutoff, including credits, partial payments and late fees. Keep missing or ambiguous evidence flagged rather than treating it as zero.',
- 'Generate an exception list and summary of reconciled counts/balances. Resolve exceptions, rehearse the cutover and obtain the shop’s reviewed acceptance before live use.'
- ], 'The goal is automated comparison with minimal manual verification, not sampling balances. Keep non-POS source information in a documented archive when there is no target field. Source availability determines what can be transferred.'),
-]),
-('help', 'Troubleshooting & terminology', 'Resolve common questions without guessing.', [
- article('troubleshooting', 'Check a problem before repeating an action', 'Relevant workspace → saved record', 'All staff', [
- 'Missing feature: confirm your role, active location and whether the optional integration is enabled.',
- 'Sale result unknown: use Retry same sale where offered. Review Orders before recreating a transaction after a reload. An unsaved cart is not a durable draft.',
- 'Address or mileage problem: check separate street, city, state and postal fields, then retry routing. A partial match requires review; an authorized override is a deliberate decision.',
- 'Balance does not match: inspect the account ledger, allocations, credits and flagged records. Do not create an adjusting payment to hide missing evidence.',
- 'Print/email problem: check the physical queue or reviewed recipient. Review the saved send/print result before retrying. Missing recipe/photo: confirm FSN linkage and optional provider data.'
- ], 'Keep the order/account reference, action, displayed message and time available for support. Never include passwords or full payment-card information.'),
- article('glossary', 'Understand the main records', 'Reference', 'All staff', [
- 'Sender / buyer: the customer placing the order. Recipient: the person or destination receiving the arrangement.',
- 'House Account charge: an invoice owed by a registered customer. Collection: tender received and allocated to eligible invoices. Store credit: retained value separate from a new invoice or new cash.',
- 'Fulfillment date: when pickup, delivery or other fulfillment is expected. Order date and payment date describe different events.',
- 'Current ticket: the saved POS version generated now. Archived print: an earlier preserved source document. Delivery report: collected delivery evidence, linked to a ticket where available.',
- 'Wire Out: an arrangement relayed to a filling florist/provider. Wire Service ledger: provider amounts and settlement records, separate from ordinary POS cash receipts.'
- ]),
-]),
+    ('start', 'Opening the shop', 'Start with what’s due, then follow a ticket through the day.', [
+        article('getting-started', 'What needs to go out today?',
+                'Sign in › Today', 'All staff',
+                'Before the phone rings, check which shop and register are selected. A pickup at the other location is easy to miss.', [
+                    'Open Today. Select Orders due, Deliveries or Pickups to see the tickets behind each count.',
+                    'Look at Need attention. Open anything missing an address or pickup time and check the promise you made to the customer.',
+                    'Read the due time, design status and print indicator together. Give the bench a heads-up about time-sensitive work.',
+                ], 'In the sample screen, two orders are due for delivery. Neither has a pickup time because neither is a pickup.', 'today'),
+        article('first-day', 'Can I walk through a sale before I take a call?',
+                'Today › Take Order › Orders', 'Counter',
+                'Try a pickup for a fictional buyer first. It’s easier to learn the order screen without planning a route at the same time.', [
+                    'Use the demo role shown at sign-in. Pick Staff for orders or Owner for a wider tour. The sample database resets hourly.',
+                    'Choose In-Store Pickup, a date and time. Select a sample buyer, add an arrangement and type “Happy birthday, Lee!” on the card.',
+                    'Check the amount and read the message back. In an editable practice shop, save the ticket and find it in Orders, then Today for that date.',
+                ], 'If the demo is read-only, compare sample pickup 1003 with delivery 1001 instead. Never use a real address, card, signature or service login.', 'ticket'),
+        article('search-shop', 'A caller remembers the recipient’s last name only',
+                'Header › Search or Ctrl+K', 'All staff',
+                'Ask who received the flowers and about when. A recipient’s name can be more useful than the buyer’s phone number.', [
+                    'Enter part of the name, an address, item, phone number or ticket reference. Check Orders as well as Customers.',
+                    'Open a likely result and compare the delivery date and address. Verify the caller before sharing any order details.',
+                    'If you need a wider list, open Orders and expand Find orders and filters. Check the date range, location and fulfillment type.',
+                ], 'Use Choose columns to keep the designer or order taker visible. A saved view follows your login and still respects your access.', 'orders'),
+        article('choose-entry', 'Which screen should I start with?',
+                'Daily work', 'Counter',
+                'A customer holding a plant, a caller ordering a tribute and a stack of handwritten tickets call for different starting points.', [
+                    'For a quick counter sale, open Retail register. A walk-in can leave with the purchase without a made-up customer record.',
+                    'For a detailed phone order, a timed delivery or a wire-out, choose Take Order. Use Quick Ticket Entry to copy an existing paper sale.',
+                    'For an online or incoming wire order, review its inbox first. Look for an existing payment before entering anything at the register.',
+                ], 'If you lose sight of an order after saving, search for it before you start another one.', 'register'),
+    ]),
+    ('counter', 'At the counter', 'Ring up a walk-in, check the receipt and handle a change of plans.', [
+        article('counter-sales', 'Ring up flowers, a card and a plant',
+                'Daily work › Retail register', 'Counter',
+                'The sample receipt has an $85 arrangement, a $6 card and a $35 plant. Use it to practice reading a total aloud.', [
+                    'Choose Products or enter an item name, quantity and unit price. Add each line and correct quantities or discounts in the receipt.',
+                    'Choose the right fulfillment option. For a future pickup, confirm the time. For delivery, add both contacts and check the fee.',
+                    'Compare the $126 subtotal and $8.82 tax in this example with the $134.82 total. Choose the actual payment type, complete the sale once and offer the receipt.',
+                ], 'These amounts belong to this sample cart. The red card total can differ when a shop charges a card fee.', 'register', 'pos touchscreen cash checkout receipt barcode'),
+        article('barcode-catalog', 'The scanner beeps but nothing appears',
+                'Retail register › Scan barcode or enter SKU', 'Counter',
+                'Check which field has the cursor. A scanner often types exactly where a keyboard would.', [
+                    'Click the SKU field, scan and press Enter if the scanner does not do that for you. Keep any zeroes at the beginning.',
+                    'If no single item matches, open Browse products. Search by name and check the size and price before choosing the item.',
+                    'Add a missing price deliberately. Close the picker, then check that the receipt contains just the quantity the customer wants.',
+                ], 'Report a duplicate SKU to the catalog manager. A second scan can add a second item if the first one worked.', 'catalog'),
+        article('touch-keyboard', 'Make room to work on a smaller screen',
+                'Retail register › Keyboard', 'Counter',
+                'If the keyboard takes up half the screen, you can tuck it away without leaving the sale.', [
+                    'Tap a name to open the letter keys or a quantity to open the number pad. Use Done, Hide keyboard or Escape when you finish.',
+                    'On a phone, switch between Sale entry and Receipt and payment. Open Details to check a full address.',
+                    'Use Keyboard to bring the keys back. Read the receipt before completing checkout.',
+                ], 'Leave the page open while the cart is in progress. Reloading can discard unsaved items.', 'register'),
+        article('register-handoffs', 'The customer also wants to pay a bill',
+                'Retail register › Account payment', 'Counter',
+                'Leave the new bouquet in the cart while you settle the older invoice. The two amounts belong on separate receipts.', [
+                    'Choose Account payment, find the correct buyer and expand the open invoices. Confirm the collecting store and amount.',
+                    'Review the proposed allocation, record the payment once and offer the account receipt. Return to the cart and finish the new sale.',
+                    'If the request changes to an out-of-town delivery instead, use Wire out to carry items and contacts into Take Order.',
+                ], 'Check the buyer and cart after returning. Paying an old bill does not pay for today’s flowers.', 'accounts'),
+    ]),
+    ('orders', 'Phone orders and paper tickets', 'Get the sender, recipient, card message and delivery promise right.', [
+        article('take-order', 'Take a birthday delivery over the phone',
+                'Take Order › Delivery', 'Counter',
+                'Start with “Who are the flowers for, and when do they need to arrive?” Then collect the buyer’s details separately.', [
+                    'Choose the source, delivery date and fulfillment shop. Find the buyer by phone and confirm the sender’s name, street and phone.',
+                    'Enter the recipient’s name, phone, street, unit, city, state and ZIP. Confirm a venue’s room or desk. Check the delivery quote.',
+                    'Add the design, price, occasion, designer and exact card wording. Review charges, resolve missing fields and choose payment before saving.',
+                ], 'Read back the destination, date, total and card. Put directions such as “Use the side door” in delivery instructions so they stay off the greeting.', 'ticket'),
+        article('repeat-order', 'Send flowers to the same person again',
+                'Take Order › Previous recipients', 'Counter',
+                '“Same as last year” is a good starting point. Ask whether the recipient still works at that address.', [
+                    'Select the buyer first. Open Previous recipients and choose the right person and destination, especially if there are several addresses.',
+                    'Confirm the unit and phone, then recheck the fee after any change. Select the current occasion and design.',
+                    'Open Previous card messages if the buyer wants to reuse one. Read the text before replacing what you’ve typed.',
+                ], 'Check the date and signature line out loud. Last year’s anniversary number may need an update.', 'customers'),
+        article('quick-ticket', 'Enter a stack of handwritten tickets',
+                'Daily work › Quick Ticket Entry', 'Counter',
+                'Keep the paper ticket beside the screen. Send To receives the flowers. Charge To is the person who owes the bill.', [
+                    'Set the order and fulfillment dates, choose delivery or pickup and enter the original paper number. Resolve any matching contacts.',
+                    'Enter the description, quantity, price, card and payer. Type the paper delivery charge, including zero if it was waived. This screen skips route calculation.',
+                    'Choose Unpaid / C.O.D., Paid or House Account. Confirm money actually received and its date. Choose Save & Next, then Save & Finish for the last one.',
+                ], 'Check the date and payment choice each time. They carry forward. After a lost response, use Retry same ticket to avoid a second sale.', 'orders'),
+        article('order-corrections', 'Change a pickup time or fix a spelling',
+                'Orders › Open the ticket', 'Counter',
+                'A customer calls back as soon as the printer stops. Work on the original ticket so the bench gets one clear set of instructions.', [
+                    'Search the order number, verify the customer and open the appropriate sender, recipient, message or schedule editor.',
+                    'For a pickup change, confirm the new date and time and choose Save pickup schedule. Reopen the ticket to verify the change.',
+                    'Tell the designer and replace the old printout. A manager can use Edit items and pricing for eligible changes after reviewing their effect.',
+                ], 'A paid ticket may restrict price changes. Review payment history first. A spelling correction alone should never trigger another charge.', 'orders'),
+    ]),
+    ('print', 'Design and printing', 'Turn the order into a clear job for the designer and driver.', [
+        article('production', 'Get the arrangement ready for the driver',
+                'Production › Open ticket', 'Design',
+                'The buyer asked for warm fall colors in a low container. That belongs in Design notes, where the next designer can find it.', [
+                    'Check the fulfillment shop, due time, item value and special requests. For a wire-in, open its saved photo and floral recipe if supplied.',
+                    'Save the design notes and set the work in progress. Compare the finished piece, enclosure card and destination with the current ticket.',
+                    'Mark it ready only after the flowers are packed. Check that the stop now shows as ready on the correct store’s list.',
+                ], 'For a memorial service, confirm the service time and setup window. The printed delivery date alone may be too late.', 'ticket'),
+        article('printing', 'Print the right copy for each person',
+                'Order › Documents & email', 'Design',
+                'A driver needs directions, the buyer needs a receipt and the designer needs a work order. Pick the document before choosing a printer.', [
+                    'Open the current ticket and preview the document. Check the message, recipient phone, delivery date and ticket number.',
+                    'For three-card stock, use Legal landscape at 100% and inspect a plain-paper test. Check the perforations before loading the good stock.',
+                    'Print, look at the physical result and check the print indicator. If the message changed, replace the old copy at the bench.',
+                ], 'Keep private billing details with the shop. Check which part of the printed sheet is going into the delivery.', 'printing'),
+        article('printer-setup', 'Send receipts and tickets to different printers',
+                'Settings › Printing', 'Manager',
+                'Set this up at each station. The office printer and the receipt roll have different jobs.', [
+                    'Check the shop’s printing defaults and the location or register overrides. Use Standard printing for a browser print dialog.',
+                    'For direct printing, connect the approved Windows connector at this terminal. Pair the station and choose a printer for each document type.',
+                    'Print a test ticket, receipt and invoice. Verify paper size and alignment, then test again from another staff login on that station.',
+                ], 'A printer going offline does not mean the sale failed. Check the original ticket and printer queue before printing again.', 'printing'),
+        article('batch-ready', 'Only part of the rack is ready',
+                'Orders › Select tickets', 'Design',
+                'Three arrangements are wrapped. The fourth is waiting for lilies. Update the three you can actually hand over.', [
+                    'Filter by fulfillment date and store. Compare each order number with the tags on the rack and select only those tickets.',
+                    'Review the selected count and proposed status. Confirm the update once, then reopen the list to verify each result.',
+                    'If another person changed a ticket, refresh and review the selection again. Move unfinished work to a later route if necessary.',
+                ], 'The batch is checked together. A blocked ticket can stop the entire update, so verify the final status before loading the van.', 'orders'),
+    ]),
+    ('wire', 'Flower Shop Network', 'Read an incoming order, use the recipe and send work to another florist.', [
+        article('fsn-inbox', 'An orange alert just appeared. What now?',
+                'Wire Services › Flower Shop Network › Inbox', 'Counter',
+                'An alert means an order needs a decision. Silencing the sound leaves it in the inbox.', [
+                    'Open the incoming order. Check the delivery date, address, card, product, items total and any delivery fee. Check available flowers and capacity.',
+                    'Check the F2F split, fill value and expected payout. Use “Accept at” to choose the shop that can fill the order, or choose Reject and give a reason.',
+                    'Keep the inbox open. Once FSN confirms and the ticket is saved, it opens with Print ticket ready. Check the inbox and history if confirmation stalls.',
+                ], 'Avoid entering the same sale by hand. A pending response is not permission to charge or accept the order a second time.', 'wire-services'),
+        article('fsn-recipe', 'What should the designer actually make?',
+                'Accepted order › FSN order details & arrangement reference', 'Design',
+                'Use the product ID to match the design. A similar name can describe a completely different arrangement.', [
+                    'Open the linked ticket. Enlarge the photo when available, then read the floral recipe and the special instructions together.',
+                    'Check the container, tall flowers, focal blooms and foliage against stock. Confirm any needed substitutions using the shop’s process.',
+                    'If a detail is missing, choose Refresh FSN details. Compare the saved reference with any change notice and flag a mismatch before designing.',
+                ], 'Photos and recipes depend on FSN. A missing photo can still leave a recipe. Website prices do not change the ticket or automatically scale stem counts.', 'grand', 'fsn web picture flower recipe arrangement enrichment'),
+        article('wire-out', 'The recipient lives beyond your route',
+                'Take Order › Wire Out', 'Counter',
+                'Confirm the destination and budget before promising delivery. Another florist will need enough time and value to make the arrangement.', [
+                    'Enter both contacts, date and message. Add and price the flowers before choosing Auto Route or Choose a florist and Find florists.',
+                    'Check the amount sent to FSN, including products after discounts, delivery and tax. The shop’s wire service fee stays separate. Recheck routing after an address or price change.',
+                    'Full payment queues eligible orders. A house charge needs explicit charge-and-send confirmation. Open the saved order and check its FSN reference.',
+                ], 'If you see Verify send, check the original in provider history before retrying. Do not relay a duplicate order.', 'orders'),
+        article('wire-settlement', 'Match the wire statement to the ticket',
+                'Accounting › Wire Service ledger', 'Office',
+                'The florist’s share and the arrangement value answer different questions. Compare them before you post a deposit.', [
+                    'Find the provider reference and check whether the shop filled a wire-in or sent a wire-out. Compare fill value, split and provider payout or charge.',
+                    'For a sample $150 fill at 80/20, the expected filling share is $120. Use the provider’s figures on the actual order.',
+                    'Match the deposit date and reference to the statement. An authorized administrator can record the allocation. Review remaining balances separately.',
+                ], 'If FSN confirms cancellation, keep its reference and use the applicable review or removal action. Check the customer payment separately before any refund.', 'wire-services'),
+    ]),
+    ('delivery', 'Dispatch and delivery proof', 'Plan the run, hand over the flowers and answer the sender’s call.', [
+        article('dispatch', 'Build two routes before the lunch rush',
+                'Deliveries › Master Delivery List', 'Driver',
+                'Start with commitments. A funeral service at eleven matters more than saving a few minutes on the return drive.', [
+                    'Choose the day and fulfillment store. Check its starting address. Use Set timing for arrival windows and time at each stop.',
+                    'Enter the number of lists and use Auto-sort deliveries. Review driving time or ZIP and street grouping, check warnings and move stops as needed.',
+                    'Save the drafts. Move unfinished tickets out of the departing list. Once every stop is ready, choose Make available or Assign and print the manifest.',
+                ], 'An assigned route belongs to its driver. Withdraw an available list before editing it. Route suggestions do not change what the buyer paid.', 'deliveries'),
+        article('mobile-delivery', 'Leave the shop and record a handoff',
+                'Driver App › Delivery Log', 'Driver',
+                'Before leaving, match the card and address on each vase to the manifest. Open the shop’s Driver App and use your own delivery code.', [
+                    'Select the date. Claim route if needed, verify the load and tap Start route. Use Directions for one stop or Map route for the list.',
+                    'At the handoff, open the correct stop and tap Mark delivered. Enable location sharing and wait for a current location. Enter who received it, notes and actual miles.',
+                    'If appropriate, add a photo and let the receiver sign. Tap Mark delivered and check Delivered. You can stop location sharing from the schedule when finished.',
+                ], 'No handoff? Use Unable to deliver on the route, explain why and contact dispatch. A failed attempt should never carry a recipient signature.', 'drop'),
+        article('delivery-reports', '“Did my flowers get there?”',
+                'Deliveries › Delivery History › Delivery report', 'Driver',
+                'Find the handoff before you answer. Someone at the front desk may have signed on the recipient’s behalf.', [
+                    'Search by date, ticket, route or driver. On older demo screens the history is called Delivery Log. Verify the request and destination.',
+                    'Open Delivery report. Compare delivered time with recorded time. Read Received by and the note, then check which proof was collected.',
+                    'Open the linked ticket if available. Print or save the single-page report for an authorized request. Use the previous and next controls for nearby records.',
+                ], 'On demo order 1007 the signature is missing. Never infer who signed. The illustrated hotel delivery in this guide is a separate fictional example.', 'delivery-log'),
+        article('paper-deliveries', 'The driver has a paper ticket only',
+                'Driver App › Log paper-ticket delivery', 'Driver',
+                'Keep the original paper number so the office can match the delivery later, even if the order has not been keyed in yet.', [
+                    'Choose the shop, date and time, then enter the destination, address and paper reference. Check that it is not already logged.',
+                    'Enable location sharing, enter the handoff details and any permitted proof, then choose Save delivery. Check the history for one record.',
+                    'Once the POS ticket exists, an administrator can use Link order. Match the name, date, address and reference before confirming.',
+                ], 'Check that the report now opens the intended ticket. A paper delivery record does not create an invoice.', 'delivery-report'),
+    ]),
+    ('customers-catalog', 'Customers and repeat business', 'Keep one customer history and make recurring work easy to find.', [
+        article('customers', 'Find the right customer when names match',
+                'Customers › Customer account', 'Counter',
+                'Two people can share a last name or a business phone. Ask for a second detail before you choose a record.', [
+                    'Search by name, phone or email. Compare the address or company and confirm which customer is paying.',
+                    'Open the account and review past tickets and recipients. Decide whether a new address belongs on this ticket only or on the profile.',
+                    'For true duplicates, ask an administrator to use Merge duplicate customers. Verify both histories, the surviving profile and balances before confirming.',
+                ], 'A new destination rarely needs a second billing account. Keep the buyer’s history together.', 'customers'),
+        article('maintain-catalog', 'Add a product that staff can scan',
+                'Catalog › Product', 'Manager',
+                'Make it easy to tell the standard size from the premium one when a customer is waiting.', [
+                    'Search for the item first. Enter a clear name, unique SKU, category, price and any cost information you track.',
+                    'Check its active status and stock. Save it, then search by both name and SKU in the register and confirm the price.',
+                    'For an online product, check its photo, size options, collections and availability. Preview and republish the website after changes.',
+                ], 'Check one new cart to verify pricing. Past tickets retain their own saved amounts.', 'catalog'),
+        article('standing-orders', 'Schedule fresh flowers every Monday',
+                'Standing orders › Add schedule', 'Counter',
+                'Try the sample Weekly lobby flowers schedule. The buyer is the office, but reception is where the vase belongs.', [
+                    'Start from a ticket with Create standing order or add a schedule. Confirm contacts, address, items, prices and instructions.',
+                    'Set the first unprocessed date, repeat pattern and optional end date. When the reminder arrives, open the schedule and choose Process order.',
+                    'Review the unpaid draft, make one-time changes and publish it separately. Verify the next date. Use Skip date for a closure or Pause for a longer break.',
+                ], 'A reminder acknowledgment leaves the schedule in place. A recurring order does not automatically charge the customer.', 'orders'),
+        article('gift-cards-reference', 'Check a gift card or reuse a venue',
+                'Accounting › Gift cards or Settings › Saved references', 'Office',
+                'A gift-card code identifies stored value. A venue shortcut saves typing. Each still needs a quick check.', [
+                    'Search for the local gift-card code, such as DEMO-GIFT-0001 in the sample set. Verify the current balance and the amount to issue or redeem.',
+                    'Record the authorized activity once. Check the new balance and record the separate sale payment according to the shop’s process.',
+                    'For a hospital or funeral home, use the saved venue and verify the street, state, unit, room and delivery instructions each time.',
+                ], 'Store credit from an overpayment is tracked on the customer’s account. Look there if the customer never received a gift-card code.', 'customers'),
+    ]),
+    ('storefront', 'Selling on your website', 'Keep the public catalog current and bring paid orders to the bench.', [
+        article('website', 'Prepare a change without showing it yet',
+                'Settings › Website', 'Manager',
+                'Treat the saved draft like a window display before opening. Check it from the customer’s side first.', [
+                    'Enter the public shop name, phone number, hours, home image and delivery area. Edit pages, policies and location maps where available.',
+                    'Pick products from the POS catalog. Check images, sizes, prices, available stock, featured placement and any add-ons. Choose Save draft.',
+                    'Open Preview saved draft. Test a product on a phone. With approval, Publish saved draft and, for the first launch, Enable hosted storefront.',
+                ], 'Publishing to an enabled site changes what shoppers see. Ask your host about design access if the website controls are unavailable.', 'settings'),
+        article('locations', 'Offer one checkout location and keep two shops open',
+                'Settings › Store locations › Edit store', 'Manager',
+                'One shop takes online orders while another still rings up walk-ins. Decide which locations can fulfill web sales.', [
+                    'For each shop, check the address, hours and effective delivery rules. Set Store availability to POS and storefront checkout for online locations.',
+                    'Choose POS only for a staff location that should stay off the checkout list. Use Inactive everywhere only for a store leaving both workflows.',
+                    'Check the customer view. One eligible shop is selected automatically. Several give a choice. With none, customers are asked to call.',
+                ], 'Verify that staff can still select their own location. A store listing on a contact page is separate from checkout availability.', 'settings'),
+        article('web-checkout', 'Explain a delivery quote to an online shopper',
+                'Storefront › Cart › Checkout', 'Counter',
+                'Ask which shop is selected and where the arrangement is going. The delivery fee comes from the recipient’s address.', [
+                    'Have the shopper choose delivery or pickup. For delivery, check street, optional unit, city, state and ZIP. Address suggestions are optional.',
+                    'Review delivery, tax and any card fee before payment. If the route cannot be verified, correct the address, try pickup or call the shop.',
+                    'With an enabled checkout, the shopper reviews the order and pays online. The shop still needs to accept the order. Check Web Orders for its status.',
+                ], 'Never ask someone to send card details in a message. Online checkout requires payment. An older unpaid request is a different record.', 'catalog'),
+        article('web-orders', 'A paid order arrived from the website',
+                'Daily work › Web Orders', 'Counter',
+                'A paid website order already has a payment. Give it a decision before making a second ticket or collecting anything else.', [
+                    'Open Review storefront orders in the alert or select Web Orders. Verify the store, date, stock, special instructions and payment.',
+                    'Accept to create the ticket and attach the original payment. Open the saved ticket and confirm it once in Production.',
+                    'If you must decline, enter the reason and get refund approval if prompted. Check that the void or refund is confirmed before treating the return as complete.',
+                ], 'Use Check original payment or Check return for an uncertain result. Both check what already happened without starting a second transaction.', 'orders'),
+    ]),
+    ('accounts', 'Payments and house accounts', 'Separate the sale, the payment and what a customer still owes.', [
+        article('take-payment', 'Cash, card, check or charge account?',
+                'Checkout › Payment', 'Counter',
+                'Tell the buyer the total for the method they chose. A card total can include a separate fee and tax on that fee.', [
+                    'For cash, enter what you received, count back the displayed change and check the receipt. For a check, record its number exactly.',
+                    'Offline Credit records an external payment you already confirmed. For an assigned Clover terminal, select Credit card · Clover terminal, send once and wait for approval.',
+                    'House Account bills a registered buyer. Verify the buyer and review the unpaid balance. Use a shop-specific payment type only when it matches what happened.',
+                ], 'If a terminal stops responding, check the original sale and provider status before retrying. A printed slip alone cannot resolve an uncertain result.', 'register'),
+        article('house-accounts', 'Apply a partial payment without losing the balance',
+                'House accounts due › Apply payment', 'Office',
+                'Try invoice 1002 in the sample set. An earlier payment has already reduced what the customer owes.', [
+                    'Find the correct account and expand the open invoices. Confirm customer, collecting store, register, prior payments and remaining balances.',
+                    'Enter the amount to apply before fees. Review the oldest eligible invoices first. A $40 payment against one verified $100 balance leaves $60 outstanding.',
+                    'Choose the actual method. Check any fees, confirm the allocation once, then verify the receipt and new balance. Offer copies of invoices paid in full.',
+                ], 'If the balance is flagged for verification, pause and ask Accounting to check the source records before collecting.', 'accounts', 'ar receivables net 30 partial payment balances'),
+        article('store-credit', 'A customer paid too much',
+                'Payment review › Store credit', 'Office',
+                'A customer hands you $100 for a $90 balance. Ask whether they expect change before treating the extra $10 as credit.', [
+                    'Review the overpayment warning. Correct the amount if it was a mistake or return normal cash change where appropriate.',
+                    'If the customer wants to leave credit, confirm the exact excess on the registered account. Check the receipt and account history.',
+                    'To use it later, charge the purchase to that customer’s house account. Under Apply payment choose Store credit, then verify both remaining balances.',
+                ], 'Redeeming earlier credit brings in no new cash. A return funded by credit restores the applicable credit.', 'accounts'),
+        article('late-fees', 'Review a late fee before contacting the buyer',
+                'Accounting › Late fees', 'Manager',
+                'Start with the original invoice and its due date. A late fee appears separately from the flowers the customer bought.', [
+                    'Check the fixed or percentage amount, grace days, repeat interval and tax. Enabling the rule can assess eligible invoices immediately.',
+                    'Review the separate fee and remaining balance. For an approved removal, select unpaid fees, verify the sum and record a reason.',
+                    'Preview Send notice, check the address and updated statement, then send only the reviewed notice. Review the rule if further fees should stop.',
+                ], 'Removing an unpaid fee preserves earlier payments. A zero repeat interval means one assessment per eligible invoice.', 'accounting'),
+    ]),
+    ('finance', 'Statements and closing the day', 'Answer balance questions and reconcile the till without counting a sale twice.', [
+        article('statements', 'Send statements with the open invoices',
+                'House accounts due › Statements', 'Office',
+                '“Can you show me which flowers this covers?” Add copies of the remaining invoices to the customer’s statement.', [
+                    'Check the verified balance and recipient email. For paper, open a statement and choose print or PDF.',
+                    'For email, choose one customer, selected customers or all eligible accounts. Select Include unpaid invoices when needed.',
+                    'Review each recipient, amount and attachment count. Send once through the configured email service and check any skipped addresses.',
+                ], 'Resolve missing email addresses and flagged balances separately. A printed account list is different from each customer’s statement.', 'accounts'),
+        article('ledgers-paid-invoices', 'Send a paid copy or explain an account',
+                'Orders › Documents & email or Customers › Account', 'Office',
+                'A receipt shows money received. A paid invoice describes the purchase. A ledger helps explain activity across several purchases.', [
+                    'For one sale, open the ticket and select Email invoice. Check the paid date, amount and customer email, then preview the PDF.',
+                    'For account history, choose the account ledger and review charges, payments and the verified total. Each row shows that invoice’s current balance.',
+                    'Print, save or send the requested document. Recheck the preview if you change the address or invoice before sending.',
+                ], 'A customer asking for one paid invoice usually needs just that document. Keep other account activity private.', 'ticket'),
+        article('daily-close', 'Why are today’s sales and deposits different?',
+                'Accounting › Daily review › Reports', 'Office',
+                'An invoice raised Friday and paid Monday is a Friday sale and a Monday collection. Use the date that answers the question.', [
+                    'Choose the business date and location. Compare recorded payments, refunds, store-credit use and any unresolved exceptions.',
+                    'Open Payment types and Branch collections. Match cash to the drawer, checks to the deposit and cards to confirmed terminal activity.',
+                    'Check invoice-date sales and tax separately. Review house charges and wire settlements. Open mismatched references and save the scoped report or CSV.',
+                ], 'A new house charge creates a balance. A payment toward an old bill reduces one. Counting both as today’s sales will distort the close.', 'accounting'),
+        article('vendor-invoices', 'Track what you owe a wholesaler',
+                'Accounting › Vendor invoices', 'Office',
+                'Open SAMPLE-SUPPLIES-1 in the practice data. A $30 invoice with $10 paid should still show $20 due.', [
+                    'Choose the supplier, then enter the invoice number, invoice date, due date if known, store and full total including freight and tax.',
+                    'Record the amount actually paid and save. Check whether the invoice is Unpaid, Part paid or Paid. Correct the existing record instead of keying it twice.',
+                    'Choose a daily, monthly, quarterly or yearly view. Compare totals by supplier and export the matching records when needed.',
+                ], 'Spending follows the invoice date. If you need the day money left the bank, check the payment record separately.', 'accounting'),
+    ]),
+    ('fix', 'Corrections and exceptions', 'Protect the original history while you put the right record in place.', [
+        article('refunds', 'Correct the tender or give money back?',
+                'Ticket › Payment actions', 'Office',
+                'If cash was recorded as a check, the customer is not asking for money back. Find out what actually happened first.', [
+                    'Compare the original ticket, receipt, processor result and collection. For a recording mistake, use Correct payment type and review the effect.',
+                    'For an actual return, choose Issue refund and select the exact payment. Check the amount, fees and tax. Obtain approval for the collecting store.',
+                    'Follow the original payment method’s return process once. Confirm the result, record the reason and check the ticket, report and account balance.',
+                ], 'For an integrated return, verify its existing status before any manual action. A cancellation or internal note alone does not return money.', 'ticket'),
+        article('delete-order', 'Remove a duplicate ticket safely',
+                'Orders › Open ticket › Delete order', 'Manager',
+                'Identify the ticket you intend to keep first. Compare order numbers, payments and whether either arrangement has left the shop.', [
+                    'An administrator reviews the proposed reversals, outstanding balance and reason. Stop for a provider-paid or imported order needing separate review.',
+                    'Verify each original-tender refund or credit restoration before confirming. An unpaid house charge needs a reversal without a cash refund.',
+                    'Review the balance, then choose Reverse charge and delete order if eligible. For an interruption, reopen Removal pending and resume without repeating returns.',
+                ], 'The removed ticket leaves active work. Its posted history remains in Accounting. Check the original ticket is still available.', 'orders'),
+        article('troubleshooting', 'The screen froze while I was saving',
+                'Original sale › Orders or payment history', 'All staff',
+                'Keep the original screen open. Write down the time, amount and reference so you can tell one attempt from another.', [
+                    'Check Orders and any connected terminal for a saved result. On a pending register sale, use Retry same sale if offered. For paper entry, use Retry same ticket.',
+                    'For a web payment, check the original result. For an outgoing wire, verify the provider history. Never start a new charge or relay to find out.',
+                    'If the result is still uncertain, stop and contact the person responsible for that service. Include the exact error and what you were doing.',
+                ], 'Keep customer details, card numbers, passwords and access codes out of support email. Use the ticket reference and a redacted description.', 'orders'),
+        article('review-history', 'An imported balance looks wrong',
+                'Accounting › Review', 'Office',
+                'A missing payment detail is a question to resolve. Treating it as zero could make someone pay twice.', [
+                    'Find the account and source ticket. Compare invoice total, payment dates, credits, refunds and remaining balance with the original statement.',
+                    'Open the appropriate billing or historical review queue. Keep ambiguous entries flagged until you can identify the supporting record.',
+                    'Have the authorized reviewer document the decision, then compare the account statement and total receivables again before billing.',
+                ], 'Avoid adding a made-up payment to make the report balance. Keep the evidence for the next person who reviews the account.', 'accounts'),
+    ]),
+    ('events', 'Events and proposals', 'Go from the first conversation to a client-ready proposal and a practical bench list.', [
+        article('event-proposals', 'Start a wedding or event estimate',
+                'Events › New proposal', 'Design',
+                'Ask for the event date, venue and the pieces the customer has in mind. Use the sample reception at Example Hall for practice.', [
+                    'Choose Wedding or General Event. Search by name or phone and choose the buyer. Check the event contacts, venue, schedule and scope.',
+                    'Build sections such as personal flowers, ceremony and reception. Add quantities, descriptions and prices. Open an item to edit it.',
+                    'Check the estimate, markup and tax. Add images and captions, then mark only the right references as client-visible.',
+                ], 'Check the customer’s copy before sending it. Keep internal flower costs and setup notes on the shop worksheet.', 'events'),
+        article('proposal-send', 'Send the estimate and remember to follow up',
+                'Events › Proposal › Email proposal', 'Design',
+                'When the client asks for “the version with three centerpieces,” confirm the quantity on the proposal before you send it.', [
+                    'Open the correct event and review the date, venue, chosen sections, reference images, contract wording and total.',
+                    'Choose Email proposal. Confirm or correct the recipient and preview the proposal and matching PDF. Choose Send once.',
+                    'Check the send result, update the event status deliberately and use the pipeline or calendar to find your next follow-up.',
+                ], 'Sending the proposal does not automatically mark it confirmed or record a deposit.', 'events'),
+        article('proposal-payments', 'Record the deposit and check the remainder',
+                'Events › Proposal › Payments', 'Office',
+                'For a $900 proposal and a $300 applied deposit, you expect $600 left before any other changes.', [
+                    'Open the current proposal and review previous activity. Verify the payment was actually received through the chosen method.',
+                    'Enter the date, amount and reference. Distinguish a payment applied to the proposal from a reference-only entry.',
+                    'Save and compare the new balance with your calculation. Check any overpayment warning and revisit the total after changes.',
+                ], 'A client saying yes to the design and the shop receiving money are separate events. Record each at the right time.', 'events'),
+        article('event-work', 'Prepare the studio for setup day',
+                'Events › Calendar › Proposal documents', 'Design',
+                'The customer, flower buyer and setup crew need different copies of the same plan.', [
+                    'Find the event in the calendar or pipeline. Open the latest version and confirm the venue, delivery window and any setup notes.',
+                    'Review the customer contract or itemized proposal for sign-off. Print the internal worksheet and shopping list for the shop.',
+                    'Compare quantities by section with the work on the bench. Confirm teardown or collection instructions and update the event status when work is complete.',
+                ], 'If the date changes, check the calendar and replace outdated paper copies. A previous printout cannot update itself.', 'events'),
+    ]),
+    ('time', 'Timeclock and payroll', 'Check a week, fix a missing punch and prepare hours for payroll.', [
+        article('my-timeclock', 'Clock in and review your own week',
+                'Timeclock › My Timeclock', 'All staff',
+                'At a shared computer, check your name and location before you record anything. The last person at the counter may work a different shift.', [
+                    'Open Timeclock and verify your own sign-in when prompted. Check the weekly sheet, choose the right job if requested and clock in.',
+                    'Record the start and end of each break using the correct paid or unpaid option. Clock out when the shift ends.',
+                    'In My Timeclock, select the week and compare daily punches, breaks and paid totals. Request missing time if a shift is absent.',
+                ], 'A shift crossing midnight can continue on the next day. Check both days before asking someone to add another shift.', 'timesheet-grid'),
+        article('weekly-timesheets', 'A team member forgot to clock out',
+                'Administration › Timeclock Dashboard › Weekly timesheets', 'Manager',
+                'Ask the employee when they actually stopped working and whether they took a break. Look at the shift before and after that day.', [
+                    'Choose the week, location and employee. Open the day or shift and choose Correct. Use Add missing time only if the shift itself is absent.',
+                    'Enter actual times, breaks and a clear reason. Save, reopen the day and check the updated paid hours and History.',
+                    'If the period is locked, flag it for payroll review. Compare the weekly total and the dates covered by each pay period.',
+                ], 'Paid breaks count toward paid hours. A week can overlap two pay periods, so its total may differ from either one.', 'staff'),
+        article('pay-schedule', 'Set up a new team member’s time record',
+                'Staff & locations › Time & pay', 'Manager',
+                'Use the person’s existing staff profile so their access, time and pay records stay together.', [
+                    'Confirm the worker, location, time zone, job, rate and effective date. Review Payroll setup and the pay schedule assignment.',
+                    'Under Pay periods, set the schedule frequency and first date or enter the approved custom period dates. Confirm any break settings.',
+                    'Check the worker appears on the right weekly sheet. Review the first completed shift before the pay period closes.',
+                ], 'A staff login alone may not include a time profile. If the worker is missing, check the assignment and location filters first.', 'staff'),
+        article('payroll', 'Get a period ready for the payroll provider',
+                'Timeclock Dashboard › Pay periods › Payroll', 'Manager',
+                'Before closing a period, compare approved time with the people who actually worked. Check both stores if someone covered another location.', [
+                    'Review missing punches, overlaps, open shifts, corrections and breaks. Resolve exceptions and approve eligible cards.',
+                    'Confirm the period dates and totals before closing. Prepare the current revision and complete the required review.',
+                    'Download the employee and contractor exports separately. Submit the checked files through your payroll provider and record the outcome.',
+                ], 'Keep the reference for the submitted revision. Exporting hours by itself does not send wages to staff.', 'timesheet-grid'),
+    ]),
+    ('admin', 'Shop setup and support', 'Set useful defaults, check each station and protect the shop’s records.', [
+        article('shop-setup', 'Set up the shop before opening day',
+                'Settings › Staff & locations', 'Manager',
+                'Decide who sells, designs, drives, collects accounts and approves returns. Then walk through each person’s first task.', [
+                    'Enter the shop identity, public phone, address and logo. Set up each store, register and staff profile with the access it needs.',
+                    'Check checkout tax, payment types, custom tenders, delivery tax and optional card fees. Review local overrides and which settings are inherited.',
+                    'Use a separate practice shop to run a pickup, local delivery, account charge and collection. Check printing and reconcile the practice day.',
+                ], 'A hosted or self-managed shop needs a named person responsible for updates, backups and recovery. Agree who will handle each before launch.', 'settings'),
+        article('delivery-settings', 'Explain the delivery charge before checkout',
+                'Settings › Delivery › Location settings', 'Manager',
+                'Use two familiar practice addresses, one inside the included miles and one just outside. Check the result against your price list.', [
+                    'Set the base charge, ZIP rules, included distance, extra charge per started mile and outbound cutoff. Check the fulfillment store’s starting address.',
+                    'Choose one-way or round-trip billing. With routing enabled, compare both quotes and verify how delivery tax affects the final amount.',
+                    'For an authorized manual adjustment, type the charge explicitly, including zero for free delivery. Use calculated delivery fee to restore the quote.',
+                ], 'The cutoff uses outbound miles even with round-trip billing. Changing the price does not waive delivery-area checks.', 'settings'),
+        article('email-notifications', 'Make sure alerts and emails reach the right people',
+                'Settings › Network & email or Wire Services', 'Manager',
+                'Test while the shop is quiet. An order alert is only helpful if the person near the phone can hear it.', [
+                    'Configure the shop email service privately and send one authorized test document to a controlled address. Check the inbox and attachment.',
+                    'For FSN, confirm the intended environment and test the saved connection. Choose an alert sound and volume. Interact with the open POS tab to enable browser audio.',
+                    'On supported phones, add the app to the home screen, allow notifications and send a test. Set a separate delivery code for each driver.',
+                ], 'Acknowledge the correct source to silence its current alert. Then open that inbox and review the order. Keep real credentials out of the demo.', 'settings'),
+        article('backup-restore', 'Know you can recover a day’s work',
+                'Settings › Backup & restore', 'Manager',
+                'A backup is most useful when someone has already practiced restoring it. Arrange the rehearsal away from the working shop.', [
+                    'Choose the required categories and download a protected backup. Record the time and scope and keep a separate recovery copy.',
+                    'Restore into an isolated installation with live services disconnected. Check customers, orders, documents, photos, balances and settings.',
+                    'Verify accounts, device pairing and integrations before a planned switch. Reconcile any work entered after the backup and check unsent wires against the provider.',
+                ], 'Never test a restore over current live records. A previous backup cannot tell you what another service accepted afterward.', 'settings'),
+    ]),
+    ('help', 'Moving shops and finding help', 'Carry the right history forward and know where to turn when something is missing.', [
+        article('migration', 'Move to Flower Shop POS with the right balances',
+                'Migration review › Shop owner and migration lead', 'Manager',
+                'Choose a cutoff everyone understands. A payment entered after that time needs to come across once, even if a statement was already printed.', [
+                    'List customers, recipients, orders, invoices, credits, payments, fees, catalog items, images and documents. Preserve source IDs and original records.',
+                    'Rehearse in a separate copy. Match counts, every open account to the cent and totals by payment type. Keep unknown values flagged.',
+                    'Resolve differences, review a final list with the owner and plan the last changes and recovery steps. Verify a ticket, receipt and statement before opening.',
+                ], 'A matching grand total can hide two customers with opposite errors. Check each open balance and its supporting entries.', 'accounts'),
+        article('missing-menu', 'A coworker has a button I can’t see',
+                'My account › Active location', 'All staff',
+                'Before borrowing a login, check whether you are working in the right location. A person can have different jobs at two stores.', [
+                    'Confirm your identity, active store, register and date. Clear filters and look for the task under the correct workspace.',
+                    'Ask a manager to review your role and the feature settings. Some functions require a connected service, printer or driver code.',
+                    'After access changes, refresh and reopen the task. If it is still missing, record the screen name, time and exact message for support.',
+                ], 'Use your own account. An approver can authorize a permitted return without leaving their account signed in at your counter.', 'today'),
+        article('glossary', 'What do these words mean on a ticket?',
+                'Quick reference', 'All staff',
+                'A sender, a recipient and a signer can all be different people. Here’s how to read the rest of the record.', [
+                    'The sender or buyer placed the order. The recipient is who the flowers are for. Received by identifies the person at the handoff.',
+                    'The order date is when the sale was entered. The fulfillment date is when it is due. The payment date is when money changed hands.',
+                    'A wire-in asks your shop to fill an order. A wire-out asks another florist to fill it. The floral recipe is a list of materials for the design.',
+                ], 'The ticket is the current shop record. A receipt shows payment, a statement lists what is owed and the delivery report records the handoff.', 'ticket'),
+        article('get-help', 'Tell Strata what slowed you down',
+                'Contact Strata Development Platform', 'All staff',
+                'One specific moment is useful. For example, describe having to search for an accepted wire while the driver waits for the ticket.', [
+                    'Write the task, screen, device and time. Describe what you expected, what happened and what work you had to repeat.',
+                    'For help, call (803) 728-6994 or email Support@stratadevplatform.com. For a shop tour or a new project, use hello@stratadevplatform.com.',
+                    'Share a fictional example or a redacted screen. When an update is available, repeat the original task and tell Strata whether it helped.',
+                ], 'Leave out customer names, addresses, private card messages, signatures, passwords and payment details. A clear example is enough.', 'today'),
+    ]),
 ]

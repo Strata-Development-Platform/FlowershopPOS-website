@@ -1,0 +1,28 @@
+<section class="guide-top"><div class="bound" id="main">
+  <p class="eyebrow">Flower Shop POS · User guide</p><h1>How can we help?</h1>
+  <p>Choose a task and follow along in the <a class="link" href="$demo" target="_blank" rel="noopener noreferrer">live demo</a>. The sample shop resets every hour. Use fictional details only. Available actions depend on your role, location and setup.</p>
+  <div class="search-row">
+    <label class="sr" for="search">Search all tasks</label>
+    <input type="search" placeholder="Search by task, screen or question" id="search">
+    <label class="sr" for="role">Filter by role</label>
+    <select id="role"><option value="">All roles</option>$roles</select>
+    <button class="btn" id="reset">Clear</button>
+  </div>
+  <div class="index-row">
+    <span role="status" id="count">$count tasks in $total chapters</span>
+    <div class="bulk"><button class="link" id="expand-all">Expand all</button>
+    <button class="link" id="collapse-all">Collapse all</button>
+    <button class="link" id="print-all">Print full guide</button></div>
+  </div>
+</div></section>
+<div class="bound manual-grid">
+  <aside><nav class="guide-nav" aria-label="Guide chapters">
+    <strong>Browse chapters</strong>
+    $navigation
+  </nav></aside>
+  <div class="chapters">
+    <p id="no-results" hidden>No matches yet. Try a shorter phrase like “ticket” or “delivery”, or clear the role filter.</p>
+    $chapters
+    <a class="link" href="#main">Back to search</a>
+  </div>
+</div>
