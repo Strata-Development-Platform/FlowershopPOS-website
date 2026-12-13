@@ -16,14 +16,15 @@ Open http://localhost:8080. Deploy the contents of `dist/` to the static host’
 
 ## Editing
 
-The visual direction is **Florist’s Workbench**: cream paper, evergreen, warm workshop imagery and shop-day tours. See [design, image provenance and validation](docs/florist-workbench.md). The workshop hero is illustrative; product screenshots remain actual demo captures.
+The **In Perfect Order** design combines an illustrated shop counter with the real Today screen, a guided tour, wire-in recipes, delivery proof, storefronts and the searchable guide. See [design, image sources and release checks](docs/in-perfect-order.md).
 
-- `site/build.py`: page layouts, homepage, demo guide and shared navigation/footer.
+- `site/build.py` renders pages from the templates in `site/`. The customer portal and public demo URLs live here.
+- `site/page.html` defines navigation and the footer. The homepage, guide, tour, icons, wire-in tickets and signed delivery example have separate HTML templates.
 - `site/features.py`: feature tour content and configuration requirements.
 - `site/manual.py`: manual chapters and task guides with stable individual IDs. Each task has its menu path, access guidance, steps, relevant limitations and optional screenshot.
 - `site/screenshots.json`: intrinsic JPEG dimensions; update when replacing a capture.
 - `site/seo.py`: canonical origin, page titles, structured metadata and crawler files.
-- `site/questions.py`: visible FAQ answers shared with the homepage.
+- `site/questions.py`: FAQ answers shared with the homepage.
 - `dist/assets/site.css` and `site.js`: responsive presentation, feature filtering, manual search, deep links, expansion and print behavior.
 - `dist/assets/demo/pos-demo-*.jpg`: original screenshots from the actual demo POS. Open an image link from a page for its full resolution.
 - `site/optimized-screenshots.json`: the captures with published responsive alternatives; other images use the existing originals.
@@ -31,4 +32,4 @@ The visual direction is **Florist’s Workbench**: cream paper, evergreen, warm 
 
 Run the build after editing Python sources and commit generated HTML alongside the sources. The GitHub workflow checks deterministic generation, all local page/asset/fragment links, required attribution and JavaScript syntax. Search is entirely client-side and works without a service or search account. Without JavaScript, readers can still browse all chapters and open native task disclosures. Printing includes the complete manual, even when search is active, then restores the reader’s previous state.
 
-Check claims and instructions against the current POS documentation before editing. The manual identifies the reviewed POS build/date. It distinguishes offline payment recording from card processing, provider reference information from saved ticket amounts, and invoice-date sales from collection-date money received. Do not publish real shop data, credentials or customer records in screenshots. See [screenshot provenance](docs/screenshots.md) and [validation notes](docs/validation.md).
+Check claims and instructions against the current POS documentation before editing. The demo page identifies the sample screen build and capture date. It distinguishes offline payment recording from card processing, provider reference information from saved ticket amounts, and invoice-date sales from collection-date money received. Do not publish real shop data, credentials or customer records in screenshots. See [screenshot provenance](docs/screenshots.md) and [validation notes](docs/validation.md).
