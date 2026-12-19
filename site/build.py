@@ -143,17 +143,29 @@ def display_date(iso):
 
 def changelog():
     rows = []
+    months = {}
+    first = CHANGES[-1][0]
     for iso, title, label, href, notes in CHANGES:
+        month = iso[:7]
+        if month not in months:
+            months[month] = date.fromisoformat(iso).strftime('%B %Y')
+            rows.append(f'<header class="section-head" id="month-{month}">'
+                        f'<h2>{months[month]}</h2><a class="link" href="#top">Back to top</a></header>')
         items = ''.join(f'<li><strong>{esc(topic)}</strong> {esc(note)}</li>' for topic, note in notes)
         rows.append(f"""<article class="update" id="update-{iso}">
           <a class="dateline" href="#update-{iso}"><time datetime="{iso}">{display_date(iso)}</time></a>
-          <div><h2>{esc(title)}</h2><ul>{items}</ul>
+          <div><h3>{esc(title)}</h3><ul>{items}</ul>
           <a class="text-link" href="{esc(href)}">{esc(label)}</a></div>
         </article>""")
+    jumps = ''.join(f'<a class="link" href="#month-{key}">{label}</a>'
+                    for key, label in months.items())
     return f"""<section class="cover"><div class="wrap page-intro">
         <p class="eyebrow">Product changelog</p><h1>What’s new in Flower Shop POS</h1>
-        <p class="lede">Selected updates for florists, listed by the day they joined the main product build (Eastern time). Your shop and the demo may receive updates later.</p>
-        </div></section><div class="wrap updates">{''.join(rows)}</div>{cta()}"""
+        <p class="lede">Follow the changes since the first build on {display_date(first)}. Dates show when updates entered the main product build in Eastern time. Individual shops may receive them later.</p>
+        <nav class="actions" aria-label="Browse changelog">{jumps}
+          <a class="btn" href="#update-{first}">Jump to the first build</a>
+        </nav></div></section>
+        <div class="wrap updates">{''.join(rows)}</div>{cta()}"""
 
 
 def questions():

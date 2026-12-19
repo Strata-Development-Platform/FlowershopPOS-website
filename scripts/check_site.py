@@ -78,6 +78,11 @@ dates = [date.fromisoformat(entry[0]) for entry in CHANGES]
 log = pages[(DIST / 'changelog.html').resolve()]
 if not dates or dates != sorted(set(dates), reverse=True):
     errors.append('changelog dates must be unique and newest first')
+if not dates or dates[-1] != date(2026, 11, 15) or '#update-2026-11-15' not in log.links:
+    errors.append('changelog must include a shortcut to the first product build')
+for month in {day.strftime('%Y-%m') for day in dates}:
+    if f'#month-{month}' not in log.links:
+        errors.append(f'missing changelog navigation for {month}')
 for day in dates:
     if f'update-{day}' not in log.ids:
         errors.append(f'missing changelog entry for {day}')
