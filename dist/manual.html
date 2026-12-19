@@ -15,8 +15,8 @@
 <link rel="icon" href="assets/flower.svg?v=1f99b70f235d" type="image/svg+xml">
 
 <link rel="preload" href="assets/GaramondBold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=2eac57a68575">
-<script src="assets/site.js?v=7338f05f6723" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=87402ffa0679">
+<script src="assets/site.js?v=f614bc0f154d" defer></script>
 <noscript><style>
 img[data-lazy],button[data-print-task],#print-all,#print-proof,#enlarge,.search-row,.ask,.picks,.bulk,#menu{display:none!important}
 .zoom{cursor:default}
@@ -48,9 +48,9 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
   <button aria-expanded="false" id="menu" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main navigation">
     <a href="features.html">Features</a>
-    <a href="index.html#storefronts">Storefronts</a>
+    <a href="storefront.html">Storefront &amp; POS</a>
     <a href="manual.html">User Guide</a>
-    <a href="index.html#story">Our Story</a>
+    <a href="changelog.html">Changelog</a>
     <details class="portal">
       <summary>Customer Portal</summary>
       <div class="portal-options"><a href="https://portal.stratadevplatform.com/login" target="_blank" rel="noopener noreferrer">Log in</a><a href="https://portal.stratadevplatform.com/register" target="_blank" rel="noopener noreferrer">Create account</a></div>
@@ -66,11 +66,11 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
     <label class="sr" for="search">Search all tasks</label>
     <input type="search" placeholder="Search by task, screen or question" id="search">
     <label class="sr" for="role">Filter by role</label>
-    <select id="role"><option value="">All roles</option><option>Counter</option><option>Design</option><option>Driver</option><option>Manager</option><option>Office</option></select>
+    <select id="role"><option value="">All roles</option><option>Administrator</option><option>Counter</option><option>Design</option><option>Driver</option><option>Manager</option><option>Office</option></select>
     <button class="btn" id="reset">Clear</button>
   </div>
   <div class="index-row">
-    <span role="status" id="count">60 tasks in 15 chapters</span>
+    <span role="status" id="count">63 tasks in 15 chapters</span>
     <div class="bulk"><button class="link" id="expand-all">Expand all</button>
     <button class="link" id="collapse-all">Collapse all</button>
     <button class="link" id="print-all">Print full guide</button></div>
@@ -103,9 +103,9 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
       <summary>What needs to go out today?</summary>
       <div class="task-body">
         <div class="task-path">Sign in › Today</div><p>Before the phone rings, check which shop and register are selected. A pickup at the other location is easy to miss.</p>
-        <ol><li>Open Today. Select Orders due, Deliveries or Pickups to see the tickets behind each count.</li>
+        <ol><li>Open Today. Use the arrows or pick a date to see past or upcoming work. Select Orders due, Deliveries or Pickups to see the tickets behind each count.</li>
 <li>Look at Need attention. Open anything missing an address or pickup time and check the promise you made to the customer.</li>
-<li>Read the due time, design status and print indicator together. Give the bench a heads-up about time-sensitive work.</li></ol><p class="hint">In the sample screen, two orders are due for delivery. Neither has a pickup time because neither is a pickup.</p>
+<li>Read the due time, design status and print indicator together. Change one status or select several tickets and check the selection before updating the group.</li></ol><p class="hint">In the sample screen, two orders are due for delivery. Neither has a pickup time because neither is a pickup.</p>
         <div class="task-bottom">
           <a class="link" href="assets/demo/pos-demo-today.jpg" data-full="assets/demo/pos-demo-today.jpg" data-alt="Today dashboard showing the sample shop’s due orders and delivery work.">Demo screen · Today</a>
           <a class="link" href="#getting-started">Link to task</a><button class="link" data-print-task>Print this task</button>
@@ -122,6 +122,19 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
         <div class="task-bottom">
           <a class="link" href="assets/demo/pos-demo-ticket.jpg" data-full="assets/demo/pos-demo-ticket.jpg" data-alt="Sample seasonal order with sender, recipient, fulfillment and ticket details.">Demo screen · Ticket</a>
           <a class="link" href="#first-day">Link to task</a><button class="link" data-print-task>Print this task</button>
+        </div>
+      </div>
+    </details>
+<details class="task" id="card-search" data-role="Administrator" data-keywords="credit card search last four digits">
+      <summary>Find an order by the last four digits of a payment card</summary>
+      <div class="task-body">
+        <div class="task-path">Search or Orders › Find orders</div><p>Owners and administrators can check card endings saved with supported payments or imported orders.</p>
+        <ol><li>Enter exactly four digits, including any leading zeros. Look for the card match badge in the results.</li>
+<li>Select Card matches only or enter card:0012 for an ending of 0012. Check the shop and date filters.</li>
+<li>Compare the amount and sale date on the ticket. More than one card can share an ending.</li></ol><p class="hint">A card ending alone cannot identify the caller. Only use the last four digits. Some payments have no saved ending.</p>
+        <div class="task-bottom">
+          <a class="link" href="assets/demo/pos-demo-orders.jpg" data-full="assets/demo/pos-demo-orders.jpg" data-alt="Searchable order history with recipient, fulfillment, total and print status.">Demo screen · Orders</a>
+          <a class="link" href="#card-search">Link to task</a><button class="link" data-print-task>Print this task</button>
         </div>
       </div>
     </details>
@@ -240,8 +253,8 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
       <div class="task-body">
         <div class="task-path">Daily work › Quick Ticket Entry</div><p>Keep the paper ticket beside the screen. Send To receives the flowers. Charge To is the person who owes the bill.</p>
         <ol><li>Set the order and fulfillment dates, choose delivery or pickup and enter the original paper number. Resolve any matching contacts.</li>
-<li>Enter the description, quantity, price, card and payer. Type the paper delivery charge, including zero if it was waived. This screen skips route calculation.</li>
-<li>Choose Unpaid / C.O.D., Paid or House Account. Confirm money actually received and its date. Choose Save &amp; Next, then Save &amp; Finish for the last one.</li></ol><p class="hint">Check the date and payment choice each time. They carry forward. After a lost response, use Retry same ticket to avoid a second sale.</p>
+<li>Enter the description, quantity, card and payer. Item prices are optional. Copy the subtotal, delivery charge, tax, card fee and final total exactly. The final total controls the amount recorded.</li>
+<li>Choose Unpaid / C.O.D., Paid or House Account. Confirm money actually received and its date. Choose Save &amp; Next, then Save &amp; Finish for the last one.</li></ol><p class="hint">Quick Ticket records the paper sale without charging a card. Check the date and payment choice each time. They carry forward. After a lost response, use Retry same ticket to avoid a second sale.</p>
         <div class="task-bottom">
           <a class="link" href="assets/demo/pos-demo-orders.jpg" data-full="assets/demo/pos-demo-orders.jpg" data-alt="Searchable order history with recipient, fulfillment, total and print status.">Demo screen · Orders</a>
           <a class="link" href="#quick-ticket">Link to task</a><button class="link" data-print-task>Print this task</button>
@@ -391,9 +404,9 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
       <summary>Leave the shop and record a handoff</summary>
       <div class="task-body">
         <div class="task-path">Driver App › Delivery Log</div><p>Before leaving, match the card and address on each vase to the manifest. Open the shop’s Driver App and use your own delivery code.</p>
-        <ol><li>Select the date. Claim route if needed, verify the load and tap Start route. Use Directions for one stop or Map route for the list.</li>
-<li>At the handoff, open the correct stop and tap Mark delivered. Enable location sharing and wait for a current location. Enter who received it, notes and actual miles.</li>
-<li>If appropriate, add a photo and let the receiver sign. Tap Mark delivered and check Delivered. You can stop location sharing from the schedule when finished.</li></ol><p class="hint">No handoff? Use Unable to deliver on the route, explain why and contact dispatch. A failed attempt should never carry a recipient signature.</p>
+        <ol><li>Select the date and the master list or a named list. Claim a route if needed, verify the load and tap Start route. Use Directions for one stop or Map route for the list.</li>
+<li>Tap the recipient’s number to call if needed. At the handoff, open the correct stop and tap Mark delivered. Enter who received it, notes and actual miles.</li>
+<li>Take a photo or choose one from the gallery and collect a signature if appropriate. Tap Mark delivered. If GPS is unavailable, confirm to save without a location or cancel to retry. Check for Delivered.</li></ol><p class="hint">No handoff? Use Unable to deliver on the route, explain why and contact dispatch. A failed attempt should never carry a recipient signature.</p>
         <div class="task-bottom">
           <a class="link" href="assets/drop.webp" data-full="assets/drop.webp" data-alt="Illustrated example of a hotel delivery">Sample delivery</a>
           <a class="link" href="deliveries.html#delivery">View the signed example</a><a class="link" href="#mobile-delivery">Link to task</a><button class="link" data-print-task>Print this task</button>
@@ -404,9 +417,9 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
       <summary>“Did my flowers get there?”</summary>
       <div class="task-body">
         <div class="task-path">Deliveries › Delivery History › Delivery report</div><p>Find the handoff before you answer. Someone at the front desk may have signed on the recipient’s behalf.</p>
-        <ol><li>Search by date, ticket, route or driver. On older demo screens the history is called Delivery Log. Verify the request and destination.</li>
+        <ol><li>Browse the monthly calendar or search by date, ticket, route or driver. On older demo screens the history is called Delivery Log. Verify the request and destination.</li>
 <li>Open Delivery report. Compare delivered time with recorded time. Read Received by and the note, then check which proof was collected.</li>
-<li>Open the linked ticket if available. Print or save the single-page report for an authorized request. Use the previous and next controls for nearby records.</li></ol><p class="hint">On demo order 1007 the signature is missing. Never infer who signed. The illustrated hotel delivery in this guide is a separate fictional example.</p>
+<li>Open the linked ticket if available. Print, save or email the PDF for an authorized request. Use the previous and next controls for nearby records.</li></ol><p class="hint">On demo order 1007 the signature is missing. Never infer who signed. The illustrated hotel delivery in this guide is a separate fictional example.</p>
         <div class="task-bottom">
           <a class="link" href="assets/demo/pos-demo-delivery-log.jpg" data-full="assets/demo/pos-demo-delivery-log.jpg" data-alt="Shared Delivery Log with an office-entered fictional paper-ticket delivery.">Demo screen · Delivery Log</a>
           <a class="link" href="#delivery-reports">Link to task</a><button class="link" data-print-task>Print this task</button>
@@ -418,7 +431,7 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
       <div class="task-body">
         <div class="task-path">Driver App › Log paper-ticket delivery</div><p>Keep the original paper number so the office can match the delivery later, even if the order has not been keyed in yet.</p>
         <ol><li>Choose the shop, date and time, then enter the destination, address and paper reference. Check that it is not already logged.</li>
-<li>Enable location sharing, enter the handoff details and any permitted proof, then choose Save delivery. Check the history for one record.</li>
+<li>Enter the handoff details and any permitted proof, then choose Save delivery. If asked, confirm saving without GPS or cancel to retry. Check the history for one record.</li>
 <li>Once the POS ticket exists, an administrator can use Link order. Match the name, date, address and reference before confirming.</li></ol><p class="hint">Check that the report now opens the intended ticket. A paper delivery record does not create an invoice.</p>
         <div class="task-bottom">
           <a class="link" href="assets/demo/pos-demo-delivery-report.jpg" data-full="assets/demo/pos-demo-delivery-report.jpg" data-alt="Branded report for the fictional paper-ticket delivery; uncollected proof is labeled.">Demo screen · Delivery Report</a>
@@ -515,8 +528,8 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
       <div class="task-body">
         <div class="task-path">Storefront › Cart › Checkout</div><p>Ask which shop is selected and where the arrangement is going. The delivery fee comes from the recipient’s address.</p>
         <ol><li>Have the shopper choose delivery or pickup. For delivery, check street, optional unit, city, state and ZIP. Address suggestions are optional.</li>
-<li>Review delivery, tax and any card fee before payment. If the route cannot be verified, correct the address, try pickup or call the shop.</li>
-<li>With an enabled checkout, the shopper reviews the order and pays online. The shop still needs to accept the order. Check Web Orders for its status.</li></ol><p class="hint">Never ask someone to send card details in a message. Online checkout requires payment. An older unpaid request is a different record.</p>
+<li>Check the selected size, extras and occasion. Review delivery, tax and any card fee before payment. If the route cannot be verified, correct the address, try pickup or call the shop.</li>
+<li>After paying online, the shopper can print or email the receipt. The shop still needs to accept the order. Check Web Orders for its status.</li></ol><p class="hint">Never ask someone to send card details in a message. Online checkout requires payment. An older unpaid request is a different record.</p>
         <div class="task-bottom">
           <a class="link" href="assets/demo/pos-demo-catalog.jpg" data-full="assets/demo/pos-demo-catalog.jpg" data-alt="Scrollable product catalog inside the live retail register.">Demo screen · Catalog</a>
           <a class="link" href="#web-checkout">Link to task</a><button class="link" data-print-task>Print this task</button>
@@ -527,7 +540,7 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
       <summary>A paid order arrived from the website</summary>
       <div class="task-body">
         <div class="task-path">Daily work › Web Orders</div><p>A paid website order already has a payment. Give it a decision before making a second ticket or collecting anything else.</p>
-        <ol><li>Open Review storefront orders in the alert or select Web Orders. Verify the store, date, stock, special instructions and payment.</li>
+        <ol><li>Open Review storefront orders in the alert or select Web Orders. Verify the store, date, options, add-ons, private recipe if supplied, special instructions and payment.</li>
 <li>Accept to create the ticket and attach the original payment. Open the saved ticket and confirm it once in Production.</li>
 <li>If you must decline, enter the reason and get refund approval if prompted. Check that the void or refund is confirmed before treating the return as complete.</li></ol><p class="hint">Use Check original payment or Check return for an uncertain result. Both check what already happened without starting a second transaction.</p>
         <div class="task-bottom">
@@ -544,11 +557,24 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
       <div class="task-body">
         <div class="task-path">Checkout › Payment</div><p>Tell the buyer the total for the method they chose. A card total can include a separate fee and tax on that fee.</p>
         <ol><li>For cash, enter what you received, count back the displayed change and check the receipt. For a check, record its number exactly.</li>
-<li>Offline Credit records an external payment you already confirmed. For an assigned Clover terminal, select Credit card · Clover terminal, send once and wait for approval.</li>
+<li>Use Charge with CardPointe when enabled or send to an assigned Clover terminal and wait for approval. Choose Offline Credit only to record a confirmed external payment.</li>
 <li>House Account bills a registered buyer. Verify the buyer and review the unpaid balance. Use a shop-specific payment type only when it matches what happened.</li></ol><p class="hint">If a terminal stops responding, check the original sale and provider status before retrying. A printed slip alone cannot resolve an uncertain result.</p>
         <div class="task-bottom">
           <a class="link" href="assets/demo/pos-demo-register.jpg" data-full="assets/demo/pos-demo-register.jpg" data-alt="Touchscreen register with manual arrangements, a catalog item and an itemized receipt.">Demo screen · Register</a>
           <a class="link" href="index.html#integrations">Ask about another provider</a><a class="link" href="#take-payment">Link to task</a><button class="link" data-print-task>Print this task</button>
+        </div>
+      </div>
+    </details>
+<details class="task" id="email-receipt" data-role="Counter" data-keywords="">
+      <summary>Send a receipt after checkout</summary>
+      <div class="task-body">
+        <div class="task-path">Take Order › Complete &amp; email receipt</div><p>The sale is saved before the email window opens. You can also choose Email receipt from a saved ticket or the register confirmation.</p>
+        <ol><li>Confirm the buyer’s email address. Use a one-time address if needed.</li>
+<li>Preview the itemized receipt, check the amount and balance, then choose Send receipt once.</li>
+<li>Check for an earlier or queued email before sending again. Cancelling the email leaves the saved sale in place.</li></ol><p class="hint">An administrator can enable automatic payment receipts under Shop settings › Network &amp; email › Payment receipts. Both email options need configured outgoing mail.</p>
+        <div class="task-bottom">
+          <a class="link" href="assets/demo/pos-demo-register.jpg" data-full="assets/demo/pos-demo-register.jpg" data-alt="Touchscreen register with manual arrangements, a catalog item and an itemized receipt.">Demo screen · Register</a>
+          <a class="link" href="#email-receipt">Link to task</a><button class="link" data-print-task>Print this task</button>
         </div>
       </div>
     </details>
@@ -557,7 +583,7 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
       <div class="task-body">
         <div class="task-path">House accounts due › Apply payment</div><p>Try invoice 1002 in the sample set. An earlier payment has already reduced what the customer owes.</p>
         <ol><li>Find the correct account and expand the open invoices. Confirm customer, collecting store, register, prior payments and remaining balances.</li>
-<li>Enter the amount to apply before fees. Review the oldest eligible invoices first. A $40 payment against one verified $100 balance leaves $60 outstanding.</li>
+<li>Enter the amount to apply before fees. Check the default oldest-first allocation or select specific invoices for this payment. A $40 payment against one verified $100 balance leaves $60 outstanding.</li>
 <li>Choose the actual method. Check any fees, confirm the allocation once, then verify the receipt and new balance. Offer copies of invoices paid in full.</li></ol><p class="hint">If the balance is flagged for verification, pause and ask Accounting to check the source records before collecting.</p>
         <div class="task-bottom">
           <a class="link" href="assets/demo/pos-demo-accounts.jpg" data-full="assets/demo/pos-demo-accounts.jpg" data-alt="All open sample house accounts sorted by amount due, with payment and statement actions.">Demo screen · Accounts</a>
@@ -710,7 +736,7 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
         <div class="task-path">Events › New proposal</div><p>Ask for the event date, venue and the pieces the customer has in mind. Use the sample reception at Example Hall for practice.</p>
         <ol><li>Choose Wedding or General Event. Search by name or phone and choose the buyer. Check the event contacts, venue, schedule and scope.</li>
 <li>Build sections such as personal flowers, ceremony and reception. Add quantities, descriptions and prices. Open an item to edit it.</li>
-<li>Check the estimate, markup and tax. Add images and captions, then mark only the right references as client-visible.</li></ol><p class="hint">Check the customer’s copy before sending it. Keep internal flower costs and setup notes on the shop worksheet.</p>
+<li>Build the item recipe with Flowers/Supplies. Check quantities, costs, quoted prices and tax. Add images and mark only the right references as client-visible.</li></ol><p class="hint">Check the customer’s copy before sending it. Keep internal flower costs and setup notes on the shop worksheet.</p>
         <div class="task-bottom">
           <a class="link" href="assets/demo/pos-demo-events.jpg" data-full="assets/demo/pos-demo-events.jpg" data-alt="Event pipeline with status counts and upcoming sample proposals.">Demo screen · Events</a>
           <a class="link" href="#event-proposals">Link to task</a><button class="link" data-print-task>Print this task</button>
@@ -722,7 +748,7 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
       <div class="task-body">
         <div class="task-path">Events › Proposal › Email proposal</div><p>When the client asks for “the version with three centerpieces,” confirm the quantity on the proposal before you send it.</p>
         <ol><li>Open the correct event and review the date, venue, chosen sections, reference images, contract wording and total.</li>
-<li>Choose Email proposal. Confirm or correct the recipient and preview the proposal and matching PDF. Choose Send once.</li>
+<li>Choose Email proposal. Confirm or correct the recipient and preview the attached proposal PDF. Choose Send once.</li>
 <li>Check the send result, update the event status deliberately and use the pipeline or calendar to find your next follow-up.</li></ol><p class="hint">Sending the proposal does not automatically mark it confirmed or record a deposit.</p>
         <div class="task-bottom">
           <a class="link" href="assets/demo/pos-demo-events.jpg" data-full="assets/demo/pos-demo-events.jpg" data-alt="Event pipeline with status counts and upcoming sample proposals.">Demo screen · Events</a>
@@ -759,7 +785,20 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
         </section>
 <section class="chapter" id="time">
           <h2>Timeclock and payroll</h2><p>Check a week, fix a missing punch and prepare hours for payroll.</p>
-          <details class="task" id="my-timeclock" data-role="All staff" data-keywords="">
+          <details class="task" id="clock-app" data-role="All staff" data-keywords="pwa install first login">
+      <summary>Set up the employee Timeclock app</summary>
+      <div class="task-body">
+        <div class="task-path">My Timeclock › Open Timeclock app</div><p>Ask a manager to confirm your time profile and assigned location. Set up your separate clock password promptly when access is enabled or reset.</p>
+        <ol><li>Open the app on a connected device. On a supported browser, use Install or Add to Home Screen for quick access.</li>
+<li>For first use, enter your username, leave the password empty and choose Verify credentials. Set a new Timeclock password. For later punches use that password.</li>
+<li>Check the location, job and last punch before choosing the appropriate clock or break action. Confirm the new status.</li></ol><p class="hint">This password only works for the clock. If you cannot sign in, ask a POS administrator to reset it under Timeclock workers.</p>
+        <div class="task-bottom">
+          <a class="link" href="assets/demo/pos-demo-staff.jpg" data-full="assets/demo/pos-demo-staff.jpg" data-alt="Timeclock Dashboard filtered to a sample worker, with weekly and pay-period totals.">Demo screen · Staff</a>
+          <a class="link" href="#clock-app">Link to task</a><button class="link" data-print-task>Print this task</button>
+        </div>
+      </div>
+    </details>
+<details class="task" id="my-timeclock" data-role="All staff" data-keywords="">
       <summary>Clock in and review your own week</summary>
       <div class="task-body">
         <div class="task-path">Timeclock › My Timeclock</div><p>At a shared computer, check your name and location before you record anything. The last person at the counter may work a different shift.</p>
@@ -934,7 +973,9 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
     </div>
     <nav aria-label="Product">
       <a href="features.html">All features</a>
-      <a href="index.html#storefronts">Storefronts</a>
+      <a href="storefront.html">Storefront &amp; POS</a>
+      <a href="index.html#storefronts">Client storefronts</a>
+      <a href="changelog.html">Changelog</a>
       <a href="manual.html">User Guide</a>
       <a href="demo.html">Demo guide</a>
       <a href="https://demo-shop.stratadevplatform.com/" target="_blank" rel="noopener noreferrer">Live demo</a>

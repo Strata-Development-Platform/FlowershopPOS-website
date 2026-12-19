@@ -4,6 +4,8 @@ from pathlib import Path
 import json
 import re
 from string import Template
+from datetime import date
+from changes import CHANGES
 from features import FEATURES
 from manual import MANUAL
 from questions import QUESTIONS
@@ -130,8 +132,28 @@ def counter():
 
 
 def home():
-    return render('home', counter=counter(), count=TASK_COUNT, wire=read('wire'), delivery=read('delivery'),
+    return render('home', latest=display_date(CHANGES[0][0]), counter=counter(), count=TASK_COUNT, wire=read('wire'), delivery=read('delivery'),
                   faq=faq_rows(QUESTIONS[1:4]))
+
+
+def display_date(iso):
+    day = date.fromisoformat(iso)
+    return f'{day:%B} {day.day}, {day.year}'
+
+
+def changelog():
+    rows = []
+    for iso, title, label, href, notes in CHANGES:
+        items = ''.join(f'<li><strong>{esc(topic)}</strong> {esc(note)}</li>' for topic, note in notes)
+        rows.append(f"""<article class="update" id="update-{iso}">
+          <a class="dateline" href="#update-{iso}"><time datetime="{iso}">{display_date(iso)}</time></a>
+          <div><h2>{esc(title)}</h2><ul>{items}</ul>
+          <a class="text-link" href="{esc(href)}">{esc(label)}</a></div>
+        </article>""")
+    return f"""<section class="cover"><div class="wrap page-intro">
+        <p class="eyebrow">Product changelog</p><h1>What’s new in Flower Shop POS</h1>
+        <p class="lede">Selected updates for florists, listed by the day they joined the main product build (Eastern time). Your shop and the demo may receive updates later.</p>
+        </div></section><div class="wrap updates">{''.join(rows)}</div>{cta()}"""
 
 
 def questions():
@@ -231,15 +253,19 @@ def demo():
 def build():
     DIST.mkdir(exist_ok=True)
     pages={
-        'index.html':('Florist POS software','Flower shop POS software for counter sales, orders, delivery, House Accounts and staff timekeeping. Explore the real demo, user manual and hosting choices.','home',home()),
-        'features.html':('Explore the features','Explore florist POS features for touchscreen checkout, orders, delivery proof, House Accounts, FSN, printing, events and timekeeping.','features',directory()),
+        'index.html':('Florist POS software','Florist software for online storefronts, counter sales, orders, delivery, House Accounts and staff timekeeping. Explore the real demo, user manual and hosting choices.','home',home()),
+        'changelog.html':('Product changelog','Browse dated Flower Shop POS updates for storefronts, payments, tickets, delivery, event proposals and employee timekeeping.','changelog',changelog()),
+        'features.html':('Explore the features','Explore florist POS features for online storefronts, touchscreen checkout, orders, delivery proof, House Accounts, FSN, printing, events and timekeeping.','features',directory()),
         'manual.html':('Product manual','Search step-by-step Flower Shop POS instructions for counter sales, orders, delivery, accounts, events, printing, timeclock and administration.','manual',manual()),
         'demo.html':('Live demo guide','Try the Flower Shop POS demo with fictional customers, arrangements, accounts, delivery logs and timecards. Follow a guided first visit.','demo',demo()),
         'faq.html':('Questions and answers','Find answers about Flower Shop POS hosting, migrations, House Accounts, FSN, card processing, custom integrations and the public alpha demo.','faq',questions()),
         'migration.html':('Moving your flower shop','Plan a florist POS migration that preserves customer history, invoices and payments. Reconcile House Account balances before moving daily work.','migration',migration()),
     }
     for f in FEATURES:
-        pages[f['slug']+'.html']=(f['name'],f['desc'],'hosting' if f['slug']=='hosting' else 'features',feature(f))
+        slug = f['slug']
+        active = slug if slug in ('hosting', 'storefront') else 'features'
+        body = render('storefront', today=shot('today')) + cta() if slug == 'storefront' else feature(f)
+        pages[slug+'.html'] = (f['name'], f['desc'], active, body)
     for name,(title,desc,active,body) in pages.items():
         (DIST/name).write_text(page(title,desc,active,body,name),encoding='utf-8')
     crawler_files(pages)

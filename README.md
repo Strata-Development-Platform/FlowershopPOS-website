@@ -20,6 +20,8 @@ The **In Perfect Order** design combines an illustrated shop counter with the re
 
 - `site/build.py` renders pages from the templates in `site/`. The customer portal and public demo URLs live here.
 - `site/page.html` defines navigation and the footer. The homepage, guide, tour, icons, wire-in tickets and signed delivery example have separate HTML templates.
+- `site/changes.py` feeds the public changelog and homepage date. Prepend a dated entry using the product merge date in Eastern time. Combine changes on the same day and include the product PR numbers in a source comment for verification.
+- `site/storefront.html` follows a fictional online order through the POS and delivery. Its live example links to King William Florist’s public site. Keep staff links and real order details out of this example.
 - `site/features.py`: feature tour content and configuration requirements.
 - `site/manual.py`: manual chapters and task guides with stable individual IDs. Each task has its menu path, access guidance, steps, relevant limitations and optional screenshot.
 - `site/screenshots.json`: intrinsic JPEG dimensions; update when replacing a capture.
