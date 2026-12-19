@@ -368,3 +368,19 @@ if (featureSearch) {
   }));
   filter();
 }
+
+// Without JavaScript, the three sample order stages stay in reading order.
+const stages = one('.order-stages');
+if (stages) {
+  const controls = all('button', stages);
+  function selectStage(active) {
+    for (const button of controls) {
+      const selected = button === active;
+      button.setAttribute('aria-pressed', String(selected));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+    }
+  }
+  controls.forEach(button => button.addEventListener('click', () => selectStage(button)));
+  selectStage(controls[0]);
+  stages.hidden = false;
+}

@@ -7,6 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT/'dist'
 sys.path.insert(0, str(ROOT/'site'))
 from features import FEATURES
+from changes import CHANGES
+from datetime import date
 from manual import MANUAL
 class Page(HTMLParser):
     def __init__(self, path):
@@ -54,7 +56,7 @@ for path,p in pages.items():
         if not target.is_relative_to(DIST.resolve()): errors.append(f'{path.name}: escaping path {ref}'); continue
         if not target.is_file(): errors.append(f'{path.name}: missing local reference {ref}')
         elif u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids: errors.append(f'{path.name}: missing anchor {ref}')
-expected={'index.html','features.html','manual.html','demo.html','faq.html','migration.html','404.html'}|{f['slug']+'.html' for f in FEATURES}
+expected={'index.html','features.html','manual.html','demo.html','faq.html','migration.html','changelog.html','404.html'}|{f['slug']+'.html' for f in FEATURES}
 if expected!={p.name for p in pages}: errors.append('generated page set differs from source')
 manual_ids=[a['id'] for _,_,_,articles in MANUAL for a in articles]
 if len(manual_ids)!=len(set(manual_ids)): errors.append('duplicate manual article ids')
@@ -64,12 +66,30 @@ if set(manual_ids) != guide.tasks:
 for chapter, _, _, _ in MANUAL:
     if chapter not in guide.ids:
         errors.append(f'missing manual chapter anchor {chapter}')
-storefronts = {'https://king-william.stratadevplatform.com/', 'https://www.audreysflorist.com/'}
+storefronts = {'https://kingwilliamflorist.com/', 'https://www.audreysflorist.com/'}
 client_hosts = {urlsplit(u).hostname for u in storefronts}
 home = pages[(DIST / 'index.html').resolve()]
 if len(home.stores) != len(storefronts) or set(home.stores) != storefronts:
     errors.append('showcase must link only to the two public storefronts')
+showcase = pages[(DIST / 'storefront.html').resolve()]
+if 'https://kingwilliamflorist.com/' not in showcase.links:
+    errors.append('missing live storefront example')
+dates = [date.fromisoformat(entry[0]) for entry in CHANGES]
+log = pages[(DIST / 'changelog.html').resolve()]
+if not dates or dates != sorted(set(dates), reverse=True):
+    errors.append('changelog dates must be unique and newest first')
+if not dates or dates[-1] != date(2026, 11, 15) or '#update-2026-11-15' not in log.links:
+    errors.append('changelog must include a shortcut to the first product build')
+for month in {day.strftime('%Y-%m') for day in dates}:
+    if f'#month-{month}' not in log.links:
+        errors.append(f'missing changelog navigation for {month}')
+for day in dates:
+    if f'update-{day}' not in log.ids:
+        errors.append(f'missing changelog entry for {day}')
 for path, p in pages.items():
+    for route in ('storefront.html', 'changelog.html'):
+        if not any(href.lstrip('/') == route for href in p.links):
+            errors.append(f'{path.name}: missing link to {route}')
     # Only the designated sample shop can link to a POS. Client links stay on public roots.
     for ref in p.links:
         url = urlsplit(ref)

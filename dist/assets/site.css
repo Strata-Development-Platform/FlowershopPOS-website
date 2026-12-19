@@ -519,3 +519,59 @@ dialog::backdrop{background:#07130cd9}
  .proof-print #delivery .receipt .handoff img{height:3.6in}
 }
 
+
+/* Storefront walkthrough */
+@media(min-width:1151px){#nav{gap:2vw}}
+@media(min-width:1001px) and (max-width:1150px){#nav{gap:1.25vw;font-size:.96rem}}
+.live-shop,.order-card{display:block;background:#fff;border-radius:.6rem;box-shadow:0 14px 42px #36261114;overflow:hidden}
+.live-shop img{width:100%}
+.live-shop>div{padding:clamp(1.35rem,2.3vw,2.6rem)}
+.live-shop .eyebrow{margin-bottom:.55rem}
+.live-shop .link{overflow-wrap:anywhere}
+.live-shop h2{font-size:clamp(2rem,3.15vw,3.6rem)}
+.live-shop p:not(.eyebrow){margin:.8rem 0 1.2rem}
+.live-shop:hover .link{color:var(--rust)}
+.order-stages{display:flex;margin-top:2rem;border-bottom:1px solid var(--line)}
+.order-stages button{flex:1;line-height:1.35;padding:1rem .2rem;color:var(--ash);font-weight:bold;border-bottom:3px solid transparent}
+.order-stages [aria-pressed=true]{color:var(--rust);border-color:currentColor}
+.order-stages button:hover{background:var(--cream)}
+.order-example{padding-top:2.5rem;min-height:26rem}
+.order-card{display:grid;grid-template-columns:43% 1fr;align-items:stretch}
+.order-card img{width:100%;height:100%;object-fit:cover}
+.order-card figcaption{padding:clamp(1.3rem,2.3vw,2rem);display:grid;align-content:center;gap:.6rem;font-size:1rem}
+.order-card .eyebrow{margin:0}
+.order-card strong{font:700 clamp(1.8rem,2.4vw,2.45rem)/1 var(--display);color:var(--ink)}
+.order-card em{padding-top:.8rem;border-top:1px solid var(--line)}
+.order-slip h3{margin-top:1.3rem}
+.order-slip .details-list>div{display:grid;grid-template-columns:6.5rem 1fr;gap:.65rem}
+.order-slip dt{color:var(--ash)}
+.order-slip dd{font-weight:bold}
+@media(max-width:600px){
+ .order-stages button{font-size:.9rem}
+ .order-card{grid-template-columns:1fr}
+ .order-card img{height:14rem;object-position:center 35%}
+ .order-slip .details-list>div{grid-template-columns:1fr;gap:0}
+ .order-example{padding-top:1.8rem}
+}
+/* Dated product notes */
+.updates{max-width:1100px}
+.updates .section-head{margin:0;padding:3rem 0 1.4rem;border-bottom:2px solid var(--green);align-items:baseline;flex-wrap:wrap}
+.updates .section-head h2{color:var(--rust);font-size:clamp(2.4rem,4vw,4rem)}
+.updates .section-head .link{font-size:1rem}
+.update{display:grid;grid-template-columns:24% 1fr;gap:4%;padding-block:clamp(2.5rem,5vw,5rem)}
+.update+.update{border-top:1px solid var(--line)}
+.dateline{align-self:start;color:var(--rust);font-weight:bold;padding-top:.55rem}
+.dateline:hover,.update:target .dateline{text-decoration:underline;text-underline-offset:.35rem}
+.update h3{font-size:clamp(2.1rem,3.15vw,3.35rem)}
+.update ul{list-style:none;padding:0;margin:1.5rem 0 0}
+.update li+li{margin-top:1rem}
+.update strong{display:block;color:var(--green)}
+@media(max-width:760px){
+ .update{grid-template-columns:1fr;gap:1rem}
+ .dateline{padding:0}
+}
+@media print{
+ .order-stages{display:none}
+ .order-example[hidden]{display:grid!important}
+ .update,.order-example{break-inside:avoid}
+}

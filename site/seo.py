@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://flowershop-pos.com'
 TITLES = {
     'index.html': 'Florist POS Software for Orders, Delivery & Accounts',
+    'storefront.html': 'Online Florist Storefront & POS Walkthrough',
+    'changelog.html': 'Product Changelog & Feature Updates',
     'features.html': 'Flower Shop POS Features',
     'manual.html': 'Flower Shop POS User Manual',
     'demo.html': 'Try the Flower Shop POS Demo',

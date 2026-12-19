@@ -1,6 +1,6 @@
 # In Perfect Order
 
-The December 2026 design keeps the existing page URLs and the original 44 task IDs. The guide now includes 60 tasks in 15 chapters. The design uses the original flower mark, live HTML and a sample Today screen over a separate shop-counter image. Text, navigation and buttons remain accessible when the photo is unavailable.
+The December 2026 design keeps the existing page URLs and the original 44 task IDs. The guide now includes 63 tasks in 15 chapters. The design uses the original flower mark, live HTML and a sample Today screen over a separate shop-counter image. Text, navigation and buttons remain accessible when the photo is unavailable.
 
 ## Where links lead
 
@@ -19,7 +19,7 @@ The hero and Today image load immediately. An intersection observer loads the re
 - `counter.webp` and `florist.webp` are illustrative flower shop scenes. The screen on the counter uses the original demo JPEG.
 - `drop.webp` depicts a fictional hotel delivery. The example name, time, receiver and drawn signature in the illustrated report are fictional. The separate report capture on the deliveries page shows exactly what the sample app recorded.
 - `grand.webp` and `ruby.webp` use the corresponding Flower Shop Network catalog photos from the public product listings for [Grand Expression](https://www.audreysflorist.com/product/va0110723/grand-expression) and [Robust Ruby](https://www.audreysflorist.com/product/ch0110123/robust-ruby). The listings supply the product codes and ingredients. The example charges, split and payout are illustrative. These are local examples with no live wire connection.
-- `bloom.webp` and `audrey-shop.jpg` illustrate the featured [King William](https://king-william.stratadevplatform.com/) and [Audrey’s](https://www.audreysflorist.com/) storefronts. Catalog and storefront images belong to their respective owners.
+- `bloom.webp` and `audrey-shop.jpg` illustrate the featured [King William](https://kingwilliamflorist.com/) and [Audrey’s](https://www.audreysflorist.com/) storefronts. Catalog and storefront images belong to their respective owners.
 - DM Sans and Cormorant Garamond are served locally. Their Open Font Licenses are included in the assets folder.
 
 ## Release checks
