@@ -163,7 +163,7 @@ CHANGES = [
         ('Staff', 'Employees can review their own timecards. Authorized staff can review pay periods and export approved hours. Refunds and order removal require administrator approval.'),
     ]),
     # Initial product commits 5bbac23, 92b6863, 5404ceb, 445d0ea
-    ('2026-11-15', 'Flower Shop POS begins', 'Meet the people behind the POS', 'index.html#story', [
+    ('2026-11-15', 'Flower Shop POS begins', 'Meet the people behind the POS', '/#story', [
         ('First build', 'Strata Development Platform built Flower Shop POS with The Garden Gate Florist in Orangeburg, South Carolina. The first product build brought order entry, design work, pickup and delivery into one browser-based system.'),
         ('Shop office', 'The original tools included customer accounts, event planning, accounting, ticket printing and employee timekeeping.'),
         ('Installation', 'Shops could start with an empty installation or practice with sample records. Administrators could choose which records to back up and restore.'),

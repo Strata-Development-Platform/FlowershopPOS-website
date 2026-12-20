@@ -47,6 +47,8 @@ def check():
         titles.add(head.titles[0])
         desc = head.metas.get('description', '')
         assert 60 <= len(desc) <= 200 and desc not in descriptions, f'{path.name}: missing/duplicate/unbounded description'
+        if path.name == 'migration.html':
+            assert 'Floranext' in head.titles[0] and 'Floranext' in desc, 'Identify the supported migration service'
         descriptions.add(desc)
         assert head.metas.get('robots') == 'index,follow,max-image-preview:large', f'{path.name}: unexpectedly blocked'
         for key in ('og:title','og:description','og:url','og:image','og:image:alt','twitter:card','twitter:image'):

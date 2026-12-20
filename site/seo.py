@@ -19,11 +19,11 @@ TITLES = {
     'customers.html': 'Florist Customers & Product Catalog',
     'accounting.html': 'Florist House Accounts & Payment Reports',
     'events.html': 'Florist Event Proposals & Wedding Estimates',
-    'wire-services.html': 'FSN Integration & Florist Wire-Out Orders',
+    'wire-services.html': 'FSN Integration, API Access & Wire Orders',
     'printing.html': 'Flower Shop Tickets, Receipts & Printing',
     'staff.html': 'Florist Timeclock & Payroll Preparation',
     'hosting.html': 'Self-Hosted & Cloud Flower Shop POS',
-    'migration.html': 'Moving Your Flower Shop to a New POS',
+    'migration.html': 'Floranext Migration for Florists',
     'faq.html': 'Flower Shop POS Questions & Answers',
 }
 
