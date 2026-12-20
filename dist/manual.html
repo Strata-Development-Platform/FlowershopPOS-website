@@ -44,7 +44,7 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
 </symbol>
 <symbol id="signature" viewBox="0 0 245 70"><path stroke="#224979" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M7 47C23 51 53 6 54 11C53 22 36 63 50 54C54 49 61 38 65 39C62 43 68 50 68 48M16 39C34 34 50 29 69 28M90 51C102 41 117 6 108 14C96 31 72 27 90 17C137 -11 160 16 107 33C125 29 115 61 138 44C164 23 122 42 139 45C149 47 171 28 157 34C144 39 158 52 174 37C179 28 169 37 173 41C180 48 210 -4 199 11C190 22 169 49 192 43C204 37 213 38 217 34M80 59C109 53 167 52 227 50"/></symbol>
 </svg>
-<header class="site-head"><a href="index.html" class="brand"><img src="assets/flower.svg" width="40" height="62" alt="">Flower Shop POS</a>
+<header class="site-head"><a href="/" class="brand"><img src="assets/flower.svg" width="40" height="62" alt="">Flower Shop POS</a>
   <button aria-expanded="false" id="menu" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main navigation">
     <a href="features.html">Features</a>
@@ -331,7 +331,7 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
     </details>
         </section>
 <section class="chapter" id="wire">
-          <h2>Flower Shop Network</h2><p>Read an incoming order, use the recipe and send work to another florist.</p>
+          <h2>Flower Shop Network</h2><p>FSN must approve API access for your shop before you can receive or send live wire orders.</p>
           <details class="task" id="fsn-inbox" data-role="Counter" data-keywords="">
       <summary>An orange alert just appeared. What now?</summary>
       <div class="task-body">
@@ -341,7 +341,7 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
 <li>Keep the inbox open. Once FSN confirms and the ticket is saved, it opens with Print ticket ready. Check the inbox and history if confirmation stalls.</li></ol><p class="hint">Avoid entering the same sale by hand. A pending response is not permission to charge or accept the order a second time.</p>
         <div class="task-bottom">
           <a class="link" href="assets/demo/pos-demo-wire-services.jpg" data-full="assets/demo/pos-demo-wire-services.jpg" data-alt="Development FSN inbox expanded to show a fictional incoming order.">Demo screen · Wire Services</a>
-          <a class="link" href="#fsn-inbox">Link to task</a><button class="link" data-print-task>Print this task</button>
+          <a class="link" href="wire-services.html#fsn-access">Check FSN API access</a><a class="link" href="#fsn-inbox">Link to task</a><button class="link" data-print-task>Print this task</button>
         </div>
       </div>
     </details>
@@ -367,7 +367,7 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
 <li>Full payment queues eligible orders. A house charge needs explicit charge-and-send confirmation. Open the saved order and check its FSN reference.</li></ol><p class="hint">If you see Verify send, check the original in provider history before retrying. Do not relay a duplicate order.</p>
         <div class="task-bottom">
           <a class="link" href="assets/demo/pos-demo-orders.jpg" data-full="assets/demo/pos-demo-orders.jpg" data-alt="Searchable order history with recipient, fulfillment, total and print status.">Demo screen · Orders</a>
-          <a class="link" href="index.html#integrations">Ask about another provider</a><a class="link" href="#wire-out">Link to task</a><button class="link" data-print-task>Print this task</button>
+          <a class="link" href="/#integrations">Ask about another provider</a><a class="link" href="#wire-out">Link to task</a><button class="link" data-print-task>Print this task</button>
         </div>
       </div>
     </details>
@@ -561,7 +561,7 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
 <li>House Account bills a registered buyer. Verify the buyer and review the unpaid balance. Use a shop-specific payment type only when it matches what happened.</li></ol><p class="hint">If a terminal stops responding, check the original sale and provider status before retrying. A printed slip alone cannot resolve an uncertain result.</p>
         <div class="task-bottom">
           <a class="link" href="assets/demo/pos-demo-register.jpg" data-full="assets/demo/pos-demo-register.jpg" data-alt="Touchscreen register with manual arrangements, a catalog item and an itemized receipt.">Demo screen · Register</a>
-          <a class="link" href="index.html#integrations">Ask about another provider</a><a class="link" href="#take-payment">Link to task</a><button class="link" data-print-task>Print this task</button>
+          <a class="link" href="/#integrations">Ask about another provider</a><a class="link" href="#take-payment">Link to task</a><button class="link" data-print-task>Print this task</button>
         </div>
       </div>
     </details>
@@ -668,7 +668,7 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
 <li>Choose a daily, monthly, quarterly or yearly view. Compare totals by supplier and export the matching records when needed.</li></ol><p class="hint">Spending follows the invoice date. If you need the day money left the bank, check the payment record separately.</p>
         <div class="task-bottom">
           <a class="link" href="assets/demo/pos-demo-accounting.jpg" data-full="assets/demo/pos-demo-accounting.jpg" data-alt="POS sales summary with invoice totals and collected tender broken out by payment type.">Demo screen · Accounting</a>
-          <a class="link" href="index.html#integrations">Ask about another provider</a><a class="link" href="#vendor-invoices">Link to task</a><button class="link" data-print-task>Print this task</button>
+          <a class="link" href="/#integrations">Ask about another provider</a><a class="link" href="#vendor-invoices">Link to task</a><button class="link" data-print-task>Print this task</button>
         </div>
       </div>
     </details>
@@ -884,11 +884,11 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
       <div class="task-body">
         <div class="task-path">Settings › Network &amp; email or Wire Services</div><p>Test while the shop is quiet. An order alert is only helpful if the person near the phone can hear it.</p>
         <ol><li>Configure the shop email service privately and send one authorized test document to a controlled address. Check the inbox and attachment.</li>
-<li>For FSN, confirm the intended environment and test the saved connection. Choose an alert sound and volume. Interact with the open POS tab to enable browser audio.</li>
+<li>Ask FSN to confirm your shop’s API access for sending and receiving orders under your current services. Then select the intended environment and test the saved connection. Choose an alert sound and volume. Interact with the open POS tab to enable browser audio.</li>
 <li>On supported phones, add the app to the home screen, allow notifications and send a test. Set a separate delivery code for each driver.</li></ol><p class="hint">Acknowledge the correct source to silence its current alert. Then open that inbox and review the order. Keep real credentials out of the demo.</p>
         <div class="task-bottom">
           <a class="link" href="assets/demo/pos-demo-settings.jpg" data-full="assets/demo/pos-demo-settings.jpg" data-alt="Shop branding and configuration panels in the administrator’s Settings workspace.">Demo screen · Settings</a>
-          <a class="link" href="#email-notifications">Link to task</a><button class="link" data-print-task>Print this task</button>
+          <a class="link" href="wire-services.html#fsn-access">Check FSN API access</a><a class="link" href="#email-notifications">Link to task</a><button class="link" data-print-task>Print this task</button>
         </div>
       </div>
     </details>
@@ -909,7 +909,7 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
 <section class="chapter" id="help">
           <h2>Moving shops and finding help</h2><p>Carry the right history forward and know where to turn when something is missing.</p>
           <details class="task" id="migration" data-role="Manager" data-keywords="">
-      <summary>Move to Flower Shop POS with the right balances</summary>
+      <summary>Move from Floranext or another POS with the right balances</summary>
       <div class="task-body">
         <div class="task-path">Migration review › Shop owner and migration lead</div><p>Choose a cutoff everyone understands. A payment entered after that time needs to come across once, even if a statement was already printed.</p>
         <ol><li>List customers, recipients, orders, invoices, credits, payments, fees, catalog items, images and documents. Preserve source IDs and original records.</li>
@@ -917,7 +917,7 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
 <li>Resolve differences, review a final list with the owner and plan the last changes and recovery steps. Verify a ticket, receipt and statement before opening.</li></ol><p class="hint">A matching grand total can hide two customers with opposite errors. Check each open balance and its supporting entries.</p>
         <div class="task-bottom">
           <a class="link" href="assets/demo/pos-demo-accounts.jpg" data-full="assets/demo/pos-demo-accounts.jpg" data-alt="All open sample house accounts sorted by amount due, with payment and statement actions.">Demo screen · Accounts</a>
-          <a class="link" href="#migration">Link to task</a><button class="link" data-print-task>Print this task</button>
+          <a class="link" href="migration.html">Floranext migration services</a><a class="link" href="#migration">Link to task</a><button class="link" data-print-task>Print this task</button>
         </div>
       </div>
     </details>
@@ -967,24 +967,24 @@ header.site-head,.home header.site-head{flex-wrap:wrap;height:auto;position:rela
 </main>
 <footer id="contact"><div class="bound">
   <div class="footer-row">
-    <div><a href="index.html" class="brand"><img src="assets/flower.svg" width="40" height="62" alt="">Flower Shop POS</a>
+    <div><a href="/" class="brand"><img src="assets/flower.svg" width="40" height="62" alt="">Flower Shop POS</a>
       <p>Designed by <a href="https://stratadevplatform.com/">Strata Development Platform</a><br>in conjunction with <a href="https://www.thegardengateflowershop.com/" target="_blank" rel="noopener noreferrer">The Garden Gate Florist</a>.</p>
       <p class="release">Browser-based alpha · Sample screens from November 22, 2026</p>
     </div>
     <nav aria-label="Product">
       <a href="features.html">All features</a>
       <a href="storefront.html">Storefront &amp; POS</a>
-      <a href="index.html#storefronts">Client storefronts</a>
+      <a href="/#storefronts">Client storefronts</a>
       <a href="changelog.html">Changelog</a>
       <a href="manual.html">User Guide</a>
       <a href="demo.html">Demo guide</a>
       <a href="https://demo-shop.stratadevplatform.com/" target="_blank" rel="noopener noreferrer">Live demo</a>
     </nav>
     <nav aria-label="About Flower Shop POS">
-      <a href="index.html#story">Our Story</a>
-      <a href="index.html#integrations">Custom integrations</a>
+      <a href="/#story">Our Story</a>
+      <a href="/#integrations">Custom integrations</a>
       <a href="hosting.html">Hosting &amp; data</a>
-      <a href="migration.html">Moving your shop</a>
+      <a href="migration.html">Floranext migration</a>
       <a href="faq.html">Questions &amp; answers</a>
     </nav>
     <div class="contacts">

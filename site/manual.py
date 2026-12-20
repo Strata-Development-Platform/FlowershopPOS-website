@@ -131,7 +131,7 @@ MANUAL = [
                     'If another person changed a ticket, refresh and review the selection again. Move unfinished work to a later route if necessary.',
                 ], 'The batch is checked together. A blocked ticket can stop the entire update, so verify the final status before loading the van.', 'orders'),
     ]),
-    ('wire', 'Flower Shop Network', 'Read an incoming order, use the recipe and send work to another florist.', [
+    ('wire', 'Flower Shop Network', 'FSN must approve API access for your shop before you can receive or send live wire orders.', [
         article('fsn-inbox', 'An orange alert just appeared. What now?',
                 'Wire Services › Flower Shop Network › Inbox', 'Counter',
                 'An alert means an order needs a decision. Silencing the sound leaves it in the inbox.', [
@@ -434,7 +434,7 @@ MANUAL = [
                 'Settings › Network & email or Wire Services', 'Manager',
                 'Test while the shop is quiet. An order alert is only helpful if the person near the phone can hear it.', [
                     'Configure the shop email service privately and send one authorized test document to a controlled address. Check the inbox and attachment.',
-                    'For FSN, confirm the intended environment and test the saved connection. Choose an alert sound and volume. Interact with the open POS tab to enable browser audio.',
+                    'Ask FSN to confirm your shop’s API access for sending and receiving orders under your current services. Then select the intended environment and test the saved connection. Choose an alert sound and volume. Interact with the open POS tab to enable browser audio.',
                     'On supported phones, add the app to the home screen, allow notifications and send a test. Set a separate delivery code for each driver.',
                 ], 'Acknowledge the correct source to silence its current alert. Then open that inbox and review the order. Keep real credentials out of the demo.', 'settings'),
         article('backup-restore', 'Know you can recover a day’s work',
@@ -446,7 +446,7 @@ MANUAL = [
                 ], 'Never test a restore over current live records. A previous backup cannot tell you what another service accepted afterward.', 'settings'),
     ]),
     ('help', 'Moving shops and finding help', 'Carry the right history forward and know where to turn when something is missing.', [
-        article('migration', 'Move to Flower Shop POS with the right balances',
+        article('migration', 'Move from Floranext or another POS with the right balances',
                 'Migration review › Shop owner and migration lead', 'Manager',
                 'Choose a cutoff everyone understands. A payment entered after that time needs to come across once, even if a statement was already printed.', [
                     'List customers, recipients, orders, invoices, credits, payments, fees, catalog items, images and documents. Preserve source IDs and original records.',

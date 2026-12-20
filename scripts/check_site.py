@@ -15,8 +15,19 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.path=path; self.ids=set(); self.refs=[]; self.errors=[]; self.h1=0; self.title=0
         self.links=[]; self.stores=[]; self.tasks=set()
+        self.in_main = False
+        self.main_links = []
+        self.main_text = []
+    def handle_data(self, data):
+        if self.in_main:
+            self.main_text.append(data)
+    def handle_endtag(self, tag):
+        if tag == 'main':
+            self.in_main = False
     def handle_starttag(self, tag, attrs):
         a=dict(attrs)
+        if tag == 'main':
+            self.in_main = True
         if 'id' in a:
             if a['id'] in self.ids: self.errors.append(f'duplicate id {a["id"]}')
             self.ids.add(a['id'])
@@ -29,6 +40,8 @@ class Page(HTMLParser):
             self.tasks.add(a.get('id'))
         if tag == 'a' and a.get('href'):
             self.links.append(a['href'])
+            if self.in_main:
+                self.main_links.append(a['href'])
             if 'store' in classes:
                 self.stores.append(a['href'])
         if a.get('data-image'):
@@ -69,6 +82,22 @@ for chapter, _, _, _ in MANUAL:
 storefronts = {'https://kingwilliamflorist.com/', 'https://www.audreysflorist.com/'}
 client_hosts = {urlsplit(u).hostname for u in storefronts}
 home = pages[(DIST / 'index.html').resolve()]
+# Check buyer-facing content separately from shared navigation and search metadata.
+for filename in ('index.html', 'faq.html', 'manual.html', 'migration.html', 'features.html', 'wire-services.html'):
+    page = pages[(DIST / filename).resolve()]
+    copy = ' '.join(page.main_text).lower()
+    if filename == 'wire-services.html':
+        if not {'fsn-access', 'wire'} <= page.ids or '#fsn-access' not in page.main_links:
+            errors.append('wire-services.html: missing FSN eligibility notice or sample')
+        if not all(term in copy for term in ('fsn', 'approval', 'api', 'services')):
+            errors.append('wire-services.html: explain the provider requirements for live access')
+    elif 'wire-services.html#fsn-access' not in page.main_links:
+        errors.append(f'{filename}: missing link to FSN eligibility')
+    if filename in ('index.html', 'faq.html', 'manual.html', 'migration.html'):
+        if 'floranext' not in copy:
+            errors.append(f'{filename}: missing Floranext migration information')
+        if filename != 'migration.html' and not any(urlsplit(h).path == 'migration.html' for h in page.main_links):
+            errors.append(f'{filename}: missing migration service link')
 if len(home.stores) != len(storefronts) or set(home.stores) != storefronts:
     errors.append('showcase must link only to the two public storefronts')
 showcase = pages[(DIST / 'storefront.html').resolve()]
@@ -93,6 +122,8 @@ for path, p in pages.items():
     # Only the designated sample shop can link to a POS. Client links stay on public roots.
     for ref in p.links:
         url = urlsplit(ref)
+        if not url.netloc and url.path.lstrip('/') == 'index.html':
+            errors.append(f'{path.name}: link directly to the canonical homepage instead of {ref}')
         if 'pos' in url.path.lower().split('/') or (url.hostname in client_hosts and ref not in storefronts):
             errors.append(f'{path.name}: unexpected staff or client link {ref}')
     for route in ('register', 'login'):

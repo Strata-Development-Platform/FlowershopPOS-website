@@ -83,11 +83,13 @@ def page(title, description, active, content, filename):
     home = active == 'home'
     feature = LOOKUP.get(filename.removesuffix('.html'), {})
     image = feature.get('image', 'today' if home or active == 'demo' else 'register')
+    if active == 'migration':
+        image = 'accounts'
     if filename == '404.html':
         head = '<meta name="robots" content="noindex,follow"><title>Page not found | Flower Shop POS</title>'
     else:
         head = metadata(filename, title, description, image, SIZES[image], feature.get('name'))
-    brand = '<a href="index.html" class="brand"><img src="assets/flower.svg" width="40" height="62" alt="">Flower Shop POS</a>'
+    brand = '<a href="/" class="brand"><img src="assets/flower.svg" width="40" height="62" alt="">Flower Shop POS</a>'
     preload = '<link rel="preload" href="assets/counter.webp" as="image" fetchpriority="high">' if home else ''
     # Deferred photos get a native fallback if scripting is disabled.
     content = re.sub(
@@ -99,7 +101,7 @@ def page(title, description, active, content, filename):
         'page', metadata=head, brand=brand, active=active, content=content, portal_links=PORTAL_LINKS,
         main_class='manual' if active == 'manual' else 'product' if not home else 'landing',
         mark=asset_version('assets/flower.svg'), css=asset_version('assets/site.css'),
-        js=asset_version('assets/site.js'), preload=preload, prefix='' if home else 'index.html',
+        js=asset_version('assets/site.js'), preload=preload, prefix='' if home else '/',
         features='#features' if home else 'features.html',
         tour=render('tour') if 'data-tour=' in content else '',
         symbols=read('icons') if home or 'id="delivery"' in content else '',
@@ -115,8 +117,12 @@ def cta():
 
 
 def faq_rows(questions):
-    return '\n'.join(f'<details class="faq-answer"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
-                     for q, a in questions)
+    rows = []
+    for question, answer, *links in questions:
+        related = ''.join(button(label, target, True) for label, target in links)
+        rows.append(f'<details class="faq-answer"><summary>{esc(question)}</summary>'
+                    f'<p>{esc(answer)}</p>{related}</details>')
+    return '\n'.join(rows)
 
 
 def counter():
@@ -173,7 +179,7 @@ def questions():
     <h1>Questions from flower shops</h1>
     <p class="lede">Look up hosting, payments, storefronts and what it takes to bring your records with you.</p></section>
     <div class="section"><div class="wrap readable">{faq_rows(QUESTIONS)}
-    <div class="actions">{button("Ask Strata",CONTACT)}{button("Request a custom integration","index.html#integrations",True)}</div>
+    <div class="actions">{button("Ask Strata",CONTACT)}{button("Request a custom integration","/#integrations",True)}</div>
     </div></div>{cta()}'''
 
 
@@ -189,7 +195,11 @@ def task(a):
     label, alt = examples[image] if example else ('Demo screen · ' + image.replace('-', ' ').title(), SHOTS[image])
     more = ''
     if key in ('wire-out', 'take-payment', 'vendor-invoices'):
-        more = '<a class="link" href="index.html#integrations">Ask about another provider</a>'
+        more = '<a class="link" href="/#integrations">Ask about another provider</a>'
+    elif key in ('fsn-inbox', 'email-notifications'):
+        more = '<a class="link" href="wire-services.html#fsn-access">Check FSN API access</a>'
+    elif key == 'migration':
+        more = '<a class="link" href="migration.html">Floranext migration services</a>'
     elif key == 'fsn-recipe':
         more = '<a class="link" href="wire-services.html#wire">Compare two FSN recipes</a>'
     elif key == 'mobile-delivery':
@@ -227,21 +237,18 @@ def manual():
 def cards(features=FEATURES):
     return ''.join(f'''<article class="feature-card" data-feature data-group="{esc(f['group'],quote=True)}" data-keywords="{esc(' '.join(t+' '+p for t,p in f['capabilities'])+' '+f['setup'],quote=True)}"><p class="eyebrow">{esc(f['tag'])}</p><h3><a href="{f['slug']}.html">{esc(f['name'])}</a></h3><p>{esc(f['desc'])}</p><a class="text-link" href="{f['slug']}.html">Explore {esc(f['name'].lower())}</a></article>''' for f in features)
 
-def migration():
-    steps = [('Inventory what matters.', 'Customers, orders, invoices, payments, credits, open account balances, delivery proof and source documents can all matter. Include records the new POS may not use every day, so the shop can still refer to them.'), ('Preserve the evidence.', 'Use the exports and authorized source access available to the shop. Retain source identifiers and documents, then map records into a separate practice installation before a production import.'), ('Prove the balances.', 'Compare source and destination account by account. Check invoice/payment links, partial collections, refunds and credits. Keep exceptions visible; a finished import is not the same as a reconciled account.'), ('Rehearse the cutover.', 'Review sample tickets, statements, reports and customer history. Agree the final snapshot, backup, remaining changes and rollback plan before moving daily work.')]
-    body = ''.join(f'<article class="migration-step"><h2>{title}</h2><p>{desc}</p></article>' for title,desc in steps)
-    return f'<section class="page-intro wrap"><p class="eyebrow">Moving to a new florist POS</p><h1>Bring the history.<br> Match the balances.</h1><p class="lede">Switching systems should preserve the records your customers and office rely on. Plan the evidence, mappings and checks before the move.</p></section><section class="section"><div class="wrap split"><div>{body}<aside class="notice"><h2>Plan around the source you have.</h2><p>Access, exports and record quality vary by provider. We do not promise a universal automatic import. Keep a source archive and agree how to handle unresolved records before cutover.</p></aside></div>{shot("accounts")}</div></section><section class="section tinted" data-reveal><div class="wrap readable"><h2>One shop. A considered deployment.</h2><p>Choose managed hosting or self-hosting, then configure roles, registers, printers and delivery pricing in a practice shop. Keep real credentials and customer data out of the public demo.</p><div class="actions">{button("Discuss your migration",CONTACT)}{button("Review hosting choices","hosting.html",True)}</div></div></section>{cta()}'
-
 def directory():
     groups = list(dict.fromkeys(f['group'] for f in FEATURES))
     filters = ''.join(f'<button type="button" data-filter="{g}" aria-pressed="false">{g}</button>' for g in groups)
-    return f'''<section class="page-intro wrap"><p class="eyebrow">The feature tour</p><h1>Built for the whole flower shop.</h1><p class="lede">Explore the tools behind the counter, on the bench, out on the road and in the office. Every tour connects to the step-by-step manual.</p></section><section class="section directory"><div class="wrap"><div class="filter-toolbar" data-enhance hidden><div><label for="feature-search">Find a feature</label><input id="feature-search" type="search" placeholder="Try barcode, statement, recipe or payroll"></div><div class="filter-buttons" aria-label="Feature categories"><button type="button" data-filter="all" aria-pressed="true">All features</button>{filters}</div></div><p id="feature-status" class="result-status" aria-live="polite"></p><div class="feature-grid">{cards()}</div><p id="feature-empty" hidden>No features match. Try another term or choose All features.</p><div class="notice"><h2>Built in, with the right setup.</h2><p>Core order, register and account workflows live in the POS. Set up the services you use for email, address suggestions, mileage, FSN orders and printing. Strata can also build connections for other wire-out networks, credit card processors and vendors.</p><div class="actions"><a class="link" href="index.html#integrations">Discuss an integration</a><a class="link" href="index.html#storefronts">See the storefronts</a></div></div></div></section>{cta()}'''
+    return f'''<section class="page-intro wrap"><p class="eyebrow">The feature tour</p><h1>Built for the whole flower shop.</h1><p class="lede">Explore the tools behind the counter, on the bench, out on the road and in the office. Every tour connects to the step-by-step manual.</p></section><section class="section directory"><div class="wrap"><div class="filter-toolbar" data-enhance hidden><div><label for="feature-search">Find a feature</label><input id="feature-search" type="search" placeholder="Try barcode, statement, recipe or payroll"></div><div class="filter-buttons" aria-label="Feature categories"><button type="button" data-filter="all" aria-pressed="true">All features</button>{filters}</div></div><p id="feature-status" class="result-status" aria-live="polite"></p><div class="feature-grid">{cards()}</div><p id="feature-empty" hidden>No features match. Try another term or choose All features.</p><div class="notice"><h2>Built in, with the right setup.</h2><p>Core order, register and account workflows live in the POS. Set up the services you use for email, address suggestions, mileage and printing. Live FSN orders require <a class="link" href="wire-services.html#fsn-access">FSN approval and API access</a>. Strata can also build connections for other wire-out networks, credit card processors and vendors.</p><div class="actions"><a class="link" href="/#integrations">Discuss an integration</a><a class="link" href="/#storefronts">See the storefronts</a></div></div></div></section>{cta()}'''
 
 def feature(f):
     sections = ''.join(f'<article class="capability"><span class="step-num">0{i}</span><div><h2>{esc(t)}</h2><p>{esc(p)}</p></div></article>' for i,(t,p) in enumerate(f['capabilities'],1))
     extra = ''
+    access = ''
+    guide = button('Read the instructions', 'manual.html#' + f['manual'], True)
     if f['slug']=='hosting':
-        extra = '''<section class="section tinted" data-reveal><div class="wrap"><div class="section-heading"><p class="eyebrow">Move with evidence</p><h2>Keep the balance. Keep the history.</h2><p>A useful migration preserves more than the fields on today’s order screen.</p></div><div class="three-columns"><article><h3>Preserve</h3><p>Customers, recipients, invoices, payment detail, credits, fees, products and original documents. Archive source-only information when it has no target field.</p></article><article><h3>Reconcile</h3><p>Compare every open account in exact cents to source evidence at the agreed cutoff. Report exceptions explicitly and automate comparison wherever possible.</p></article><article><h3>Rehearse</h3><p>Validate an isolated import and cutover plan. Review the remaining exceptions and retain the source mapping, backups and acceptance record.</p></article></div></div></section>'''
+        extra = '''<section class="section tinted" data-reveal><div class="wrap"><div class="section-heading"><p class="eyebrow">Move with evidence</p><h2>Keep the balance. Keep the history.</h2><p>We offer Floranext migration and help you verify the records you need on opening day.</p><a class="text-link" href="migration.html">Plan a move from Floranext</a></div><div class="three-columns"><article><h3>Preserve</h3><p>Customers, recipients, invoices, payment detail, credits, fees, products and original documents. Archive source-only information when it has no target field.</p></article><article><h3>Reconcile</h3><p>Compare every open account in exact cents to source evidence at the agreed cutoff. Report exceptions explicitly and automate comparison wherever possible.</p></article><article><h3>Rehearse</h3><p>Validate an isolated import and cutover plan. Review the remaining exceptions and retain the source mapping, backups and acceptance record.</p></article></div></div></section>'''
     elif f['slug']=='deliveries':
         extra = f'<section class="section tinted" data-reveal><div class="wrap split"><div><p class="eyebrow">After the doorstep</p><h2>A report you can come back to.</h2><p>The sample below is an actual demo report. It shows a linked ticket and collected proof. Missing signature or location information is labeled honestly.</p><a class="text-link" href="manual.html#delivery-reports">How delivery reports work</a></div>{shot("delivery-proof")}</div></section>'
     elif f['slug']=='register':
@@ -251,13 +258,15 @@ def feature(f):
     if f['slug'] == 'deliveries':
         extra = read('delivery') + extra
     if f['slug'] == 'wire-services':
+        access = read('fsn-access')
+        guide = button('Check FSN access', '#fsn-access', True)
         extra = read('wire')
     if f['slug'] in ('wire-services', 'accounting', 'register'):
         extra += """<section class="section answers"><div class="wrap readable">
         <h2>Have a provider you want to keep?</h2>
         <p>Ask Strata about custom connections to other wire-out services, credit card processors and vendor systems.</p>
-        <a class="link" href="index.html#integrations">Request an integration</a></div></section>"""
-    return f'''<div class="cover"><div class="wrap feature-cover"><section class="page-intro"><a class="breadcrumb" href="features.html">All features / {esc(f['name'])}</a><p class="eyebrow">{esc(f['tag'])}</p><h1>{esc(f['title'])}</h1><p class="lede">{esc(f['desc'])}</p><div class="actions">{button('Try the live demo',DEMO)}{button('Read the instructions','manual.html#'+f['manual'],True)}</div></section>{shot(f['image'],eager=True)}</div></div><section class="section"><div class="wrap capability-list">{sections}<aside class="notice"><h2>What to know before you start</h2><p>{esc(f['setup'])}</p><a class="text-link" href="manual.html#{f['manual']}">Follow this workflow in the product manual</a></aside></div></section>{extra}{cta()}'''
+        <a class="link" href="/#integrations">Request an integration</a></div></section>"""
+    return f'''<div class="cover"><div class="wrap feature-cover"><section class="page-intro"><a class="breadcrumb" href="features.html">All features / {esc(f['name'])}</a><p class="eyebrow">{esc(f['tag'])}</p><h1>{esc(f['title'])}</h1><p class="lede">{esc(f['desc'])}</p><div class="actions">{button('Try the live demo',DEMO)}{guide}</div></section>{shot(f['image'],eager=True)}</div></div><section class="section"><div class="wrap capability-list">{access}{sections}<aside class="notice"><h2>What to know before you start</h2><p>{esc(f['setup'])}</p><a class="text-link" href="manual.html#{f['manual']}">Follow this workflow in the product manual</a></aside></div></section>{extra}{cta()}'''
 
 def demo():
     return f'''<section class="page-intro wrap"><p class="eyebrow">Try a working shop</p><h1>Take a look behind the counter.</h1><p class="lede">The public demo is a real POS with fictional customers, arrangements, invoices, event proposals and timecards. Follow one sample order from the first call to the delivery report.</p><div class="actions">{button('Open live demo',DEMO)}<a class="link" data-tour="0" href="manual.html#first-day">Take the guided tour</a></div></section><section class="section"><div class="wrap split"><div><h2>A useful first visit</h2><ol class="demo-steps"><li><strong>Choose a sample role.</strong> Use the owner, staff, driver or timeclock account shown on the demo sign-in page. Menus vary by access.</li><li><strong>Open the register.</strong> Type an arrangement, browse products and inspect the receipt. Try a customer/recipient lookup and the touch keyboard.</li><li><strong>Follow a ticket.</strong> Browse Orders, open a sample ticket, inspect its details and look at the Delivery board.</li><li><strong>Visit the office.</strong> Explore open accounts, reports, event proposals and the weekly timeclock grid.</li></ol><aside class="notice"><h3>It resets every hour.</h3><p>Use fictional information for practice. Your changes may disappear at the next reset. Keep real contacts, payment-card details, credentials and external sends out of the public demo.</p></aside></div>{shot('today',eager=True)}</div></section><section class="section tinted" data-reveal><div class="wrap"><h2>What the screenshots show</h2><p>Captured directly from this demo on November 22, 2026. We added a fictional seasonal order and paper delivery, and filled an unsaved register cart. Existing sample records supply customers, accounts, events, FSN test orders and timecards. Screens are not redesigned mockups.</p><p>These captures show POS build <code>2e2d0de</code>; the live demo may have a newer build. Integrations, missing proof and unverified historical examples are shown as the application reports them; a screenshot is not evidence of a completed external payment or live provider send.</p><a class="text-link" href="features.html">Explore the full feature tour</a></div></section>{cta()}'''
@@ -265,13 +274,17 @@ def demo():
 def build():
     DIST.mkdir(exist_ok=True)
     pages={
-        'index.html':('Florist POS software','Florist software for online storefronts, counter sales, orders, delivery, House Accounts and staff timekeeping. Explore the real demo, user manual and hosting choices.','home',home()),
+        'index.html':('Florist POS software','Florist POS software for counter sales, online orders, deliveries and house accounts. Try a working demo or ask about migration from Floranext.','home',home()),
         'changelog.html':('Product changelog','Browse dated Flower Shop POS updates for storefronts, payments, tickets, delivery, event proposals and employee timekeeping.','changelog',changelog()),
-        'features.html':('Explore the features','Explore florist POS features for online storefronts, touchscreen checkout, orders, delivery proof, House Accounts, FSN, printing, events and timekeeping.','features',directory()),
+        'features.html':('Explore the features','Explore florist POS features for online orders, delivery proof, house accounts, events and printing. Check FSN eligibility before connecting wire orders.','features',directory()),
         'manual.html':('Product manual','Search step-by-step Flower Shop POS instructions for counter sales, orders, delivery, accounts, events, printing, timeclock and administration.','manual',manual()),
         'demo.html':('Live demo guide','Try the Flower Shop POS demo with fictional customers, arrangements, accounts, delivery logs and timecards. Follow a guided first visit.','demo',demo()),
-        'faq.html':('Questions and answers','Find answers about Flower Shop POS hosting, migrations, House Accounts, FSN, card processing, custom integrations and the public alpha demo.','faq',questions()),
-        'migration.html':('Moving your flower shop','Plan a florist POS migration that preserves customer history, invoices and payments. Reconcile House Account balances before moving daily work.','migration',migration()),
+        'faq.html':('Questions and answers','Find answers about Floranext migration, FSN API eligibility, hosting, house accounts, card processing and the Flower Shop POS demo.','faq',questions()),
+        'migration.html':(
+            'Floranext migration',
+            'Switch from Floranext to Flower Shop POS with an assisted migration. Review orders, check house account balances and plan a practice import with our team.',
+            'migration', render('migration', accounts=shot('accounts', eager=True)) + cta(),
+        ),
     }
     for f in FEATURES:
         slug = f['slug']
