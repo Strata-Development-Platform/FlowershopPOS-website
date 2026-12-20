@@ -71,6 +71,18 @@ const phases = {
     assert(await design.isDisabled() && !await design.isChecked());
     assert.doesNotMatch(decodeURIComponent(await p.locator('[data-quote]').getAttribute('href')),/custom design/);
     assert.match(await p.locator('.rate').last().innerText(),/10 hours/);
+    assert.match(await p.locator('#estimate').innerText(), /estimate excludes migration/i);
+    assert.match(await p.locator('#migration').innerText(), /separate quote required/i);
+    await p.locator('#migration a[href="migration.html#review"]').click();
+    await p.waitForURL(base+'migration.html#review');
+    const review = p.locator('#review');
+    assert.match(await review.innerText(), /with your permission, a technician can sign in/i);
+    assert.match(await review.innerText(), /leave passwords, sign-in codes, customer files and payment information out of your email/i);
+    const mail = new URL(await review.locator('a[href^="mailto:"]').getAttribute('href'));
+    assert.equal(mail.pathname, 'hello@stratadevplatform.com');
+    assert.match(mail.searchParams.get('subject'), /migration review and quote/);
+    assert.match(mail.searchParams.get('body'), /records and date range to keep/i);
+    assert.doesNotMatch(mail.searchParams.get('body'), /password|sign-in code|customer files|payment information/i);
   },
 
   async technical(p, load) {

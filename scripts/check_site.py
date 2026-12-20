@@ -107,6 +107,16 @@ for filename in ('index.html', 'faq.html', 'manual.html', 'migration.html', 'fea
             errors.append(f'{filename}: missing Floranext migration information')
         if filename != 'migration.html' and not any(urlsplit(h).path == 'migration.html' for h in page.main_links):
             errors.append(f'{filename}: missing migration service link')
+for filename in ('pricing.html', 'migration.html', 'faq.html', 'floranext-alternative.html'):
+    page = pages[(DIST / filename).resolve()]
+    copy = ' '.join(page.main_text).lower()
+    if not all(term in copy for term in ('floranext migration', 'quote', 'history')):
+        errors.append(f'{filename}: explain how retained history affects the migration quote')
+    if filename in ('pricing.html', 'migration.html', 'faq.html'):
+        if not all(term in copy for term in ('with your permission', 'technician', 'sign in', 'export')):
+            errors.append(f'{filename}: explain the optional account review')
+    if filename in ('pricing.html', 'floranext-alternative.html') and 'migration.html#review' not in page.main_links:
+        errors.append(f'{filename}: missing migration quote link')
 if len(home.stores) != len(storefronts) or set(home.stores) != storefronts:
     errors.append('showcase must link only to the two public storefronts')
 showcase = pages[(DIST / 'storefront.html').resolve()]
