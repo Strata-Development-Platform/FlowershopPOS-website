@@ -6,7 +6,7 @@ QUESTIONS = [
      'Yes. We review the records available from Floranext, run a practice import and reconcile open house accounts. We agree with you on which records to import, archive or investigate before switching.',
      ('What can move from Floranext?', 'migration.html#records')),
     ('Can my shop use the Flower Shop Network integration?',
-     'Flower Shop POS supports incoming and outgoing FSN orders. Live API access requires FSN approval and may depend on the services you already buy from FSN. Ask FSN whether the reported pause in API use affects your account.',
+     'Flower Shop POS supports incoming and outgoing FSN orders. Live API access requires FSN approval and may depend on the services you already buy from FSN. Ask FSN whether the reported pause on new API integrations affects your planned connection.',
      ('Read the FSN access update', 'wire-services.html#fsn-access')),
     ('Can we send monthly House Account statements?', 'Yes. Review current balances and email single, selected or all eligible account statements after configuring SMTP. You can include verified unpaid invoice PDFs. Cash, check and externally processed card collections use the existing payment workflow.'),
     ('How do we take card payments?', 'For an offline sale, use Credit after confirming the payment on your external terminal. An assigned Clover terminal can take payment from the register. Shops can enable CardPointe separately for online orders and in-store checkout. The options your staff see depend on the services you have enabled.'),
