@@ -57,21 +57,33 @@ const phases = {
     await p.locator('#nav a[href="pricing.html"]').click();
     await p.waitForURL(base+'pricing.html');
     await load('pricing.html');
-    const design = p.locator('#custom-design');
     const amount = p.locator('#year-one strong');
-    assert.equal(await amount.innerText(),'$900 in year one');
-    assert(await design.isDisabled());
+    const support = p.locator('#plan-support');
+    const subject = async () => new URL(await p.locator('.planner [data-quote]').getAttribute('href')).searchParams.get('subject');
+    assert.equal(await amount.innerText(),'$960 in year one');
+    assert.equal(await support.innerText(),'Support included');
+    assert.match(await subject(), /Managed POS/);
+    assert.equal(await p.locator('.planner input[type="checkbox"]').count(),0);
     await p.selectOption('#plan','storefront');
-    assert.equal(await amount.innerText(),'$1,800 in year one');
-    await design.check();
-    assert.equal(await amount.innerText(),'$2,450 in year one');
-    assert.match(decodeURIComponent(await p.locator('[data-quote]').getAttribute('href')),/with custom design/);
+    assert.equal(await amount.innerText(),'$2,100 in year one');
+    assert.equal(await support.innerText(),'Support included');
+    assert.match(await subject(), /POS \+ website/);
+    assert.match(await p.locator('#storefront').innerText(), /standard storefront/i);
+    const design = p.locator('#design');
+    assert.match(await design.innerText(), /quote.*features.*beyond the standard storefront/is);
+    assert.doesNotMatch(await design.innerText(), /\$/);
+    const request = new URL(await design.locator('[data-quote]').getAttribute('href'));
+    assert.equal(request.pathname,'hello@stratadevplatform.com');
+    assert.match(request.searchParams.get('subject'), /custom storefront design quote/i);
+    assert.match(request.searchParams.get('body'), /features.*beyond the standard storefront/i);
     await p.selectOption('#plan','support');
     assert.equal(await amount.innerText(),'$600 in year one');
-    assert(await design.isDisabled() && !await design.isChecked());
-    assert.doesNotMatch(decodeURIComponent(await p.locator('[data-quote]').getAttribute('href')),/custom design/);
-    assert.match(await p.locator('.rate').last().innerText(),/10 hours/);
-    assert.match(await p.locator('#estimate').innerText(), /estimate excludes migration/i);
+    assert.match(await support.innerText(),/10 hours/);
+    assert.match(await subject(), /Self-hosted support/);
+    await p.selectOption('#plan','pos');
+    assert.equal(await amount.innerText(),'$960 in year one');
+    assert.equal(await support.innerText(),'Support included');
+    assert.match(await p.locator('#estimate').innerText(), /estimate excludes migration and custom storefront design/i);
     assert.match(await p.locator('#migration').innerText(), /separate quote required/i);
     await p.locator('#migration a[href="migration.html#review"]').click();
     await p.waitForURL(base+'migration.html#review');
@@ -149,7 +161,9 @@ const phases = {
           await image.evaluate(img=>img.decode());
         }
         if (path==='pricing') {
-          assert.match(await page.locator('main').innerText(),/\$650/);
+          assert.match(await page.locator('#pos').innerText(),/\$80.*\$960.*Support included/s);
+          assert.match(await page.locator('#storefront').innerText(),/\$175.*\$2,100.*Support included/s);
+          assert(await page.locator('#design a[data-quote]').isVisible());
           assert(await page.locator('a[href*="POS%20quote"]:visible').count()>=1);
         }
         if (path==='florist-pos-checklist') assert.equal(await page.locator('.exercise').count(),6);

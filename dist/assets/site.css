@@ -600,13 +600,12 @@ dialog::backdrop{background:#07130cd9}
 .section .rate h2{font-size:clamp(1.7rem,2.18vw,2.36rem)}
 .rate strong{font:700 clamp(3.3rem,4.6vw,5.3rem)/1 var(--display);letter-spacing:-.04em;color:var(--rust)}
 .rate .small{margin:.45rem 0 1rem}
+.rate p+p:last-of-type{margin-top:.45rem}
 .rate .text-link{margin-top:auto;padding-top:1.4rem;align-self:flex-start}
 .planner{background:var(--green);color:var(--paper);padding:clamp(1.3rem,3.2vw,3rem);min-width:0}
 .planner .small{color:#e1dece;margin-top:.55rem}
 .planner select,.ratings select,.system-fields input{border:1px solid #a5a897;background:white;color:var(--ink);padding:.8rem;border-radius:.32rem;width:100%;min-width:0}
 .planner select{margin:.5rem 0 1.1rem}
-.planner .toggle{display:flex;align-items:flex-start;gap:.7rem}
-.planner input{accent-color:var(--rust);min-width:1.18rem;height:1.18rem;margin:.22rem 0}
 .planner output{display:block;margin:1.35rem 0;padding-top:1.25rem;border-top:1px solid #ffffff4a}
 .planner output strong{font:700 2.55rem/1.15 var(--display);color:var(--honey);display:block;margin-top:.4rem}
 .planner .btn{background:var(--honey);color:var(--ink)}

@@ -117,6 +117,15 @@ for filename in ('pricing.html', 'migration.html', 'faq.html', 'floranext-altern
             errors.append(f'{filename}: explain the optional account review')
     if filename in ('pricing.html', 'floranext-alternative.html') and 'migration.html#review' not in page.main_links:
         errors.append(f'{filename}: missing migration quote link')
+prices = pages[(DIST / 'pricing.html').resolve()]
+rates = ' '.join(' '.join(prices.main_text).split())
+for monthly, yearly in [(80, 960), (175, 2100), (50, 600)]:
+    if f'${monthly} / month' not in rates or f'${yearly:,} for 12 months' not in rates:
+        errors.append(f'pricing.html: check the published rate and yearly total for ${monthly}/month')
+if rates.count('Support included') != 2 or '10 hours of POS support per month' not in rates:
+    errors.append('pricing.html: check the managed and self-hosted support descriptions')
+if 'beyond the standard storefront' not in rates or 'custom storefront design' not in rates.lower():
+    errors.append('pricing.html: explain the custom storefront design quote')
 if len(home.stores) != len(storefronts) or set(home.stores) != storefronts:
     errors.append('showcase must link only to the two public storefronts')
 showcase = pages[(DIST / 'storefront.html').resolve()]

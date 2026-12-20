@@ -36,7 +36,7 @@ A public search on December 19 did not identify a verified listing for Flower Sh
 
 **Short description**  Flower Shop POS helps independent florists manage phone and counter orders, design tickets, house accounts, delivery proof and wedding proposals. Shops can add an online storefront, use managed hosting or run their own installation. The team quotes Floranext migration separately based on how much history the shop wants to keep. With permission, a technician can review the Floranext account to verify the export size. Live Flower Shop Network access requires FSN approval. The software is in alpha.
 
-**Pricing**  Use the [published rates](https://flowershop-pos.com/pricing.html) after launch. The self-hosted support contract is a separate service. Avoid presenting it as the managed POS price. Use fictional demo captures and the flower mark in the marketing repository. Do not upload customer data.
+**Pricing**  Use the [published rates](https://flowershop-pos.com/pricing.html) after launch. Both managed plans include support. The storefront plan includes a standard storefront. Quote custom designs separately based on requested features beyond that storefront. The self-hosted support contract is a separate service. Avoid presenting it as the managed POS price. Use fictional demo captures and the flower mark in the marketing repository. Do not upload customer data.
 
 | Audience | Suggested destination |
 | --- | --- |

@@ -409,21 +409,19 @@ if (stages) {
 
 function setupEstimate(planner) {
   const plan = one('#plan', planner);
-  const design = one('#custom-design', planner);
+  const support = one('#plan-support', planner);
   const total = one('#year-one', planner);
   const inquiry = one('[data-quote]', planner);
   const dollars = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits:0});
   function refresh() {
     const option = plan.selectedOptions[0];
     const monthly = Number(option.dataset.monthly);
-    design.disabled = plan.value !== 'storefront';
-    if (design.disabled) design.checked = false;
-    const once = design.checked ? Number(planner.dataset.design) : 0;
+    support.textContent = option.dataset.support;
     const amount = document.createElement('strong');
-    amount.textContent = dollars.format(12 * monthly + once) + ' in year one';
-    const breakdown = dollars.format(monthly) + ' × 12 months' + (once ? ' + ' + dollars.format(once) + ' design' : '');
+    amount.textContent = dollars.format(12 * monthly) + ' in year one';
+    const breakdown = dollars.format(monthly) + ' × 12 months';
     total.replaceChildren(breakdown,amount);
-    const subject = 'Flower Shop POS quote — ' + option.textContent + (once ? ' with custom design' : '');
+    const subject = 'Flower Shop POS quote — ' + option.textContent;
     inquiry.href = 'mailto:hello@stratadevplatform.com?subject=' + encodeURIComponent(subject);
   }
   planner.addEventListener('change', () => {refresh(); buyerAction('estimate_change');});

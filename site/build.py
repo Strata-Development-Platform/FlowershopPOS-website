@@ -8,7 +8,7 @@ from datetime import date
 from changes import CHANGES
 from checklist import checklist
 from features import FEATURES
-from pricing import pricing_data
+from pricing import PRICING_DESCRIPTION, pricing_data
 from manual import MANUAL
 from questions import QUESTIONS
 from seo import metadata, crawler_files, asset_version
@@ -288,7 +288,7 @@ def build():
             'checklist', render('checklist', exercises=checklist(), ticket=shot('ticket', eager=True)) + cta(),
         ),
         'pricing.html':(
-            'Florist POS Pricing & Hosting Plans', 'Compare monthly prices for managed florist POS, a hosted flower shop website and self-hosted POS support. Estimate your first year and ask for an itemized quote.',
+            'Florist POS Pricing & Hosting Plans', PRICING_DESCRIPTION,
             'pricing', render('pricing', **pricing_data()) + cta(),
         ),
         'floranext-alternative.html':(
