@@ -35,3 +35,16 @@ The **In Perfect Order** design combines an illustrated shop counter with the re
 Run the build after editing Python sources and commit generated HTML alongside the sources. The GitHub workflow checks deterministic generation, all local page/asset/fragment links, required attribution and JavaScript syntax. Search is entirely client-side and works without a service or search account. Without JavaScript, readers can still browse all chapters and open native task disclosures. Printing includes the complete manual, even when search is active, then restores the reader’s previous state.
 
 Check claims and instructions against the current POS documentation before editing. The demo page identifies the sample screen build and capture date. It distinguishes offline payment recording from card processing, provider reference information from saved ticket amounts, and invoice-date sales from collection-date money received. Do not publish real shop data, credentials or customer records in screenshots. See [screenshot provenance](docs/screenshots.md) and [validation notes](docs/validation.md).
+
+## Buyer pages and release verification
+
+The [buyer search guide](docs/buyer-search.md) covers domain setup, deployment checks, directory copy and the 28-day Search Console comparison. Edit USD amounts in `site/pricing.py` and the corresponding rate assertions in `scripts/check_seo.py`. Review vendor links and the dated comparison in `site/compare.html` together. Keep the six exercises in `site/checklist.py` aligned with the blank PDF under `dist/assets/`.
+
+In addition to the build and checks above, run the following checks.
+
+```sh
+node scripts/test_redirects.mjs
+python3 -B scripts/test_search_report.py
+```
+
+For optional browser tests, make Playwright and Chromium available in your development environment. Serve `dist/` at http://127.0.0.1:8691/ and run `node scripts/test_buyers.cjs`. Set POS_TEST_CHROMIUM to a local Chromium executable when needed. The suite blocks third-party requests. After deployment run `python3 -B scripts/check_live.py` from the exact revision served.

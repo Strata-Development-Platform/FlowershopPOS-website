@@ -62,6 +62,22 @@ def check():
         graph = head.structured[0]['@graph']
         assert any(node['@type'] == 'WebPage' and node['url'] == head.canonicals[0] for node in graph)
         assert all('aggregateRating' not in node and 'review' not in node for node in graph), 'Do not invent reviews'
+        if path.name == 'pricing.html':
+            service = next(node for node in graph if node['@type'] == 'Service')
+            offers = service['hasOfferCatalog']['itemListElement']
+            by_plan = {urlsplit(o['url']).fragment: o for o in offers}
+            assert len(offers) == 4 and set(by_plan) == {'pos', 'storefront', 'support', 'design'}
+            for name, monthly in [('pos', 80), ('storefront', 175), ('support', 50)]:
+                plan = by_plan[name]
+                spec = plan['priceSpecification']
+                assert spec['priceCurrency'] == 'USD' and spec['price'] == monthly and spec['unitText'] == 'month'
+                expected_support = '10 hours' if name == 'support' else 'Support included'
+                assert expected_support in plan['itemOffered']['description']
+            custom = by_plan['design']
+            assert not {'price', 'priceSpecification', 'priceCurrency'} & custom.keys()
+            assert 'quote' in custom['itemOffered']['description'] and 'features' in custom['itemOffered']['description']
+            assert '$80/month' in desc and '$175/month' in desc and 'include support' in desc
+            assert all('id="' + o['url'].split('#')[1] + '"' in path.read_text() for o in offers)
         if path.name != 'index.html':
             crumbs = next(node['itemListElement'] for node in graph if node['@type'] == 'BreadcrumbList')
             assert crumbs[-1]['item'] == head.canonicals[0]

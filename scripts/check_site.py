@@ -69,7 +69,7 @@ for path,p in pages.items():
         if not target.is_relative_to(DIST.resolve()): errors.append(f'{path.name}: escaping path {ref}'); continue
         if not target.is_file(): errors.append(f'{path.name}: missing local reference {ref}')
         elif u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids: errors.append(f'{path.name}: missing anchor {ref}')
-expected={'index.html','features.html','manual.html','demo.html','faq.html','migration.html','changelog.html','404.html'}|{f['slug']+'.html' for f in FEATURES}
+expected={'index.html','florist-pos-workshop.html','florist-workflows.html','florist-pos-checklist.html','pricing.html','floranext-alternative.html','features.html','manual.html','demo.html','faq.html','migration.html','changelog.html','404.html'}|{f['slug']+'.html' for f in FEATURES}
 if expected!={p.name for p in pages}: errors.append('generated page set differs from source')
 manual_ids=[a['id'] for _,_,_,articles in MANUAL for a in articles]
 if len(manual_ids)!=len(set(manual_ids)): errors.append('duplicate manual article ids')
@@ -82,6 +82,15 @@ for chapter, _, _, _ in MANUAL:
 storefronts = {'https://kingwilliamflorist.com/', 'https://www.audreysflorist.com/'}
 client_hosts = {urlsplit(u).hostname for u in storefronts}
 home = pages[(DIST / 'index.html').resolve()]
+for route in ('florist-pos-checklist.html', 'florist-workflows.html', 'floranext-alternative.html'):
+    if route not in home.main_links:
+        errors.append(f'index.html: missing buyer link to {route}')
+worksheet = 'assets/Florist-POS-Demo-Scorecard.pdf'
+for name in ('florist-pos-checklist.html', 'florist-pos-workshop.html'):
+    if worksheet not in pages[(DIST / name).resolve()].main_links:
+        errors.append(f'{name}: missing scorecard link')
+if not (DIST / worksheet).is_file() or not (DIST / worksheet).read_bytes().startswith(b'%PDF-'):
+    errors.append('scorecard must be provided as a PDF')
 # Check buyer-facing content separately from shared navigation and search metadata.
 for filename in ('index.html', 'faq.html', 'manual.html', 'migration.html', 'features.html', 'wire-services.html'):
     page = pages[(DIST / filename).resolve()]
@@ -98,6 +107,25 @@ for filename in ('index.html', 'faq.html', 'manual.html', 'migration.html', 'fea
             errors.append(f'{filename}: missing Floranext migration information')
         if filename != 'migration.html' and not any(urlsplit(h).path == 'migration.html' for h in page.main_links):
             errors.append(f'{filename}: missing migration service link')
+for filename in ('pricing.html', 'migration.html', 'faq.html', 'floranext-alternative.html'):
+    page = pages[(DIST / filename).resolve()]
+    copy = ' '.join(page.main_text).lower()
+    if not all(term in copy for term in ('floranext migration', 'quote', 'history')):
+        errors.append(f'{filename}: explain how retained history affects the migration quote')
+    if filename in ('pricing.html', 'migration.html', 'faq.html'):
+        if not all(term in copy for term in ('with your permission', 'technician', 'sign in', 'export')):
+            errors.append(f'{filename}: explain the optional account review')
+    if filename in ('pricing.html', 'floranext-alternative.html') and 'migration.html#review' not in page.main_links:
+        errors.append(f'{filename}: missing migration quote link')
+prices = pages[(DIST / 'pricing.html').resolve()]
+rates = ' '.join(' '.join(prices.main_text).split())
+for monthly, yearly in [(80, 960), (175, 2100), (50, 600)]:
+    if f'${monthly} / month' not in rates or f'${yearly:,} for 12 months' not in rates:
+        errors.append(f'pricing.html: check the published rate and yearly total for ${monthly}/month')
+if rates.count('Support included') != 2 or '10 hours of POS support per month' not in rates:
+    errors.append('pricing.html: check the managed and self-hosted support descriptions')
+if 'beyond the standard storefront' not in rates or 'custom storefront design' not in rates.lower():
+    errors.append('pricing.html: explain the custom storefront design quote')
 if len(home.stores) != len(storefronts) or set(home.stores) != storefronts:
     errors.append('showcase must link only to the two public storefronts')
 showcase = pages[(DIST / 'storefront.html').resolve()]
@@ -116,7 +144,7 @@ for day in dates:
     if f'update-{day}' not in log.ids:
         errors.append(f'missing changelog entry for {day}')
 for path, p in pages.items():
-    for route in ('storefront.html', 'changelog.html'):
+    for route in ('storefront.html', 'changelog.html', 'pricing.html', 'florist-pos-workshop.html'):
         if not any(href.lstrip('/') == route for href in p.links):
             errors.append(f'{path.name}: missing link to {route}')
     # Only the designated sample shop can link to a POS. Client links stay on public roots.

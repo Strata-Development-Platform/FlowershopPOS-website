@@ -1,6 +1,23 @@
 'use strict';
 const one = (selector, root = document) => root.querySelector(selector);
 const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+// Local measurement hooks only. Do not include form contents, URLs or user identifiers.
+function buyerAction(action) {
+  const detail = {event: 'florist_' + action, page: document.body.dataset.page};
+  document.dispatchEvent(new CustomEvent('flowershop:action', {detail}));
+  if (Array.isArray(window.dataLayer)) window.dataLayer.push(detail);
+}
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href]');
+  if (!link) return;
+  if (link.hostname === 'demo-shop.stratadevplatform.com') buyerAction('demo_click');
+  else if (link.protocol === 'mailto:') {
+    const intent = link.closest('#review') ? 'migration' : link.hasAttribute('data-quote') ? 'quote' : 'email';
+    buyerAction(intent + '_click');
+  } else if (link.protocol === 'tel:' && link.closest('footer')) buyerAction('phone_click');
+  else if (link.hasAttribute('download')) buyerAction('worksheet_click');
+});
+
 const menu = one('#menu');
 const portal = one('.portal');
 function closeMenu() {
@@ -231,7 +248,11 @@ function guidedTour() {
     tour.scrollTop = 0;
   }
   previous.addEventListener('click', () => move(current-1));
-  next.addEventListener('click', () => current === steps.length-1 ? tour.close() : move(current+1));
+  next.addEventListener('click', () => {
+    if (current < steps.length - 1) return move(current + 1);
+    tour.close();
+    buyerAction('tour_finish_click');
+  });
   tour.addEventListener('keydown', event => {
     if (event.key === 'Home' || event.key === 'End') {
       event.preventDefault();
@@ -244,6 +265,7 @@ function guidedTour() {
     event.preventDefault();
     move(Number(entry.dataset.tour));
     tour.showModal();
+    buyerAction('tour_open');
   });
 }
 
@@ -383,4 +405,85 @@ if (stages) {
   controls.forEach(button => button.addEventListener('click', () => selectStage(button)));
   selectStage(controls[0]);
   stages.hidden = false;
+}
+
+function setupEstimate(planner) {
+  const plan = one('#plan', planner);
+  const support = one('#plan-support', planner);
+  const total = one('#year-one', planner);
+  const inquiry = one('[data-quote]', planner);
+  const dollars = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits:0});
+  function refresh() {
+    const option = plan.selectedOptions[0];
+    const monthly = Number(option.dataset.monthly);
+    support.textContent = option.dataset.support;
+    const amount = document.createElement('strong');
+    amount.textContent = dollars.format(12 * monthly) + ' in year one';
+    const breakdown = dollars.format(monthly) + ' × 12 months';
+    total.replaceChildren(breakdown,amount);
+    const subject = 'Flower Shop POS quote — ' + option.textContent;
+    inquiry.href = 'mailto:hello@stratadevplatform.com?subject=' + encodeURIComponent(subject);
+  }
+  planner.addEventListener('change', () => {refresh(); buyerAction('estimate_change');});
+  window.addEventListener('pageshow',refresh);
+  refresh();
+  planner.dataset.ready = 'true';
+}
+if (one('.planner')) setupEstimate(one('.planner'));
+
+function setupScorecard(form) {
+  const products = all('.system-fields input',form);
+  const results = one('#review-counts',form);
+  const finished = new Set();
+  function summarize() {
+    const summaries = products.map((input,i) => {
+      const name = input.value.trim() || 'System ' + (i + 1);
+      all('[data-vendor="' + (i+1) + '"]',form).forEach(label => { label.textContent = name; });
+      const choices = all('[data-system="' + (i+1) + '"]',form);
+      const marked = choices.filter(item => item.value).length;
+      const count = value => choices.filter(item => item.value === value).length;
+      const row = document.createElement('p');
+      const title = document.createElement('strong');
+      title.textContent = name;
+      row.append(title, ' · ' + marked + '/' + choices.length + ' marked · ' +
+        count('Shown') + ' shown · ' + count('Verify later') + ' to verify · ' +
+        count('Gap') + (count('Gap') === 1 ? ' gap · ' : ' gaps · ') + count('Doesn’t apply') + ' skipped');
+      if (marked === choices.length && !finished.has(i)) {
+        finished.add(i);
+        buyerAction('worksheet_column_complete');
+      }
+      return row;
+    });
+    results.replaceChildren(...summaries);
+  }
+  form.addEventListener('submit', e => e.preventDefault());
+  form.addEventListener('input',summarize);
+  const print = one('[data-print-scores]', form);
+  print.hidden = false;
+  print.addEventListener('click',()=>window.print());
+  window.addEventListener('pageshow',summarize);
+  summarize();
+}
+if (one('#vendor-comparison')) setupScorecard(one('#vendor-comparison'));
+
+// Count only links we distribute. Never copy arbitrary query parameters to an event.
+const campaign = new URLSearchParams(location.search);
+const referral = campaign.get('utm_source');
+if (campaign.get('utm_campaign') === 'florist_guide' &&
+    ['g2','capterra','association','educator'].includes(referral)) {
+  buyerAction('referral_' + referral);
+}
+const copyWorkshop = one('[data-copy-workshop]');
+if (copyWorkshop && navigator.clipboard?.writeText) {
+  copyWorkshop.hidden = false;
+  copyWorkshop.addEventListener('click', async () => {
+    const status = one('#copy-status');
+    try {
+      await navigator.clipboard.writeText(one('#share-workshop').href);
+      status.textContent = 'Link copied.';
+      buyerAction('workshop_link_copied');
+    } catch {
+      status.textContent = 'Select and copy the workshop link above.';
+    }
+  });
 }
