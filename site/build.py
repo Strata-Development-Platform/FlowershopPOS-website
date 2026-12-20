@@ -6,7 +6,9 @@ import re
 from string import Template
 from datetime import date
 from changes import CHANGES
+from checklist import checklist
 from features import FEATURES
+from pricing import pricing_data
 from manual import MANUAL
 from questions import QUESTIONS
 from seo import metadata, crawler_files, asset_version
@@ -82,9 +84,8 @@ def button(label, href, secondary=False):
 def page(title, description, active, content, filename):
     home = active == 'home'
     feature = LOOKUP.get(filename.removesuffix('.html'), {})
-    image = feature.get('image', 'today' if home or active == 'demo' else 'register')
-    if active == 'migration':
-        image = 'accounts'
+    image = feature.get('image', 'today' if home or active in ('demo', 'compare') else 'register')
+    image = {'migration': 'accounts', 'checklist': 'ticket', 'shop-examples': 'delivery-log'}.get(active, image)
     if filename == '404.html':
         head = '<meta name="robots" content="noindex,follow"><title>Page not found | Flower Shop POS</title>'
     else:
@@ -98,7 +99,7 @@ def page(title, description, active, content, filename):
         content,
     )
     return render(
-        'page', metadata=head, brand=brand, active=active, content=content, portal_links=PORTAL_LINKS,
+        'page', page_id=filename.removesuffix('.html'), metadata=head, brand=brand, active=active, content=content, portal_links=PORTAL_LINKS,
         main_class='manual' if active == 'manual' else 'product' if not home else 'landing',
         mark=asset_version('assets/flower.svg'), css=asset_version('assets/site.css'),
         js=asset_version('assets/site.js'), preload=preload, prefix='' if home else '/',
@@ -248,9 +249,9 @@ def feature(f):
     access = ''
     guide = button('Read the instructions', 'manual.html#' + f['manual'], True)
     if f['slug']=='hosting':
-        extra = '''<section class="section tinted" data-reveal><div class="wrap"><div class="section-heading"><p class="eyebrow">Move with evidence</p><h2>Keep the balance. Keep the history.</h2><p>We offer Floranext migration and help you verify the records you need on opening day.</p><a class="text-link" href="migration.html">Plan a move from Floranext</a></div><div class="three-columns"><article><h3>Preserve</h3><p>Customers, recipients, invoices, payment detail, credits, fees, products and original documents. Archive source-only information when it has no target field.</p></article><article><h3>Reconcile</h3><p>Compare every open account in exact cents to source evidence at the agreed cutoff. Report exceptions explicitly and automate comparison wherever possible.</p></article><article><h3>Rehearse</h3><p>Validate an isolated import and cutover plan. Review the remaining exceptions and retain the source mapping, backups and acceptance record.</p></article></div></div></section>'''
+        extra = '''<section class="section tinted" data-reveal><div class="wrap"><div class="section-heading"><p class="eyebrow">Move with evidence</p><h2>Keep the balance. Keep the history.</h2><p>We offer Floranext migration and help you verify the records you need on opening day.</p><a class="text-link" href="migration.html">Plan a move from Floranext</a> <a class="text-link" href="pricing.html">Compare pricing</a></div><div class="three-columns"><article><h3>Preserve</h3><p>Customers, recipients, invoices, payment detail, credits, fees, products and original documents. Archive source-only information when it has no target field.</p></article><article><h3>Reconcile</h3><p>Compare every open account in exact cents to source evidence at the agreed cutoff. Report exceptions explicitly and automate comparison wherever possible.</p></article><article><h3>Rehearse</h3><p>Validate an isolated import and cutover plan. Review the remaining exceptions and retain the source mapping, backups and acceptance record.</p></article></div></div></section>'''
     elif f['slug']=='deliveries':
-        extra = f'<section class="section tinted" data-reveal><div class="wrap split"><div><p class="eyebrow">After the doorstep</p><h2>A report you can come back to.</h2><p>The sample below is an actual demo report. It shows a linked ticket and collected proof. Missing signature or location information is labeled honestly.</p><a class="text-link" href="manual.html#delivery-reports">How delivery reports work</a></div>{shot("delivery-proof")}</div></section>'
+        extra = f'<section class="section tinted" data-reveal><div class="wrap split"><div><p class="eyebrow">After the doorstep</p><h2>A report you can come back to.</h2><p>The sample below is an actual demo report. It shows a linked ticket and collected proof. Missing signature or location information is labeled honestly.</p><a class="text-link" href="manual.html#delivery-reports">How delivery reports work</a> <a class="text-link" href="florist-workflows.html#garden-gate">See how paper tickets fit in</a></div>{shot("delivery-proof")}</div></section>'
     elif f['slug']=='register':
         extra = f'<section class="section tinted" data-reveal><div class="wrap split"><div><p class="eyebrow">Manual entry or catalog</p><h2>Find the item without leaving the sale.</h2><p>Search and scroll the catalog, then return to the receipt. Account payments and Wire Out open within the register workflow.</p><a class="text-link" href="manual.html#barcode-catalog">Catalog and barcode instructions</a></div>{shot("catalog")}</div></section>'
     elif f['slug']=='accounting':
@@ -269,11 +270,31 @@ def feature(f):
     return f'''<div class="cover"><div class="wrap feature-cover"><section class="page-intro"><a class="breadcrumb" href="features.html">All features / {esc(f['name'])}</a><p class="eyebrow">{esc(f['tag'])}</p><h1>{esc(f['title'])}</h1><p class="lede">{esc(f['desc'])}</p><div class="actions">{button('Try the live demo',DEMO)}{guide}</div></section>{shot(f['image'],eager=True)}</div></div><section class="section"><div class="wrap capability-list">{access}{sections}<aside class="notice"><h2>What to know before you start</h2><p>{esc(f['setup'])}</p><a class="text-link" href="manual.html#{f['manual']}">Follow this workflow in the product manual</a></aside></div></section>{extra}{cta()}'''
 
 def demo():
-    return f'''<section class="page-intro wrap"><p class="eyebrow">Try a working shop</p><h1>Take a look behind the counter.</h1><p class="lede">The public demo is a real POS with fictional customers, arrangements, invoices, event proposals and timecards. Follow one sample order from the first call to the delivery report.</p><div class="actions">{button('Open live demo',DEMO)}<a class="link" data-tour="0" href="manual.html#first-day">Take the guided tour</a></div></section><section class="section"><div class="wrap split"><div><h2>A useful first visit</h2><ol class="demo-steps"><li><strong>Choose a sample role.</strong> Use the owner, staff, driver or timeclock account shown on the demo sign-in page. Menus vary by access.</li><li><strong>Open the register.</strong> Type an arrangement, browse products and inspect the receipt. Try a customer/recipient lookup and the touch keyboard.</li><li><strong>Follow a ticket.</strong> Browse Orders, open a sample ticket, inspect its details and look at the Delivery board.</li><li><strong>Visit the office.</strong> Explore open accounts, reports, event proposals and the weekly timeclock grid.</li></ol><aside class="notice"><h3>It resets every hour.</h3><p>Use fictional information for practice. Your changes may disappear at the next reset. Keep real contacts, payment-card details, credentials and external sends out of the public demo.</p></aside></div>{shot('today',eager=True)}</div></section><section class="section tinted" data-reveal><div class="wrap"><h2>What the screenshots show</h2><p>Captured directly from this demo on November 22, 2026. We added a fictional seasonal order and paper delivery, and filled an unsaved register cart. Existing sample records supply customers, accounts, events, FSN test orders and timecards. Screens are not redesigned mockups.</p><p>These captures show POS build <code>2e2d0de</code>; the live demo may have a newer build. Integrations, missing proof and unverified historical examples are shown as the application reports them; a screenshot is not evidence of a completed external payment or live provider send.</p><a class="text-link" href="features.html">Explore the full feature tour</a></div></section>{cta()}'''
+    return f'''<section class="page-intro wrap"><p class="eyebrow">Try a working shop</p><h1>Take a look behind the counter.</h1><p class="lede">The public demo is a real POS with fictional customers, arrangements, invoices, event proposals and timecards. Follow one sample order from the first call to the delivery report.</p><div class="actions">{button('Open live demo',DEMO)}<a class="link" data-tour="0" href="manual.html#first-day">Take the guided tour</a><a class="link" href="florist-pos-checklist.html">Run six demo tests</a></div></section><section class="section"><div class="wrap split"><div><h2>A useful first visit</h2><ol class="demo-steps"><li><strong>Choose a sample role.</strong> Use the owner, staff, driver or timeclock account shown on the demo sign-in page. Menus vary by access.</li><li><strong>Open the register.</strong> Type an arrangement, browse products and inspect the receipt. Try a customer/recipient lookup and the touch keyboard.</li><li><strong>Follow a ticket.</strong> Browse Orders, open a sample ticket, inspect its details and look at the Delivery board.</li><li><strong>Visit the office.</strong> Explore open accounts, reports, event proposals and the weekly timeclock grid.</li></ol><aside class="notice"><h3>It resets every hour.</h3><p>Use fictional information for practice. Your changes may disappear at the next reset. Keep real contacts, payment-card details, credentials and external sends out of the public demo.</p></aside></div>{shot('today',eager=True)}</div></section><section class="section tinted" data-reveal><div class="wrap"><h2>What the screenshots show</h2><p>Captured directly from this demo on November 22, 2026. We added a fictional seasonal order and paper delivery, and filled an unsaved register cart. Existing sample records supply customers, accounts, events, FSN test orders and timecards. Screens are not redesigned mockups.</p><p>These captures show POS build <code>2e2d0de</code>; the live demo may have a newer build. Integrations, missing proof and unverified historical examples are shown as the application reports them; a screenshot is not evidence of a completed external payment or live provider send.</p><a class="text-link" href="features.html">Explore the full feature tour</a></div></section>{cta()}'''
 
 def build():
     DIST.mkdir(exist_ok=True)
     pages={
+        'florist-pos-workshop.html':(
+            'Florist POS Buying Workshop & Free Worksheet', 'Lead a 15-minute florist software workshop with a printable scorecard. Check delivery deadlines, deposits and account balances using fictional orders.',
+            'buyer-workshop', render('workshop') + cta(),
+        ),
+        'florist-workflows.html':(
+            'Florist POS Examples from Two Flower Shops', 'See how paper delivery logs work at the counter and how a product size on the King William Florist storefront carries through to a sample design ticket.',
+            'shop-examples', render('shops', log=shot('delivery-log')) + cta(),
+        ),
+        'florist-pos-checklist.html':(
+            'Florist POS Demo Checklist & Free Scorecard', 'Compare three florist POS systems using six practical demo tasks. Test orders, accounts, events, delivery proof and exports online or download the fillable PDF.',
+            'checklist', render('checklist', exercises=checklist(), ticket=shot('ticket', eager=True)) + cta(),
+        ),
+        'pricing.html':(
+            'Florist POS Pricing & Hosting Plans', 'Compare monthly prices for managed florist POS, a hosted flower shop website and self-hosted POS support. Estimate your first year and ask for an itemized quote.',
+            'pricing', render('pricing', **pricing_data()) + cta(),
+        ),
+        'floranext-alternative.html':(
+            'Floranext Alternative for Independent Florists', 'Compare Flower Shop POS vs. Floranext for online orders, deliveries, wedding deposits, house accounts and migration. Try a sample balance check.',
+            'compare', render('compare', today=shot('today', eager=True), accounts=shot('accounts')) + cta(),
+        ),
         'index.html':('Florist POS software','Florist POS software for counter sales, online orders, deliveries and house accounts. Try a working demo or ask about migration from Floranext.','home',home()),
         'changelog.html':('Product changelog','Browse dated Flower Shop POS updates for storefronts, payments, tickets, delivery, event proposals and employee timekeeping.','changelog',changelog()),
         'features.html':('Explore the features','Explore florist POS features for online orders, delivery proof, house accounts, events and printing. Check FSN eligibility before connecting wire orders.','features',directory()),

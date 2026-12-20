@@ -1,12 +1,18 @@
 """Search and sharing metadata for the static, canonical marketing site."""
 from html import escape
 from pathlib import Path
+from pricing import service_catalog
 import hashlib
 import json
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://flowershop-pos.com'
 TITLES = {
+    'florist-pos-workshop.html': 'Florist POS Buying Workshop & Free Worksheet',
+    'florist-workflows.html': 'Florist POS Examples from Two Flower Shops',
+    'florist-pos-checklist.html': 'Florist POS Demo Checklist & Free Scorecard',
+    'pricing.html': 'Florist POS Pricing & Hosting Plans',
+    'floranext-alternative.html': 'Floranext Alternative for Independent Florists',
     'index.html': 'Florist POS Software for Orders, Delivery & Accounts',
     'storefront.html': 'Online Florist Storefront & POS Walkthrough',
     'changelog.html': 'Product Changelog & Feature Updates',
@@ -41,10 +47,15 @@ def metadata(filename, title, description, image, dimensions, section=None):
         {'@type': 'Organization', '@id': ORIGIN + '/#publisher', 'name': 'Strata Development Platform',
          'url': 'https://stratadevplatform.com/'},
         {'@type': 'WebSite', '@id': ORIGIN + '/#website', 'url': ORIGIN + '/',
-         'name': 'Flower Shop POS', 'publisher': {'@id': ORIGIN + '/#publisher'}},
+         'name': 'Flower Shop POS', 'alternateName': 'Flower Shop POS by Strata Development Platform',
+         'publisher': {'@id': ORIGIN + '/#publisher'}},
         {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': title,
          'description': description, 'isPartOf': {'@id': ORIGIN + '/#website'}, 'inLanguage': 'en-US'},
     ]
+    if filename == 'pricing.html':
+        catalog = service_catalog(url, ORIGIN + '/#publisher')
+        graph[-1]['mainEntity'] = {'@id': catalog['@id']}
+        graph.append(catalog)
     if filename != 'index.html':
         crumbs = [('Home', ORIGIN + '/')]
         if section:

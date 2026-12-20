@@ -575,3 +575,79 @@ dialog::backdrop{background:#07130cd9}
  .order-example[hidden]{display:grid!important}
  .update,.order-example{break-inside:avoid}
 }
+
+/* Side-by-side on a large screen. Keep each shop task together on phones. */
+.compare-head,.compare-row{display:grid;grid-template-columns:1.05fr 1.55fr 1.65fr;gap:4%;padding:1.6rem 2%;align-items:start}
+.compare-head{background:var(--green);color:var(--paper);font-weight:700;margin-top:2rem;padding-block:1rem}
+.compare-row{border-bottom:1px solid var(--line)}
+.compare-row:nth-of-type(even){background:var(--cream)}
+.section .compare-row h3{font-size:clamp(1.55rem,2.1vw,2rem)}
+.section .compare-row p{margin:0}
+.compare-row a{color:var(--rust);text-decoration:underline;text-underline-offset:.2em;font-weight:700}
+@media(min-width:801px){.compare-row strong{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
+@media(max-width:800px){
+ .compare-head{display:none}
+ .compare-row{grid-template-columns:minmax(0,1fr);gap:1rem;padding:1.65rem 5%}
+ .compare-row strong{display:block;margin-bottom:.25rem}
+}
+
+/* Buyers can compare the full 12-month cost without scripts or a contact form. */
+@media(min-width:1001px){#nav{gap:1.85vw;font-size:clamp(.97rem,1.18vw,1.5rem)}}
+@media(min-width:1001px) and (max-width:1160px){#nav{gap:1.3vw}#nav .contact-link{padding-inline:.65rem}}
+.rates .three-columns{margin-top:0;gap:1.25rem}
+.rate{padding:clamp(1.35rem,2vw,2rem);border:1px solid var(--line);border-top:4px solid var(--green);display:flex;flex-direction:column}
+.rate:nth-child(2){background:var(--cream);border-top-color:var(--rust)}
+.section .rate h2{font-size:clamp(1.7rem,2.18vw,2.36rem)}
+.rate strong{font:700 clamp(3.3rem,4.6vw,5.3rem)/1 var(--display);letter-spacing:-.04em;color:var(--rust)}
+.rate .small{margin:.45rem 0 1rem}
+.rate .text-link{margin-top:auto;padding-top:1.4rem;align-self:flex-start}
+.planner{background:var(--green);color:var(--paper);padding:clamp(1.3rem,3.2vw,3rem);min-width:0}
+.planner .small{color:#e1dece;margin-top:.55rem}
+.planner select,.ratings select,.system-fields input{border:1px solid #a5a897;background:white;color:var(--ink);padding:.8rem;border-radius:.32rem;width:100%;min-width:0}
+.planner select{margin:.5rem 0 1.1rem}
+.planner .toggle{display:flex;align-items:flex-start;gap:.7rem}
+.planner input{accent-color:var(--rust);min-width:1.18rem;height:1.18rem;margin:.22rem 0}
+.planner output{display:block;margin:1.35rem 0;padding-top:1.25rem;border-top:1px solid #ffffff4a}
+.planner output strong{font:700 2.55rem/1.15 var(--display);color:var(--honey);display:block;margin-top:.4rem}
+.planner .btn{background:var(--honey);color:var(--ink)}
+.planner:not([data-ready]){display:none}
+@media(max-width:480px){.planner select{font-size:1rem;padding:.65rem .4rem}.planner .btn{white-space:normal}}
+
+/* Three independent ratings. No product starts with a score. */
+.system-fields,.ratings,.exercise{display:grid;gap:1rem}
+.system-fields,.ratings{grid-template-columns:repeat(3,minmax(0,1fr))}
+.system-fields{background:var(--cream);padding:1.5rem;margin:1.8rem 0}
+.exercise{grid-template-columns:1fr 1.05fr;align-items:center;gap:6%;padding:2.5rem 0;border-top:1px solid var(--line)}
+.exercise .actions{margin-top:1rem;gap:1rem}
+.exercise .eyebrow{margin-bottom:.65rem}
+.section .exercise h2{font-size:clamp(1.9rem,2.9vw,2.65rem)}
+#scorecard label{display:block;font-size:1rem;font-weight:700;min-width:0;overflow-wrap:anywhere}
+#scorecard input,#scorecard select{margin-top:.45rem;font-size:1rem;font-weight:400}
+#scorecard select{padding:.72rem .35rem}
+.results{border-top:2px solid var(--green);padding-top:2rem}
+#review-counts{margin:1.5rem 0;overflow-wrap:anywhere}
+@media(max-width:1120px){.exercise{grid-template-columns:1fr;gap:1.5rem}}
+@media(max-width:650px){
+ .ratings,.system-fields{grid-template-columns:1fr;gap:.6rem}
+ .ratings label{display:grid!important;grid-template-columns:1fr 1.35fr;align-items:center;gap:1rem}
+ #scorecard select{margin-top:0}
+}
+@media print{
+ #scorecard .actions,.checklist .cover,.exercise details,.checklist .guide-banner{display:none}
+ #scorecard{width:100%;padding:0}
+ #scorecard>.eyebrow,#scorecard>h2,#scorecard>p,.results>.small{display:none}
+ #scorecard::before{display:block;content:"Florist POS demo scorecard";font:700 22pt/1.1 var(--display)}
+ .exercise{break-inside:avoid;gap:.5rem;padding:.75rem 0}
+ .exercise .eyebrow{margin:0;font-size:9pt}
+ .exercise h2+p{margin-top:.35rem}
+ .system-fields{padding:.5rem;margin:1rem 0}
+ .results{break-inside:avoid;padding-top:1rem}
+ #review-counts{margin:.6rem 0}
+ .exercise#web{break-before:page}
+ #scorecard select,#scorecard input{padding:.4rem}
+ .ratings,.system-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ratings select,.system-fields input{appearance:none}
+ .exercise h2,.results h2{font-size:17pt!important}
+}
+#share-workshop{overflow-wrap:anywhere}
+.buyer-workshop .capability-list>p+.migration-step{margin-top:2rem}

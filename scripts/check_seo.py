@@ -62,6 +62,13 @@ def check():
         graph = head.structured[0]['@graph']
         assert any(node['@type'] == 'WebPage' and node['url'] == head.canonicals[0] for node in graph)
         assert all('aggregateRating' not in node and 'review' not in node for node in graph), 'Do not invent reviews'
+        if path.name == 'pricing.html':
+            service = next(node for node in graph if node['@type'] == 'Service')
+            offers = service['hasOfferCatalog']['itemListElement']
+            assert [o['priceSpecification']['price'] for o in offers[:-1]] == [75, 150, 50]
+            assert all(o['priceSpecification']['unitText'] == 'month' for o in offers[:-1])
+            assert offers[-1]['price'] == 650 and 'priceSpecification' not in offers[-1]
+            assert all('id="' + o['url'].split('#')[1] + '"' in path.read_text() for o in offers)
         if path.name != 'index.html':
             crumbs = next(node['itemListElement'] for node in graph if node['@type'] == 'BreadcrumbList')
             assert crumbs[-1]['item'] == head.canonicals[0]
